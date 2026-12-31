@@ -409,10 +409,14 @@ export function buildBaseStreet(lib) {
     m2.receiveShadow = true;
     southWalkGroup.add(m2);
   }
+  const apronSouth = new THREE.Mesh(new THREE.BoxGeometry(120, 0.26, 28), lib.matConcreteDark);
+  apronSouth.position.set(0, -0.05, 22.8);
+  apronSouth.receiveShadow = true;
+  southWalkGroup.add(apronSouth);
   root.add(southWalkGroup);
 
   // Detailed Indonesian Rumah (2-story, terracotta gable roof, mullioned windows, balcony iron rail, AC box)
-  function addRumah({ x, z = -9.4, rotY = 0, w = 5.8, d = 6.8, wallTex = lib.plasterCream, roofMat = lib.matGentengRed, exposedSide = false }) {
+  function addRumah({ x, z = -9.4, rotY = 0, w = 5.8, d = 6.8, wallTex = lib.plasterCream, roofMat = lib.matGentengRed, exposedSide = false, parent = root }) {
     const g = new THREE.Group();
     g.position.set(x, 0.13, z);
     g.rotation.y = rotY;
@@ -463,15 +467,15 @@ export function buildBaseStreet(lib) {
     const roof = makeGableRoof(w, d, 2.0, roofMat, wm);
     roof.position.y = h;
     g.add(roof);
-    root.add(enableShadows(g));
+    parent.add(enableShadows(g));
   }
 
   // Detailed Indonesian Warung Kopi / Toko Sembako (striped canvas awning, rolling shutter, sachets, stools!)
-  function addWarungToko({ x, z = -9.1, rotY = 0, title, sub, wallTex, stripeA, stripeB, hasScooter = false }) {
+  function addWarungToko({ x, z = -9.1, rotY = 0, w = 5.6, title, sub, wallTex, stripeA, stripeB, hasScooter = false, parent = root }) {
     const g = new THREE.Group();
     g.position.set(x, 0.13, z);
     g.rotation.y = rotY;
-    const w = 5.6, d = 6.6, h = 5.6;
+    const d = 6.6, h = 5.6;
     const wm = lib.plasterMat(wallTex);
     const body = new THREE.Mesh(new THREE.BoxGeometry(w, h, d), [lib.matBrickWall, lib.matBrickWall, wm, wm, wm, wm]);
     body.position.y = h / 2;
@@ -561,23 +565,76 @@ export function buildBaseStreet(lib) {
     const roof = makeGableRoof(w, d, 1.9, lib.matGentengRed, wm);
     roof.position.y = h;
     g.add(roof);
-    root.add(enableShadows(g));
+    parent.add(enableShadows(g));
   }
 
-  // Left & Right Street Facades framing Dadang's Open Plot (x = -6..+6)
+  // Left & Right North Street Facades framing Dadang's Open Plot (x = -6..+6) — ZERO empty gaps!
   addWarungToko({ x: -9.4, title: "WARUNG KOPI", sub: "NASI RAMES • KOPI • GORENGAN", wallTex: lib.plasterOchre, stripeA: "#166534", stripeB: "#f8fafc", hasScooter: true });
   addWarungToko({ x: -15.8, title: "TOKO BERKAH", sub: "SEMBAKO • GAS • GALON", wallTex: lib.plasterWhite, stripeA: "#0f766e", stripeB: "#e2e8f0" });
   addRumah({ x: -22.5, wallTex: lib.plasterCream, roofMat: lib.matGentengSlate });
+  addWarungToko({ x: -29.0, title: "BENGKEL JAYA", sub: "TAMBAL BAN • OLI • SERVIS", wallTex: lib.plasterSage, stripeA: "#1e3a8a", stripeB: "#f8fafc" });
 
   addRumah({ x: 9.4, wallTex: lib.plasterCream, roofMat: lib.matGentengRed, exposedSide: true });
   addWarungToko({ x: 15.8, title: "BAKSO MANTAP", sub: "MIE AYAM • PANGSIT", wallTex: lib.plasterSage, stripeA: "#991b1b", stripeB: "#fef9c3" });
   addRumah({ x: 22.5, wallTex: lib.plasterOchre, roofMat: lib.matGentengSlate });
+  addWarungToko({ x: 29.0, title: "APOTEK SEHAT", sub: "OBAT • VITAMIN • 24 JAM", wallTex: lib.plasterWhite, stripeA: "#0369a1", stripeB: "#e0f2fe" });
 
-  // Opposite South Side Indonesian Houses (z = 13.0, facing North!)
-  addRumah({ x: -13.5, z: 13.0, rotY: Math.PI, wallTex: lib.plasterCream, roofMat: lib.matGentengRed });
-  addRumah({ x: -6.5, z: 13.0, rotY: Math.PI, wallTex: lib.plasterSage, roofMat: lib.matGentengSlate });
-  addRumah({ x: 6.5, z: 13.0, rotY: Math.PI, wallTex: lib.plasterOchre, roofMat: lib.matGentengRed });
-  addRumah({ x: 13.5, z: 13.0, rotY: Math.PI, wallTex: lib.plasterWhite, roofMat: lib.matGentengRed });
+  // Continuous weathered brick alley walls & lush trees sealing all tiny side gaps on North row!
+  for (const [wx, wlen] of [[-20.0, 24.0], [20.0, 24.0]]) {
+    const nWall = new THREE.Mesh(new THREE.BoxGeometry(wlen, 2.7, 0.34), lib.matBrickWall);
+    nWall.position.set(wx, 1.48, -9.2);
+    nWall.receiveShadow = true;
+    root.add(nWall);
+  }
+  for (const tx of [-19.2, -12.6, 12.6, 19.2]) {
+    root.add(lib.makeTropicalTree(tx, -13.6, 1.35, Math.abs(Math.round(tx * 3)), 56));
+  }
+
+  // WALL-TO-WALL SOUTH SIDE INDONESIAN STREET ROW (z = 13.0, facing North behind the 10 rival stalls!)
+  // ZERO empty gaps/bolong anywhere! Center 2 buildings live in southCenterGroup so cameras shooting North
+  // from z > 10 (Beat 5c Tower, Beat 6b Demo, Cover) stay 100% unobstructed while Beat 4a/5a show full street!
+  const southCenterGroup = new THREE.Group();
+
+  // Outer South Side Buildings (always visible in Beat 1-6 except underground cutaway)
+  addRumah({ x: -25.4, z: 13.0, rotY: Math.PI, w: 6.0, wallTex: lib.plasterOchre, roofMat: lib.matGentengSlate, parent: southWalkGroup });
+  addWarungToko({ x: -19.2, z: 13.0, rotY: Math.PI, w: 6.0, title: "WARUNG PADANG", sub: "RENDANG • AYAM POP • GULAI", wallTex: lib.plasterCream, stripeA: "#b91c1c", stripeB: "#fef3c7", hasScooter: true, parent: southWalkGroup });
+  addRumah({ x: -13.0, z: 13.0, rotY: Math.PI, w: 6.0, wallTex: lib.plasterWhite, roofMat: lib.matGentengRed, parent: southWalkGroup });
+
+  // Center South Side Buildings (fills x = -9.8..+8.6 behind all center rival stalls; hides cleanly behind Beat 5c/6b/Cover North-facing cameras!)
+  addWarungToko({ x: -6.8, z: 13.0, rotY: Math.PI, w: 6.0, title: "TOKO KELONTONG", sub: "BERAS • TELUR • MIE INSTAN", wallTex: lib.plasterSage, stripeA: "#0f766e", stripeB: "#f0fdf4", parent: southCenterGroup });
+  addWarungToko({ x: -0.6, z: 13.0, rotY: Math.PI, w: 6.2, title: "FOTOCOPY & ATK", sub: "PRINT • JILID • PULSA", wallTex: lib.plasterCream, stripeA: "#1d4ed8", stripeB: "#fef08a", hasScooter: true, parent: southCenterGroup });
+  addRumah({ x: 5.6, z: 13.0, rotY: Math.PI, w: 6.2, wallTex: lib.plasterOchre, roofMat: lib.matGentengRed, parent: southCenterGroup });
+
+  // Right Outer South Side Buildings
+  addWarungToko({ x: 11.8, z: 13.0, rotY: Math.PI, w: 6.0, title: "SOTO & MIE AYAM", sub: "SOTO BETAWI • ES JERUK", wallTex: lib.plasterWhite, stripeA: "#c2410c", stripeB: "#fff7ed", hasScooter: true, parent: southWalkGroup });
+  addRumah({ x: 18.0, z: 13.0, rotY: Math.PI, w: 6.0, wallTex: lib.plasterCream, roofMat: lib.matGentengSlate, parent: southWalkGroup });
+  addRumah({ x: 24.2, z: 13.0, rotY: Math.PI, w: 6.0, wallTex: lib.plasterSage, roofMat: lib.matGentengRed, parent: southWalkGroup });
+
+  // Continuous weathered brick compound wall sealing every narrow alley behind South row + lush trees!
+  const sWallLeft = new THREE.Mesh(new THREE.BoxGeometry(19, 2.9, 0.36), lib.matBrickWall);
+  sWallLeft.position.set(-19.5, 1.58, 13.2);
+  southWalkGroup.add(sWallLeft);
+  const sWallRight = new THREE.Mesh(new THREE.BoxGeometry(20, 2.9, 0.36), lib.matBrickWall);
+  sWallRight.position.set(18.6, 1.58, 13.2);
+  southWalkGroup.add(sWallRight);
+  const sWallCenter = new THREE.Mesh(new THREE.BoxGeometry(19.6, 2.9, 0.36), lib.matBrickWall);
+  sWallCenter.position.set(-0.6, 1.58, 13.2);
+  southCenterGroup.add(sWallCenter);
+
+  // Lush 68-card Tropical Trees & Distant South City Skyline rising behind South buildings!
+  for (const tx of [-16.0, -9.8, 14.8, 21.0]) {
+    southWalkGroup.add(lib.makeTropicalTree(tx, 17.8, 1.38, Math.abs(Math.round(tx * 5)), 56));
+  }
+  for (const tx of [-3.6, 2.5, 8.6]) {
+    southCenterGroup.add(lib.makeTropicalTree(tx, 17.8, 1.42, Math.abs(Math.round(tx * 7)) + 15, 56));
+  }
+  for (let i = -3; i <= 3; i++) {
+    const bh = 14 + ((Math.abs(i) * 5 + 3) % 12);
+    const sTower = new THREE.Mesh(new THREE.BoxGeometry(7.2, bh, 6.0), lib.matCurtainGlass);
+    sTower.position.set(i * 9.2, bh * 0.5, 31 + (Math.abs(i) % 2) * 4);
+    (Math.abs(i) <= 1 ? southCenterGroup : southWalkGroup).add(sTower);
+  }
+  southWalkGroup.add(southCenterGroup);
 
   // PHOTOREALISTIC PLOT BACKDROP behind Dadang (EXPOSED RED BRICK WALL + WILD GRASS + 5 LUSH 68-CARD SSS TROPICAL TREES!)
   // ZERO blank beige rectangles! Hidden seamlessly when Skyscraper rises in Beat 5c!
@@ -666,7 +723,7 @@ export function buildBaseStreet(lib) {
     }
   }
 
-  return { root, centerRoadLid, roadSlabs, southWalkGroup, plotBackdropWall };
+  return { root, centerRoadLid, roadSlabs, southWalkGroup, southCenterGroup, plotBackdropWall };
 }
 
 // ============================================================================

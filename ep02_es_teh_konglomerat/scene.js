@@ -480,6 +480,7 @@ function resetStageDefaults() {
     slab.scale.setScalar(1);
   });
   street.southWalkGroup.visible = true;
+  street.southCenterGroup.visible = true;
   street.plotBackdropWall.visible = true;
 
   // Stage 2 sub-groups reset to full built state
@@ -896,8 +897,8 @@ function evaluateScene(t) {
     stage4Rivals.group.visible = true;
 
     stage4Rivals.stalls.forEach((stall, idx) => {
-      const startT = 30.35 + idx * 0.22;
-      const p = easeOutCubic((t - startT) / 0.44);
+      const startT = 30.35 + idx * 0.14;
+      const p = easeOutCubic((t - startT) / 0.38);
       stall.visible = p > 0.001;
       stall.scale.set(0.35 + p * 0.65, p, 0.35 + p * 0.65);
 
@@ -1102,6 +1103,7 @@ function evaluateScene(t) {
   // ==========================================================================
   else if (t < 57.45) {
     street.plotBackdropWall.visible = false;
+    street.southCenterGroup.visible = false;
     stage5Tower.group.visible = true;
 
     setSkyMode("sunset");
@@ -1160,6 +1162,7 @@ function evaluateScene(t) {
   // ==========================================================================
   else {
     street.plotBackdropWall.visible = false;
+    street.southCenterGroup.visible = false;
     stage5Tower.group.visible = true;
     stage5Tower.floors.forEach((fl) => {
       fl.visible = true;
@@ -1282,6 +1285,7 @@ window.renderCoverPose = function (w = 1080, h = 1920) {
   street.plotBackdropWall.visible = false;
   street.centerRoadLid.visible = true;
   street.southWalkGroup.visible = true;
+  street.southCenterGroup.visible = false;
 
   cast.dadang.group.visible = false;
   cast.citizen.group.visible = false;
