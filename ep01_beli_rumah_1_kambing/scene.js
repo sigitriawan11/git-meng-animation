@@ -772,6 +772,69 @@ window.renderAtTime = (tSeconds) => {
   return true;
 };
 
+window.renderCoverPose = () => {
+  // Stage bespoke high-CTR 9:16 Poster Hero Shot inside World A!
+  streetWorld.world.visible = true;
+  streetWorld.emptyLotProps.visible = false;
+  magicHouse.root.visible = true;
+  magicHouse.setBuildProgress(1, 1, 1, 1);
+  magicHouse.doorPivot.rotation.y = 0;
+  magicHouse.seizureGroup.visible = false;
+  magicHouse.patrolCar.visible = false;
+  clockWorld.root.visible = false;
+  forestWorld.root.visible = false;
+  setSunFocus(0, 0);
+  scene.fog.density = 0.0095;
+
+  polisi1.group.visible = false;
+  polisi2.group.visible = false;
+  penjaga.group.visible = false;
+  goats.forEach((g) => (g.group.visible = false));
+
+  // Hero Cast Triangle: Dadang (left, hyped/shocked) + Aki Jebul (right, smug laugh) + Hero Goat #0 (front-center!)
+  dadang.group.visible = true;
+  dadang.group.position.set(2.38, 0, 3.25);
+  dadang.group.rotation.set(0, 0.22, 0);
+  dadang.setProp("phone", false);
+  dadang.setProp("handcuffs", false);
+  dadang.setFace("kaget");
+  dadang.animate(80.3, "shocked", false);
+
+  akiJebul.group.visible = true;
+  akiJebul.group.position.set(4.38, 0, 3.25);
+  akiJebul.group.rotation.set(0, -0.22, 0);
+  akiJebul.setProp("staff", true);
+  akiJebul.setFace("ngakak");
+  akiJebul.animate(118.4, "laugh", false);
+
+  // Hero 3D Goat front-and-center looking cheekily toward camera!
+  const g0 = goats[0];
+  g0.group.visible = true;
+  g0.group.position.set(3.26, 0, 4.12);
+  g0.group.rotation.set(0, -0.82, 0);
+  g0.group.scale.setScalar(1.22);
+  g0.animate(1.2, false, 0.4);
+  g0.group.updateMatrixWorld(true);
+  g0.collarAnchor.getWorldPosition(tmpCollar);
+  tmpHand.set(2.72, 0.96, 3.35);
+  rope.group.visible = true;
+  rope.update(tmpHand, tmpCollar, 0.22);
+
+  // Glowing golden-purple CGI magic aura shimmering cleanly BEHIND characters around Rumah Dadang!
+  spellVFX.update(53.4, true, 3.4, 0.15, -1.0, 0.86, 0.78);
+
+  // Hero 9:16 low-angle poster camera with generous side margins for outstretched hands & staff!
+  camera.fov = 48;
+  camera.updateProjectionMatrix();
+  camera.position.set(3.38, 1.92, 10.4);
+  camera.lookAt(3.38, 1.88, 0.3);
+
+  composer.render();
+  displayCtx.clearRect(0, 0, renderW, renderH);
+  displayCtx.drawImage(glCanvas, 0, 0, renderW, renderH);
+  return true;
+};
+
 // ==================== INTERACTIVE PLAYBACK + WEB AUDIO + 1-CLICK GPU EXPORT ====================
 let playing = false;
 let isExporting = false;

@@ -28,6 +28,12 @@ const server = http.createServer((req, res) => {
   let filePath = path.join(ROOT, safeRel);
 
   if (fs.existsSync(filePath) && fs.statSync(filePath).isDirectory()) {
+    if (!urlPath.endsWith("/")) {
+      const qs = (req.url || "").includes("?") ? "?" + req.url.split("?")[1] : "";
+      res.writeHead(301, { Location: urlPath + "/" + qs });
+      res.end();
+      return;
+    }
     filePath = path.join(filePath, "index.html");
   }
 
