@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024" width="1024" height="1024">
+
+        <!-- Gleaming bald head shine -->
+        <path d="M 564 202 Q 594 208, 608 232" fill="none" stroke="#FFFFFF" stroke-width="9" stroke-linecap="round"/>
+        <!-- Giant looped antenna hair -->
+        <path d="M 512 186 C 512 142, 470 116, 492 94 C 512 74, 544 102, 522 124 C 498 144, 488 80, 536 56 C 562 44, 588 58, 578 82"
+              fill="none" stroke="#201B28" stroke-width="11" stroke-linecap="round"/>
+        <circle cx="578" cy="82" r="9" fill="#FACC15" stroke="#201B28" stroke-width="5"/>
+        <!-- Tiny goofy side hairs -->
+        <path d="M 384 260 L 364 252 M 384 276 L 366 278 M 640 260 L 660 252 M 640 276 L 658 278"
+              stroke="#201B28" stroke-width="8" stroke-linecap="round"/>
+        
+</svg>

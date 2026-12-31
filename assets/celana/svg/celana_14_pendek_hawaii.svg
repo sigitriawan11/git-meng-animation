@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024" width="1024" height="1024">
+<defs>
+
+    <clipPath id="clip_c14">
+      <path d="M 412 634 L 612 634 L 618 784 C 592 794, 546 794, 524 784 L 516 732 C 514 722, 510 722, 508 732 L 500 784 C 478 794, 432 794, 406 784 Z"/>
+    </clipPath>
+    
+    <pattern id="pat_c14" width="68" height="68" patternUnits="userSpaceOnUse">
+      <rect width="68" height="68" fill="#0D9488"/>
+      <path d="M 10 30 Q 22 8, 36 22 Q 24 38, 10 30 Z" fill="#10B981"/>
+      <path d="M 38 56 Q 52 34, 64 48 Q 52 64, 38 56 Z" fill="#047857"/>
+      <circle cx="50" cy="18" r="6" fill="#FB7185"/>
+      <circle cx="50" cy="18" r="2.5" fill="#FFF3B0"/>
+    </pattern>
+    
+    
+</defs>
+
+    <g id="lower_clipped" clip-path="url(#clip_c14)">
+      <path d="M 412 634 L 612 634 L 618 784 C 592 794, 546 794, 524 784 L 516 732 C 514 722, 510 722, 508 732 L 500 784 C 478 794, 432 794, 406 784 Z" fill="url(#pat_c14)"/>
+      
+      
+    <path d="M 404 632 L 452 632 L 452 912 L 388 912 Z"
+          fill="#120E1A" fill-opacity="0.16"/>
+    <path d="M 520 718 L 552 718 L 552 912 L 520 912 Z"
+          fill="#120E1A" fill-opacity="0.14"/>
+    <path d="M 584 654 L 600 654 L 592 894 L 578 894 Z"
+          fill="#FFFFFF" fill-opacity="0.16"/>
+    
+    </g>
+    <path d="M 412 634 L 612 634 L 618 784 C 592 794, 546 794, 524 784 L 516 732 C 514 722, 510 722, 508 732 L 500 784 C 478 794, 432 794, 406 784 Z" fill="none" stroke="#201B28" stroke-width="10.5" stroke-linecap="round" stroke-linejoin="round"/>
+    
+    
+</svg>

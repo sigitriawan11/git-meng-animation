@@ -1,0 +1,47 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024" width="1024" height="1024">
+<defs>
+
+    <clipPath id="clip_c27">
+      <path d="M 412 634 L 612 634 L 656 884 C 580 902, 444 902, 368 884 Z"/>
+    </clipPath>
+    
+    <pattern id="pat_c27" width="64" height="64" patternUnits="userSpaceOnUse">
+      <rect width="64" height="64" fill="#FDE047"/>
+      <g transform="translate(18,18)">
+        <circle cx="0" cy="-8" r="6" fill="#EF4444"/>
+        <circle cx="8" cy="-2" r="6" fill="#EF4444"/>
+        <circle cx="5" cy="7" r="6" fill="#EF4444"/>
+        <circle cx="-5" cy="7" r="6" fill="#EF4444"/>
+        <circle cx="-8" cy="-2" r="6" fill="#EF4444"/>
+        <circle cx="0" cy="0" r="4.5" fill="#FEF08A"/>
+      </g>
+      <g transform="translate(50,48)">
+        <circle cx="0" cy="-7" r="5" fill="#EF4444" fill-opacity="0.9"/>
+        <circle cx="7" cy="-1" r="5" fill="#EF4444" fill-opacity="0.9"/>
+        <circle cx="4" cy="6" r="5" fill="#EF4444" fill-opacity="0.9"/>
+        <circle cx="-4" cy="6" r="5" fill="#EF4444" fill-opacity="0.9"/>
+        <circle cx="-7" cy="-1" r="5" fill="#EF4444" fill-opacity="0.9"/>
+        <circle cx="0" cy="0" r="4" fill="#FEF08A"/>
+      </g>
+      <ellipse cx="46" cy="18" rx="8" ry="4" transform="rotate(-25 46 18)" fill="#22C55E"/>
+      <ellipse cx="18" cy="50" rx="8" ry="4" transform="rotate(28 18 50)" fill="#22C55E"/>
+    </pattern>
+    
+    
+</defs>
+
+    <g id="lower_clipped" clip-path="url(#clip_c27)">
+      <path d="M 412 634 L 612 634 L 656 884 C 580 902, 444 902, 368 884 Z" fill="url(#pat_c27)"/>
+      <path d="M 370 860 Q 512 878, 654 860" fill="none" stroke="#DC2626" stroke-width="9.5"/>
+      
+        <path d="M 366 632 L 460 632 L 444 906 L 364 906 Z"
+              fill="#120E1A" fill-opacity="0.16"/>
+        <path d="M 594 644 L 612 644 L 626 882 L 608 882 Z"
+              fill="#FFFFFF" fill-opacity="0.16"/>
+        
+    </g>
+    <path d="M 412 634 L 612 634 L 656 884 C 580 902, 444 902, 368 884 Z" fill="none" stroke="#201B28" stroke-width="10.5" stroke-linecap="round" stroke-linejoin="round"/>
+    
+    
+</svg>

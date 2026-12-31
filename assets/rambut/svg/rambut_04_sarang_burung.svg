@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024" width="1024" height="1024">
+
+        <!-- Messy nest silhouette -->
+        <path d="M 380 248 L 364 204 L 386 184 L 378 148 L 424 146 L 456 124 L 568 124 L 600 146 L 646 148 L 638 184 L 660 204 L 644 248 C 594 218, 430 218, 380 248 Z"
+              fill="#5A3E2B" stroke="#201B28" stroke-width="10" stroke-linejoin="round"/>
+        <!-- Nest bowl cavity -->
+        <ellipse cx="512" cy="144" rx="74" ry="26" fill="#3D281A" stroke="#201B28" stroke-width="7"/>
+        <!-- Two tiny speckled blue eggs sitting in the hair nest! -->
+        <ellipse cx="486" cy="134" rx="20" ry="26" transform="rotate(-12 486 134)" fill="#7DD3FC" stroke="#201B28" stroke-width="6.5"/>
+        <circle cx="480" cy="126" r="3.5" fill="#0369A1"/>
+        <circle cx="492" cy="138" r="3" fill="#0369A1"/>
+        <ellipse cx="536" cy="136" rx="20" ry="25" transform="rotate(14 536 136)" fill="#BAE6FD" stroke="#201B28" stroke-width="6.5"/>
+        <circle cx="534" cy="128" r="3.5" fill="#0369A1"/>
+        <!-- Front twigs overlapping eggs -->
+        <path d="M 432 156 Q 512 184, 592 156 M 446 174 L 578 164" fill="none" stroke="#8C6239" stroke-width="8" stroke-linecap="round"/>
+        <path d="M 432 156 Q 512 184, 592 156" fill="none" stroke="#201B28" stroke-width="4" stroke-linecap="round"/>
+        
+</svg>

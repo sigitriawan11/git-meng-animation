@@ -1,0 +1,2080 @@
+{
+  "version": "2.0.0",
+  "style": "Original 2.5D Comedy Stickman (Goofy Male Hair + Neat Female Hair & Kerudung)",
+  "rigSpec": "RIG_SPEC.json",
+  "counts": {
+    "rambut": 30,
+    "baju": 30,
+    "celana": 30,
+    "aksesoris": 30,
+    "faces": 8
+  },
+  "base": {
+    "parts": {
+      "base_head": {
+        "svg": "assets/base/svg/base_head.svg",
+        "png": "assets/base/png/base_head.png"
+      },
+      "base_legs": {
+        "svg": "assets/base/svg/base_legs.svg",
+        "png": "assets/base/png/base_legs.png"
+      },
+      "arm_left": {
+        "svg": "assets/base/svg/arm_left.svg",
+        "png": "assets/base/png/arm_left.png"
+      },
+      "arm_right": {
+        "svg": "assets/base/svg/arm_right.svg",
+        "png": "assets/base/png/arm_right.png"
+      },
+      "face_eyelashes": {
+        "svg": "assets/base/svg/face_eyelashes.svg",
+        "png": "assets/base/png/face_eyelashes.png"
+      }
+    },
+    "faces": [
+      {
+        "id": "face_01_santuy_smirk",
+        "name": "Santuy Smirk (Signature)",
+        "tags": [
+          "signature",
+          "komedi",
+          "santai",
+          "ramah"
+        ],
+        "svg": "assets/base/svg/face_01_santuy_smirk.svg",
+        "png": "assets/base/png/face_01_santuy_smirk.png"
+      },
+      {
+        "id": "face_02_julid_datar",
+        "name": "Julid / Datar",
+        "tags": [
+          "signature",
+          "komedi",
+          "julid",
+          "datar"
+        ],
+        "svg": "assets/base/svg/face_02_julid_datar.svg",
+        "png": "assets/base/png/face_02_julid_datar.png"
+      },
+      {
+        "id": "face_03_senang_ceria",
+        "name": "Senang Ceria",
+        "tags": [
+          "ceria",
+          "ramah",
+          "positif"
+        ],
+        "svg": "assets/base/svg/face_03_senang_ceria.svg",
+        "png": "assets/base/png/face_03_senang_ceria.png"
+      },
+      {
+        "id": "face_04_kaget_melongo",
+        "name": "Kaget Melongo",
+        "tags": [
+          "komedi",
+          "kaget",
+          "ekspresif"
+        ],
+        "svg": "assets/base/svg/face_04_kaget_melongo.svg",
+        "png": "assets/base/png/face_04_kaget_melongo.png"
+      },
+      {
+        "id": "face_05_emosi_ngomel",
+        "name": "Emosi / Ngomel",
+        "tags": [
+          "marah",
+          "emosi",
+          "komedi"
+        ],
+        "svg": "assets/base/svg/face_05_emosi_ngomel.svg",
+        "png": "assets/base/png/face_05_emosi_ngomel.png"
+      },
+      {
+        "id": "face_06_bingung_loading",
+        "name": "Bingung / Loading",
+        "tags": [
+          "bingung",
+          "komedi",
+          "mikir"
+        ],
+        "svg": "assets/base/svg/face_06_bingung_loading.svg",
+        "png": "assets/base/png/face_06_bingung_loading.png"
+      },
+      {
+        "id": "face_07_sedih_mewek",
+        "name": "Sedih / Mewek",
+        "tags": [
+          "sedih",
+          "drama",
+          "komedi"
+        ],
+        "svg": "assets/base/svg/face_07_sedih_mewek.svg",
+        "png": "assets/base/png/face_07_sedih_mewek.png"
+      },
+      {
+        "id": "face_08_ngakak_parah",
+        "name": "Ngakak Parah",
+        "tags": [
+          "ketawa",
+          "komedi",
+          "senang"
+        ],
+        "svg": "assets/base/svg/face_08_ngakak_parah.svg",
+        "png": "assets/base/png/face_08_ngakak_parah.png"
+      }
+    ]
+  },
+  "categories": {
+    "rambut": [
+      {
+        "id": "rambut_01_jambul_tsunami",
+        "name": "Jambul Tsunami Raksasa",
+        "category": "rambut",
+        "gender": "male",
+        "tags": [
+          "signature",
+          "konyol",
+          "komedi",
+          "anak_muda",
+          "kampung"
+        ],
+        "hasBackLayer": false,
+        "replacesHeadgear": false,
+        "svg": "assets/rambut/svg/rambut_01_jambul_tsunami.svg",
+        "png": "assets/rambut/png/rambut_01_jambul_tsunami.png"
+      },
+      {
+        "id": "rambut_02_nanas_palem",
+        "name": "Rambut Nanas / Kelapa",
+        "category": "rambut",
+        "gender": "male",
+        "tags": [
+          "konyol",
+          "komedi",
+          "anak_muda",
+          "kampung",
+          "santai"
+        ],
+        "hasBackLayer": false,
+        "replacesHeadgear": false,
+        "svg": "assets/rambut/svg/rambut_02_nanas_palem.svg",
+        "png": "assets/rambut/png/rambut_02_nanas_palem.png"
+      },
+      {
+        "id": "rambut_03_antena_sinyal",
+        "name": "Antena 1 Helai Sinyal",
+        "category": "rambut",
+        "gender": "unisex",
+        "tags": [
+          "signature",
+          "konyol",
+          "komedi",
+          "unik"
+        ],
+        "hasBackLayer": false,
+        "replacesHeadgear": false,
+        "svg": "assets/rambut/svg/rambut_03_antena_sinyal.svg",
+        "png": "assets/rambut/png/rambut_03_antena_sinyal.png"
+      },
+      {
+        "id": "rambut_04_sarang_burung",
+        "name": "Sarang Burung + Telur",
+        "category": "rambut",
+        "gender": "male",
+        "tags": [
+          "konyol",
+          "komedi",
+          "kampung",
+          "rumah"
+        ],
+        "hasBackLayer": false,
+        "replacesHeadgear": false,
+        "svg": "assets/rambut/svg/rambut_04_sarang_burung.svg",
+        "png": "assets/rambut/png/rambut_04_sarang_burung.png"
+      },
+      {
+        "id": "rambut_05_brokoli_kribo",
+        "name": "Brokoli Kribo Jumbo",
+        "category": "rambut",
+        "gender": "unisex",
+        "tags": [
+          "konyol",
+          "komedi",
+          "anak_muda",
+          "gaul"
+        ],
+        "hasBackLayer": true,
+        "replacesHeadgear": false,
+        "svg": "assets/rambut/svg/rambut_05_brokoli_kribo.svg",
+        "png": "assets/rambut/png/rambut_05_brokoli_kribo.png",
+        "backSvg": "assets/rambut/svg/back/rambut_05_brokoli_kribo_back.svg",
+        "backPng": "assets/rambut/png/back/rambut_05_brokoli_kribo_back.png"
+      },
+      {
+        "id": "rambut_06_jamur_payung",
+        "name": "Jamur Payung Lebar",
+        "category": "rambut",
+        "gender": "male",
+        "tags": [
+          "konyol",
+          "komedi",
+          "pelajar",
+          "polos"
+        ],
+        "hasBackLayer": false,
+        "replacesHeadgear": false,
+        "svg": "assets/rambut/svg/rambut_06_jamur_payung.svg",
+        "png": "assets/rambut/png/rambut_06_jamur_payung.png"
+      },
+      {
+        "id": "rambut_07_sapu_ijuk",
+        "name": "Sapu Ijuk Tegak",
+        "category": "rambut",
+        "gender": "male",
+        "tags": [
+          "konyol",
+          "komedi",
+          "satpam",
+          "bapak_bapak",
+          "tukang"
+        ],
+        "hasBackLayer": false,
+        "replacesHeadgear": false,
+        "svg": "assets/rambut/svg/rambut_07_sapu_ijuk.svg",
+        "png": "assets/rambut/png/rambut_07_sapu_ijuk.png"
+      },
+      {
+        "id": "rambut_08_tanduk_setan",
+        "name": "Jambul Tanduk Kembar",
+        "category": "rambut",
+        "gender": "male",
+        "tags": [
+          "konyol",
+          "komedi",
+          "anak_muda",
+          "bandel"
+        ],
+        "hasBackLayer": false,
+        "replacesHeadgear": false,
+        "svg": "assets/rambut/svg/rambut_08_tanduk_setan.svg",
+        "png": "assets/rambut/png/rambut_08_tanduk_setan.png"
+      },
+      {
+        "id": "rambut_09_botak_3_helai",
+        "name": "Botak 3 Helai Pak RT",
+        "category": "rambut",
+        "gender": "male",
+        "tags": [
+          "konyol",
+          "bapak_bapak",
+          "kampung",
+          "senior",
+          "komedi"
+        ],
+        "hasBackLayer": false,
+        "replacesHeadgear": false,
+        "svg": "assets/rambut/svg/rambut_09_botak_3_helai.svg",
+        "png": "assets/rambut/png/rambut_09_botak_3_helai.png"
+      },
+      {
+        "id": "rambut_10_donat_bolong",
+        "name": "Donat Bolong Tengah",
+        "category": "rambut",
+        "gender": "male",
+        "tags": [
+          "konyol",
+          "komedi",
+          "bapak_bapak",
+          "unik"
+        ],
+        "hasBackLayer": false,
+        "replacesHeadgear": false,
+        "svg": "assets/rambut/svg/rambut_10_donat_bolong.svg",
+        "png": "assets/rambut/png/rambut_10_donat_bolong.png"
+      },
+      {
+        "id": "rambut_11_petir_kesetrum",
+        "name": "Kesetrum Petir Zig-Zag",
+        "category": "rambut",
+        "gender": "unisex",
+        "tags": [
+          "konyol",
+          "komedi",
+          "anak_muda",
+          "energik"
+        ],
+        "hasBackLayer": false,
+        "replacesHeadgear": false,
+        "svg": "assets/rambut/svg/rambut_11_petir_kesetrum.svg",
+        "png": "assets/rambut/png/rambut_11_petir_kesetrum.png"
+      },
+      {
+        "id": "rambut_12_mie_instan",
+        "name": "Keriting Mie Instan",
+        "category": "rambut",
+        "gender": "male",
+        "tags": [
+          "konyol",
+          "komedi",
+          "anak_muda",
+          "santai",
+          "nongkrong"
+        ],
+        "hasBackLayer": false,
+        "replacesHeadgear": false,
+        "svg": "assets/rambut/svg/rambut_12_mie_instan.svg",
+        "png": "assets/rambut/png/rambut_12_mie_instan.png"
+      },
+      {
+        "id": "rambut_13_keong_spiral",
+        "name": "Jambul Keong Spiral",
+        "category": "rambut",
+        "gender": "male",
+        "tags": [
+          "konyol",
+          "komedi",
+          "gaul",
+          "unik"
+        ],
+        "hasBackLayer": false,
+        "replacesHeadgear": false,
+        "svg": "assets/rambut/svg/rambut_13_keong_spiral.svg",
+        "png": "assets/rambut/png/rambut_13_keong_spiral.png"
+      },
+      {
+        "id": "rambut_14_kubus_kotak",
+        "name": "Rambut Kotak Balok",
+        "category": "rambut",
+        "gender": "male",
+        "tags": [
+          "konyol",
+          "komedi",
+          "kantor",
+          "pelajar",
+          "unik"
+        ],
+        "hasBackLayer": false,
+        "replacesHeadgear": false,
+        "svg": "assets/rambut/svg/rambut_14_kubus_kotak.svg",
+        "png": "assets/rambut/png/rambut_14_kubus_kotak.png"
+      },
+      {
+        "id": "rambut_15_air_mancur",
+        "name": "Kuncir Air Mancur",
+        "category": "rambut",
+        "gender": "unisex",
+        "tags": [
+          "konyol",
+          "komedi",
+          "rumah",
+          "santai"
+        ],
+        "hasBackLayer": false,
+        "replacesHeadgear": false,
+        "svg": "assets/rambut/svg/rambut_15_air_mancur.svg",
+        "png": "assets/rambut/png/rambut_15_air_mancur.png"
+      },
+      {
+        "id": "rambut_16_tirai_lebay",
+        "name": "Belah Tengah Tirai Lebay",
+        "category": "rambut",
+        "gender": "male",
+        "tags": [
+          "konyol",
+          "komedi",
+          "anak_muda",
+          "retro",
+          "gaul"
+        ],
+        "hasBackLayer": false,
+        "replacesHeadgear": false,
+        "svg": "assets/rambut/svg/rambut_16_tirai_lebay.svg",
+        "png": "assets/rambut/png/rambut_16_tirai_lebay.png"
+      },
+      {
+        "id": "rambut_17_ekor_komet",
+        "name": "Jambul Pisang Komet",
+        "category": "rambut",
+        "gender": "male",
+        "tags": [
+          "konyol",
+          "komedi",
+          "anak_muda",
+          "gaul",
+          "tukang"
+        ],
+        "hasBackLayer": false,
+        "replacesHeadgear": false,
+        "svg": "assets/rambut/svg/rambut_17_ekor_komet.svg",
+        "png": "assets/rambut/png/rambut_17_ekor_komet.png"
+      },
+      {
+        "id": "rambut_18_duri_landak",
+        "name": "Duri Durian / Landak",
+        "category": "rambut",
+        "gender": "male",
+        "tags": [
+          "konyol",
+          "komedi",
+          "anak_muda",
+          "pelajar"
+        ],
+        "hasBackLayer": false,
+        "replacesHeadgear": false,
+        "svg": "assets/rambut/svg/rambut_18_duri_landak.svg",
+        "png": "assets/rambut/png/rambut_18_duri_landak.png"
+      },
+      {
+        "id": "rambut_19_bob_rapi",
+        "name": "Bob Pendek Rapi",
+        "category": "rambut",
+        "gender": "female",
+        "tags": [
+          "rapih",
+          "kantor",
+          "anak_muda",
+          "modern",
+          "pelajar"
+        ],
+        "hasBackLayer": true,
+        "replacesHeadgear": false,
+        "svg": "assets/rambut/svg/rambut_19_bob_rapi.svg",
+        "png": "assets/rambut/png/rambut_19_bob_rapi.png",
+        "backSvg": "assets/rambut/svg/back/rambut_19_bob_rapi_back.svg",
+        "backPng": "assets/rambut/png/back/rambut_19_bob_rapi_back.png"
+      },
+      {
+        "id": "rambut_20_panjang_lurus_rapi",
+        "name": "Panjang Lurus Rapi",
+        "category": "rambut",
+        "gender": "female",
+        "tags": [
+          "signature",
+          "rapih",
+          "anak_muda",
+          "kantor",
+          "santai"
+        ],
+        "hasBackLayer": true,
+        "replacesHeadgear": false,
+        "svg": "assets/rambut/svg/rambut_20_panjang_lurus_rapi.svg",
+        "png": "assets/rambut/png/rambut_20_panjang_lurus_rapi.png",
+        "backSvg": "assets/rambut/svg/back/rambut_20_panjang_lurus_rapi_back.svg",
+        "backPng": "assets/rambut/png/back/rambut_20_panjang_lurus_rapi_back.png"
+      },
+      {
+        "id": "rambut_21_kuncir_kuda_rapi",
+        "name": "Kuncir Kuda Rapi",
+        "category": "rambut",
+        "gender": "female",
+        "tags": [
+          "rapih",
+          "sporty",
+          "anak_muda",
+          "pelajar"
+        ],
+        "hasBackLayer": true,
+        "replacesHeadgear": false,
+        "svg": "assets/rambut/svg/rambut_21_kuncir_kuda_rapi.svg",
+        "png": "assets/rambut/png/rambut_21_kuncir_kuda_rapi.png",
+        "backSvg": "assets/rambut/svg/back/rambut_21_kuncir_kuda_rapi_back.svg",
+        "backPng": "assets/rambut/png/back/rambut_21_kuncir_kuda_rapi_back.png"
+      },
+      {
+        "id": "rambut_22_kepang_samping_rapi",
+        "name": "Kepang Samping Rapi",
+        "category": "rambut",
+        "gender": "female",
+        "tags": [
+          "rapih",
+          "kampung",
+          "pelajar",
+          "ramah"
+        ],
+        "hasBackLayer": true,
+        "replacesHeadgear": false,
+        "svg": "assets/rambut/svg/rambut_22_kepang_samping_rapi.svg",
+        "png": "assets/rambut/png/rambut_22_kepang_samping_rapi.png",
+        "backSvg": "assets/rambut/svg/back/rambut_22_kepang_samping_rapi_back.svg",
+        "backPng": "assets/rambut/png/back/rambut_22_kepang_samping_rapi_back.png"
+      },
+      {
+        "id": "rambut_23_cepol_rapi_modern",
+        "name": "Cepol Rapi Modern",
+        "category": "rambut",
+        "gender": "female",
+        "tags": [
+          "rapih",
+          "ibu_ibu",
+          "kantor",
+          "rumah",
+          "elegan"
+        ],
+        "hasBackLayer": false,
+        "replacesHeadgear": false,
+        "svg": "assets/rambut/svg/rambut_23_cepol_rapi_modern.svg",
+        "png": "assets/rambut/png/rambut_23_cepol_rapi_modern.png"
+      },
+      {
+        "id": "rambut_24_gelombang_rapi",
+        "name": "Gelombang Sebahu Rapi",
+        "category": "rambut",
+        "gender": "female",
+        "tags": [
+          "rapih",
+          "kantor",
+          "anak_muda",
+          "elegan"
+        ],
+        "hasBackLayer": true,
+        "replacesHeadgear": false,
+        "svg": "assets/rambut/svg/rambut_24_gelombang_rapi.svg",
+        "png": "assets/rambut/png/rambut_24_gelombang_rapi.png",
+        "backSvg": "assets/rambut/svg/back/rambut_24_gelombang_rapi_back.svg",
+        "backPng": "assets/rambut/png/back/rambut_24_gelombang_rapi_back.png"
+      },
+      {
+        "id": "rambut_25_krudung_segiempat_navy",
+        "name": "Kerudung Segiempat Navy",
+        "category": "rambut",
+        "gender": "female",
+        "tags": [
+          "signature",
+          "rapih",
+          "krudung",
+          "muslimah",
+          "kantor",
+          "pelajar"
+        ],
+        "hasBackLayer": true,
+        "replacesHeadgear": true,
+        "svg": "assets/rambut/svg/rambut_25_krudung_segiempat_navy.svg",
+        "png": "assets/rambut/png/rambut_25_krudung_segiempat_navy.png",
+        "backSvg": "assets/rambut/svg/back/rambut_25_krudung_segiempat_navy_back.svg",
+        "backPng": "assets/rambut/png/back/rambut_25_krudung_segiempat_navy_back.png"
+      },
+      {
+        "id": "rambut_26_krudung_pashmina_rose",
+        "name": "Kerudung Pashmina Rose",
+        "category": "rambut",
+        "gender": "female",
+        "tags": [
+          "rapih",
+          "krudung",
+          "muslimah",
+          "anak_muda",
+          "modern",
+          "kantor"
+        ],
+        "hasBackLayer": true,
+        "replacesHeadgear": true,
+        "svg": "assets/rambut/svg/rambut_26_krudung_pashmina_rose.svg",
+        "png": "assets/rambut/png/rambut_26_krudung_pashmina_rose.png",
+        "backSvg": "assets/rambut/svg/back/rambut_26_krudung_pashmina_rose_back.svg",
+        "backPng": "assets/rambut/png/back/rambut_26_krudung_pashmina_rose_back.png"
+      },
+      {
+        "id": "rambut_27_krudung_bergo_sage",
+        "name": "Kerudung Bergo Sage",
+        "category": "rambut",
+        "gender": "female",
+        "tags": [
+          "rapih",
+          "krudung",
+          "muslimah",
+          "ibu_ibu",
+          "rumah",
+          "kampung"
+        ],
+        "hasBackLayer": true,
+        "replacesHeadgear": true,
+        "svg": "assets/rambut/svg/rambut_27_krudung_bergo_sage.svg",
+        "png": "assets/rambut/png/rambut_27_krudung_bergo_sage.png",
+        "backSvg": "assets/rambut/svg/back/rambut_27_krudung_bergo_sage_back.svg",
+        "backPng": "assets/rambut/png/back/rambut_27_krudung_bergo_sage_back.png"
+      },
+      {
+        "id": "rambut_28_krudung_syari_mocca",
+        "name": "Kerudung Syar'i Mocca",
+        "category": "rambut",
+        "gender": "female",
+        "tags": [
+          "rapih",
+          "krudung",
+          "muslimah",
+          "ibu_ibu",
+          "formal",
+          "elegan"
+        ],
+        "hasBackLayer": true,
+        "replacesHeadgear": true,
+        "svg": "assets/rambut/svg/rambut_28_krudung_syari_mocca.svg",
+        "png": "assets/rambut/png/rambut_28_krudung_syari_mocca.png",
+        "backSvg": "assets/rambut/svg/back/rambut_28_krudung_syari_mocca_back.svg",
+        "backPng": "assets/rambut/png/back/rambut_28_krudung_syari_mocca_back.png"
+      },
+      {
+        "id": "rambut_29_krudung_mustard_bros",
+        "name": "Kerudung Mustard Bros",
+        "category": "rambut",
+        "gender": "female",
+        "tags": [
+          "rapih",
+          "krudung",
+          "muslimah",
+          "anak_muda",
+          "ramah",
+          "kondangan"
+        ],
+        "hasBackLayer": true,
+        "replacesHeadgear": true,
+        "svg": "assets/rambut/svg/rambut_29_krudung_mustard_bros.svg",
+        "png": "assets/rambut/png/rambut_29_krudung_mustard_bros.png",
+        "backSvg": "assets/rambut/svg/back/rambut_29_krudung_mustard_bros_back.svg",
+        "backPng": "assets/rambut/png/back/rambut_29_krudung_mustard_bros_back.png"
+      },
+      {
+        "id": "rambut_30_krudung_hitam_elegan",
+        "name": "Kerudung Hitam Elegan",
+        "category": "rambut",
+        "gender": "female",
+        "tags": [
+          "rapih",
+          "krudung",
+          "muslimah",
+          "kantor",
+          "formal",
+          "modern"
+        ],
+        "hasBackLayer": true,
+        "replacesHeadgear": true,
+        "svg": "assets/rambut/svg/rambut_30_krudung_hitam_elegan.svg",
+        "png": "assets/rambut/png/rambut_30_krudung_hitam_elegan.png",
+        "backSvg": "assets/rambut/svg/back/rambut_30_krudung_hitam_elegan_back.svg",
+        "backPng": "assets/rambut/png/back/rambut_30_krudung_hitam_elegan_back.png"
+      }
+    ],
+    "baju": [
+      {
+        "id": "baju_01_kaos_santuy_toska",
+        "name": "Kaos Sablon SANTUY",
+        "category": "baju",
+        "gender": "unisex",
+        "tags": [
+          "signature",
+          "kampung",
+          "santai",
+          "komedi",
+          "anak_muda"
+        ],
+        "svg": "assets/baju/svg/baju_01_kaos_santuy_toska.svg",
+        "png": "assets/baju/png/baju_01_kaos_santuy_toska.png"
+      },
+      {
+        "id": "baju_02_kaos_raglan_oranye",
+        "name": "Kaos Raglan Oranye-Krem",
+        "category": "baju",
+        "gender": "unisex",
+        "tags": [
+          "signature",
+          "santai",
+          "anak_muda",
+          "kampung"
+        ],
+        "svg": "assets/baju/svg/baju_02_kaos_raglan_oranye.svg",
+        "png": "assets/baju/png/baju_02_kaos_raglan_oranye.png"
+      },
+      {
+        "id": "baju_03_kaos_oblong_putih",
+        "name": "Kaos Oblong Putih",
+        "category": "baju",
+        "gender": "unisex",
+        "tags": [
+          "santai",
+          "rumah",
+          "kampung",
+          "anak_muda"
+        ],
+        "svg": "assets/baju/svg/baju_03_kaos_oblong_putih.svg",
+        "png": "assets/baju/png/baju_03_kaos_oblong_putih.png"
+      },
+      {
+        "id": "baju_04_kaos_garis_pelaut",
+        "name": "Kaos Garis Biru Putih",
+        "category": "baju",
+        "gender": "unisex",
+        "tags": [
+          "santai",
+          "anak_muda",
+          "komedi"
+        ],
+        "svg": "assets/baju/svg/baju_04_kaos_garis_pelaut.svg",
+        "png": "assets/baju/png/baju_04_kaos_garis_pelaut.png"
+      },
+      {
+        "id": "baju_05_singlet_putih",
+        "name": "Singlet Putih Santai",
+        "category": "baju",
+        "gender": "male",
+        "tags": [
+          "rumah",
+          "kampung",
+          "bapak_bapak",
+          "komedi"
+        ],
+        "svg": "assets/baju/svg/baju_05_singlet_putih.svg",
+        "png": "assets/baju/png/baju_05_singlet_putih.png"
+      },
+      {
+        "id": "baju_06_batik_kawung_coklat",
+        "name": "Kemeja Batik Kawung",
+        "category": "baju",
+        "gender": "male",
+        "tags": [
+          "formal",
+          "tradisional",
+          "bapak_bapak",
+          "kondangan",
+          "kantor"
+        ],
+        "svg": "assets/baju/svg/baju_06_batik_kawung_coklat.svg",
+        "png": "assets/baju/png/baju_06_batik_kawung_coklat.png"
+      },
+      {
+        "id": "baju_07_batik_mega_mendung",
+        "name": "Batik Mega Mendung Biru",
+        "category": "baju",
+        "gender": "unisex",
+        "tags": [
+          "formal",
+          "tradisional",
+          "kantor",
+          "kondangan"
+        ],
+        "svg": "assets/baju/svg/baju_07_batik_mega_mendung.svg",
+        "png": "assets/baju/png/baju_07_batik_mega_mendung.png"
+      },
+      {
+        "id": "baju_08_baju_koko_putih",
+        "name": "Baju Koko Putih Bordir",
+        "category": "baju",
+        "gender": "male",
+        "tags": [
+          "muslim",
+          "formal",
+          "kampung",
+          "bapak_bapak",
+          "rapi"
+        ],
+        "svg": "assets/baju/svg/baju_08_baju_koko_putih.svg",
+        "png": "assets/baju/png/baju_08_baju_koko_putih.png"
+      },
+      {
+        "id": "baju_09_kemeja_putih_kantor",
+        "name": "Kemeja Putih Kantor",
+        "category": "baju",
+        "gender": "unisex",
+        "tags": [
+          "kantor",
+          "formal",
+          "rapi",
+          "pelajar"
+        ],
+        "svg": "assets/baju/svg/baju_09_kemeja_putih_kantor.svg",
+        "png": "assets/baju/png/baju_09_kemeja_putih_kantor.png"
+      },
+      {
+        "id": "baju_10_kemeja_flanel_kotak",
+        "name": "Kemeja Flanel Kotak",
+        "category": "baju",
+        "gender": "unisex",
+        "tags": [
+          "anak_muda",
+          "santai",
+          "nongkrong",
+          "gaul"
+        ],
+        "svg": "assets/baju/svg/baju_10_kemeja_flanel_kotak.svg",
+        "png": "assets/baju/png/baju_10_kemeja_flanel_kotak.png"
+      },
+      {
+        "id": "baju_11_jas_hitam_formal",
+        "name": "Jas Hitam Formal",
+        "category": "baju",
+        "gender": "male",
+        "tags": [
+          "formal",
+          "kantor",
+          "bos",
+          "kondangan"
+        ],
+        "svg": "assets/baju/svg/baju_11_jas_hitam_formal.svg",
+        "png": "assets/baju/png/baju_11_jas_hitam_formal.png"
+      },
+      {
+        "id": "baju_12_jaket_ojol_hijau",
+        "name": "Jaket Ojol Hijau",
+        "category": "baju",
+        "gender": "unisex",
+        "tags": [
+          "profesi",
+          "ojol",
+          "komedi",
+          "kota",
+          "jalanan"
+        ],
+        "svg": "assets/baju/svg/baju_12_jaket_ojol_hijau.svg",
+        "png": "assets/baju/png/baju_12_jaket_ojol_hijau.png"
+      },
+      {
+        "id": "baju_13_rompi_proyek_oranye",
+        "name": "Rompi Proyek Safety",
+        "category": "baju",
+        "gender": "unisex",
+        "tags": [
+          "profesi",
+          "tukang",
+          "proyek",
+          "komedi"
+        ],
+        "svg": "assets/baju/svg/baju_13_rompi_proyek_oranye.svg",
+        "png": "assets/baju/png/baju_13_rompi_proyek_oranye.png"
+      },
+      {
+        "id": "baju_14_hoodie_abu_tali",
+        "name": "Hoodie Abu Kasual",
+        "category": "baju",
+        "gender": "unisex",
+        "tags": [
+          "anak_muda",
+          "santai",
+          "nongkrong",
+          "modern"
+        ],
+        "svg": "assets/baju/svg/baju_14_hoodie_abu_tali.svg",
+        "png": "assets/baju/png/baju_14_hoodie_abu_tali.png"
+      },
+      {
+        "id": "baju_15_jaket_denim_biru",
+        "name": "Jaket Denim Biru",
+        "category": "baju",
+        "gender": "unisex",
+        "tags": [
+          "anak_muda",
+          "gaul",
+          "nongkrong",
+          "santai"
+        ],
+        "svg": "assets/baju/svg/baju_15_jaket_denim_biru.svg",
+        "png": "assets/baju/png/baju_15_jaket_denim_biru.png"
+      },
+      {
+        "id": "baju_16_seragam_sma_putih",
+        "name": "Seragam SMA Putih OSIS",
+        "category": "baju",
+        "gender": "unisex",
+        "tags": [
+          "pelajar",
+          "sekolah",
+          "anak_muda",
+          "komedi"
+        ],
+        "svg": "assets/baju/svg/baju_16_seragam_sma_putih.svg",
+        "png": "assets/baju/png/baju_16_seragam_sma_putih.png"
+      },
+      {
+        "id": "baju_17_seragam_pns_khaki",
+        "name": "Seragam Dinas Khaki",
+        "category": "baju",
+        "gender": "unisex",
+        "tags": [
+          "profesi",
+          "kantor",
+          "bapak_bapak",
+          "ibu_ibu",
+          "formal"
+        ],
+        "svg": "assets/baju/svg/baju_17_seragam_pns_khaki.svg",
+        "png": "assets/baju/png/baju_17_seragam_pns_khaki.png"
+      },
+      {
+        "id": "baju_18_seragam_satpam",
+        "name": "Seragam Satpam",
+        "category": "baju",
+        "gender": "male",
+        "tags": [
+          "profesi",
+          "satpam",
+          "kampung",
+          "komedi"
+        ],
+        "svg": "assets/baju/svg/baju_18_seragam_satpam.svg",
+        "png": "assets/baju/png/baju_18_seragam_satpam.png"
+      },
+      {
+        "id": "baju_19_jersey_bola_merah",
+        "name": "Jersey Bola Merah #10",
+        "category": "baju",
+        "gender": "unisex",
+        "tags": [
+          "sporty",
+          "anak_muda",
+          "kampung",
+          "santai"
+        ],
+        "svg": "assets/baju/svg/baju_19_jersey_bola_merah.svg",
+        "png": "assets/baju/png/baju_19_jersey_bola_merah.png"
+      },
+      {
+        "id": "baju_20_sweater_rajut_kuning",
+        "name": "Sweater Rajut Mustard",
+        "category": "baju",
+        "gender": "unisex",
+        "tags": [
+          "santai",
+          "anak_muda",
+          "ramah",
+          "hangat"
+        ],
+        "svg": "assets/baju/svg/baju_20_sweater_rajut_kuning.svg",
+        "png": "assets/baju/png/baju_20_sweater_rajut_kuning.png"
+      },
+      {
+        "id": "baju_21_kaos_polo_hijau",
+        "name": "Kaos Polo Hijau Botol",
+        "category": "baju",
+        "gender": "unisex",
+        "tags": [
+          "bapak_bapak",
+          "santai",
+          "rapi",
+          "kantor"
+        ],
+        "svg": "assets/baju/svg/baju_21_kaos_polo_hijau.svg",
+        "png": "assets/baju/png/baju_21_kaos_polo_hijau.png"
+      },
+      {
+        "id": "baju_22_jaket_bomber_army",
+        "name": "Jaket Bomber Army",
+        "category": "baju",
+        "gender": "unisex",
+        "tags": [
+          "anak_muda",
+          "gaul",
+          "nongkrong",
+          "keren"
+        ],
+        "svg": "assets/baju/svg/baju_22_jaket_bomber_army.svg",
+        "png": "assets/baju/png/baju_22_jaket_bomber_army.png"
+      },
+      {
+        "id": "baju_23_daster_bunga_kuning",
+        "name": "Daster Bunga Kuning",
+        "category": "baju",
+        "gender": "female",
+        "tags": [
+          "ibu_ibu",
+          "rumah",
+          "kampung",
+          "komedi",
+          "signature"
+        ],
+        "svg": "assets/baju/svg/baju_23_daster_bunga_kuning.svg",
+        "png": "assets/baju/png/baju_23_daster_bunga_kuning.png"
+      },
+      {
+        "id": "baju_24_daster_batik_biru",
+        "name": "Daster Batik Biru",
+        "category": "baju",
+        "gender": "female",
+        "tags": [
+          "ibu_ibu",
+          "rumah",
+          "kampung",
+          "santai"
+        ],
+        "svg": "assets/baju/svg/baju_24_daster_batik_biru.svg",
+        "png": "assets/baju/png/baju_24_daster_batik_biru.png"
+      },
+      {
+        "id": "baju_25_kebaya_kartini_pink",
+        "name": "Kebaya Kartini Pink",
+        "category": "baju",
+        "gender": "female",
+        "tags": [
+          "tradisional",
+          "formal",
+          "kondangan",
+          "ibu_ibu",
+          "elegan"
+        ],
+        "svg": "assets/baju/svg/baju_25_kebaya_kartini_pink.svg",
+        "png": "assets/baju/png/baju_25_kebaya_kartini_pink.png"
+      },
+      {
+        "id": "baju_26_blus_kantor_cream",
+        "name": "Blus Kantor Pita Krem",
+        "category": "baju",
+        "gender": "female",
+        "tags": [
+          "kantor",
+          "formal",
+          "elegan",
+          "anak_muda"
+        ],
+        "svg": "assets/baju/svg/baju_26_blus_kantor_cream.svg",
+        "png": "assets/baju/png/baju_26_blus_kantor_cream.png"
+      },
+      {
+        "id": "baju_27_cardigan_rajut_coral",
+        "name": "Cardigan Rajut Coral",
+        "category": "baju",
+        "gender": "female",
+        "tags": [
+          "anak_muda",
+          "santai",
+          "kantor",
+          "modern"
+        ],
+        "svg": "assets/baju/svg/baju_27_cardigan_rajut_coral.svg",
+        "png": "assets/baju/png/baju_27_cardigan_rajut_coral.png"
+      },
+      {
+        "id": "baju_28_tunik_muslimah_sage",
+        "name": "Tunik Muslimah Sage",
+        "category": "baju",
+        "gender": "female",
+        "tags": [
+          "muslimah",
+          "rapi",
+          "kantor",
+          "ibu_ibu",
+          "modern"
+        ],
+        "svg": "assets/baju/svg/baju_28_tunik_muslimah_sage.svg",
+        "png": "assets/baju/png/baju_28_tunik_muslimah_sage.png"
+      },
+      {
+        "id": "baju_29_kaos_oversize_pastel",
+        "name": "Kaos Pastel Grafis Bintang",
+        "category": "baju",
+        "gender": "female",
+        "tags": [
+          "anak_muda",
+          "santai",
+          "imut",
+          "nongkrong"
+        ],
+        "svg": "assets/baju/svg/baju_29_kaos_oversize_pastel.svg",
+        "png": "assets/baju/png/baju_29_kaos_oversize_pastel.png"
+      },
+      {
+        "id": "baju_30_jaket_varsity_kampus",
+        "name": "Jaket Varsity Kampus",
+        "category": "baju",
+        "gender": "unisex",
+        "tags": [
+          "anak_muda",
+          "pelajar",
+          "gaul",
+          "sporty"
+        ],
+        "svg": "assets/baju/svg/baju_30_jaket_varsity_kampus.svg",
+        "png": "assets/baju/png/baju_30_jaket_varsity_kampus.png"
+      }
+    ],
+    "celana": [
+      {
+        "id": "celana_01_sarung_tenun_ikat",
+        "name": "Sarung Tenun Ikat Nusantara",
+        "category": "celana",
+        "gender": "male",
+        "tags": [
+          "signature",
+          "kampung",
+          "bapak_bapak",
+          "tradisional",
+          "santai"
+        ],
+        "svg": "assets/celana/svg/celana_01_sarung_tenun_ikat.svg",
+        "png": "assets/celana/png/celana_01_sarung_tenun_ikat.png"
+      },
+      {
+        "id": "celana_02_sarung_hijau_wadimor",
+        "name": "Sarung Hijau Garis Emas",
+        "category": "celana",
+        "gender": "male",
+        "tags": [
+          "kampung",
+          "muslim",
+          "bapak_bapak",
+          "santai"
+        ],
+        "svg": "assets/celana/svg/celana_02_sarung_hijau_wadimor.svg",
+        "png": "assets/celana/png/celana_02_sarung_hijau_wadimor.png"
+      },
+      {
+        "id": "celana_03_sarung_ungu_kotak",
+        "name": "Sarung Ungu Kotak Perak",
+        "category": "celana",
+        "gender": "male",
+        "tags": [
+          "kampung",
+          "muslim",
+          "santai",
+          "rumah"
+        ],
+        "svg": "assets/celana/svg/celana_03_sarung_ungu_kotak.svg",
+        "png": "assets/celana/png/celana_03_sarung_ungu_kotak.png"
+      },
+      {
+        "id": "celana_04_sarung_hitam_polos",
+        "name": "Sarung Hitam Tumpal Perak",
+        "category": "celana",
+        "gender": "male",
+        "tags": [
+          "muslim",
+          "formal",
+          "rapi",
+          "bapak_bapak"
+        ],
+        "svg": "assets/celana/svg/celana_04_sarung_hitam_polos.svg",
+        "png": "assets/celana/png/celana_04_sarung_hitam_polos.png"
+      },
+      {
+        "id": "celana_05_jeans_biru_klasik",
+        "name": "Jeans Biru Klasik",
+        "category": "celana",
+        "gender": "unisex",
+        "tags": [
+          "signature",
+          "santai",
+          "anak_muda",
+          "nongkrong",
+          "tukang"
+        ],
+        "svg": "assets/celana/svg/celana_05_jeans_biru_klasik.svg",
+        "png": "assets/celana/png/celana_05_jeans_biru_klasik.png"
+      },
+      {
+        "id": "celana_06_jeans_hitam_slim",
+        "name": "Jeans Hitam Slim",
+        "category": "celana",
+        "gender": "unisex",
+        "tags": [
+          "anak_muda",
+          "gaul",
+          "kantor",
+          "modern"
+        ],
+        "svg": "assets/celana/svg/celana_06_jeans_hitam_slim.svg",
+        "png": "assets/celana/png/celana_06_jeans_hitam_slim.png"
+      },
+      {
+        "id": "celana_07_jeans_sobek_gaul",
+        "name": "Jeans Sobek Gaul",
+        "category": "celana",
+        "gender": "unisex",
+        "tags": [
+          "anak_muda",
+          "gaul",
+          "nongkrong",
+          "komedi"
+        ],
+        "svg": "assets/celana/svg/celana_07_jeans_sobek_gaul.svg",
+        "png": "assets/celana/png/celana_07_jeans_sobek_gaul.png"
+      },
+      {
+        "id": "celana_08_chino_khaki",
+        "name": "Celana Chino Khaki",
+        "category": "celana",
+        "gender": "unisex",
+        "tags": [
+          "rapi",
+          "kantor",
+          "anak_muda",
+          "santai"
+        ],
+        "svg": "assets/celana/svg/celana_08_chino_khaki.svg",
+        "png": "assets/celana/png/celana_08_chino_khaki.png"
+      },
+      {
+        "id": "celana_09_bahan_hitam_kantor",
+        "name": "Celana Bahan Hitam Formal",
+        "category": "celana",
+        "gender": "unisex",
+        "tags": [
+          "formal",
+          "kantor",
+          "bos",
+          "kondangan"
+        ],
+        "svg": "assets/celana/svg/celana_09_bahan_hitam_kantor.svg",
+        "png": "assets/celana/png/celana_09_bahan_hitam_kantor.png"
+      },
+      {
+        "id": "celana_10_kargo_hijau_army",
+        "name": "Celana Kargo Army",
+        "category": "celana",
+        "gender": "unisex",
+        "tags": [
+          "anak_muda",
+          "tukang",
+          "nongkrong",
+          "proyek"
+        ],
+        "svg": "assets/celana/svg/celana_10_kargo_hijau_army.svg",
+        "png": "assets/celana/png/celana_10_kargo_hijau_army.png"
+      },
+      {
+        "id": "celana_11_training_garis_putih",
+        "name": "Celana Training Garis Putih",
+        "category": "celana",
+        "gender": "unisex",
+        "tags": [
+          "sporty",
+          "santai",
+          "rumah",
+          "kampung",
+          "bapak_bapak"
+        ],
+        "svg": "assets/celana/svg/celana_11_training_garis_putih.svg",
+        "png": "assets/celana/png/celana_11_training_garis_putih.png"
+      },
+      {
+        "id": "celana_12_jogger_abu",
+        "name": "Celana Jogger Abu",
+        "category": "celana",
+        "gender": "unisex",
+        "tags": [
+          "santai",
+          "anak_muda",
+          "sporty",
+          "modern"
+        ],
+        "svg": "assets/celana/svg/celana_12_jogger_abu.svg",
+        "png": "assets/celana/png/celana_12_jogger_abu.png"
+      },
+      {
+        "id": "celana_13_kolor_santai_biru",
+        "name": "Celana Kolor Santai",
+        "category": "celana",
+        "gender": "male",
+        "tags": [
+          "rumah",
+          "kampung",
+          "komedi",
+          "bapak_bapak",
+          "santai"
+        ],
+        "svg": "assets/celana/svg/celana_13_kolor_santai_biru.svg",
+        "png": "assets/celana/png/celana_13_kolor_santai_biru.png"
+      },
+      {
+        "id": "celana_14_pendek_hawaii",
+        "name": "Celana Pendek Pantai",
+        "category": "celana",
+        "gender": "unisex",
+        "tags": [
+          "santai",
+          "liburan",
+          "komedi",
+          "anak_muda"
+        ],
+        "svg": "assets/celana/svg/celana_14_pendek_hawaii.svg",
+        "png": "assets/celana/png/celana_14_pendek_hawaii.png"
+      },
+      {
+        "id": "celana_15_pendek_jeans",
+        "name": "Celana Pendek Denim",
+        "category": "celana",
+        "gender": "unisex",
+        "tags": [
+          "santai",
+          "anak_muda",
+          "nongkrong"
+        ],
+        "svg": "assets/celana/svg/celana_15_pendek_jeans.svg",
+        "png": "assets/celana/png/celana_15_pendek_jeans.png"
+      },
+      {
+        "id": "celana_16_pendek_kargo_coklat",
+        "name": "Celana Pendek Kargo",
+        "category": "celana",
+        "gender": "male",
+        "tags": [
+          "santai",
+          "bapak_bapak",
+          "tukang",
+          "kampung"
+        ],
+        "svg": "assets/celana/svg/celana_16_pendek_kargo_coklat.svg",
+        "png": "assets/celana/png/celana_16_pendek_kargo_coklat.png"
+      },
+      {
+        "id": "celana_17_celana_bola_putih",
+        "name": "Celana Bola Putih Merah",
+        "category": "celana",
+        "gender": "unisex",
+        "tags": [
+          "sporty",
+          "anak_muda",
+          "kampung"
+        ],
+        "svg": "assets/celana/svg/celana_17_celana_bola_putih.svg",
+        "png": "assets/celana/png/celana_17_celana_bola_putih.png"
+      },
+      {
+        "id": "celana_18_celana_abu_sma",
+        "name": "Celana Abu-Abu SMA",
+        "category": "celana",
+        "gender": "male",
+        "tags": [
+          "pelajar",
+          "sekolah",
+          "anak_muda"
+        ],
+        "svg": "assets/celana/svg/celana_18_celana_abu_sma.svg",
+        "png": "assets/celana/png/celana_18_celana_abu_sma.png"
+      },
+      {
+        "id": "celana_19_celana_pns_khaki",
+        "name": "Celana Dinas Khaki",
+        "category": "celana",
+        "gender": "unisex",
+        "tags": [
+          "profesi",
+          "kantor",
+          "formal",
+          "bapak_bapak",
+          "ibu_ibu"
+        ],
+        "svg": "assets/celana/svg/celana_19_celana_pns_khaki.svg",
+        "png": "assets/celana/png/celana_19_celana_pns_khaki.png"
+      },
+      {
+        "id": "celana_20_celana_batik_santai",
+        "name": "Celana Batik Kawung Santai",
+        "category": "celana",
+        "gender": "unisex",
+        "tags": [
+          "kampung",
+          "rumah",
+          "tradisional",
+          "santai"
+        ],
+        "svg": "assets/celana/svg/celana_20_celana_batik_santai.svg",
+        "png": "assets/celana/png/celana_20_celana_batik_santai.png"
+      },
+      {
+        "id": "celana_21_celana_piyama_garis",
+        "name": "Celana Piyama Garis",
+        "category": "celana",
+        "gender": "unisex",
+        "tags": [
+          "rumah",
+          "komedi",
+          "santai",
+          "tidur"
+        ],
+        "svg": "assets/celana/svg/celana_21_celana_piyama_garis.svg",
+        "png": "assets/celana/png/celana_21_celana_piyama_garis.png"
+      },
+      {
+        "id": "celana_22_rok_span_hitam",
+        "name": "Rok Span Hitam Kantor",
+        "category": "celana",
+        "gender": "female",
+        "tags": [
+          "kantor",
+          "formal",
+          "elegan"
+        ],
+        "svg": "assets/celana/svg/celana_22_rok_span_hitam.svg",
+        "png": "assets/celana/png/celana_22_rok_span_hitam.png"
+      },
+      {
+        "id": "celana_23_rok_lipit_abu_sma",
+        "name": "Rok Lipit Abu SMA",
+        "category": "celana",
+        "gender": "female",
+        "tags": [
+          "pelajar",
+          "sekolah",
+          "anak_muda"
+        ],
+        "svg": "assets/celana/svg/celana_23_rok_lipit_abu_sma.svg",
+        "png": "assets/celana/png/celana_23_rok_lipit_abu_sma.png"
+      },
+      {
+        "id": "celana_24_rok_panjang_plisket_mocca",
+        "name": "Rok Plisket Panjang Mocca",
+        "category": "celana",
+        "gender": "female",
+        "tags": [
+          "muslimah",
+          "modern",
+          "kantor",
+          "anak_muda"
+        ],
+        "svg": "assets/celana/svg/celana_24_rok_panjang_plisket_mocca.svg",
+        "png": "assets/celana/png/celana_24_rok_panjang_plisket_mocca.png"
+      },
+      {
+        "id": "celana_25_rok_batik_lilit",
+        "name": "Rok Batik Lilit Tradisional",
+        "category": "celana",
+        "gender": "female",
+        "tags": [
+          "tradisional",
+          "formal",
+          "kondangan",
+          "ibu_ibu"
+        ],
+        "svg": "assets/celana/svg/celana_25_rok_batik_lilit.svg",
+        "png": "assets/celana/png/celana_25_rok_batik_lilit.png"
+      },
+      {
+        "id": "celana_26_rok_denim_biru",
+        "name": "Rok Denim A-Line",
+        "category": "celana",
+        "gender": "female",
+        "tags": [
+          "anak_muda",
+          "santai",
+          "nongkrong",
+          "modern"
+        ],
+        "svg": "assets/celana/svg/celana_26_rok_denim_biru.svg",
+        "png": "assets/celana/png/celana_26_rok_denim_biru.png"
+      },
+      {
+        "id": "celana_27_rok_bunga_daster",
+        "name": "Bawahan Daster Bunga",
+        "category": "celana",
+        "gender": "female",
+        "tags": [
+          "ibu_ibu",
+          "rumah",
+          "kampung",
+          "komedi",
+          "signature"
+        ],
+        "svg": "assets/celana/svg/celana_27_rok_bunga_daster.svg",
+        "png": "assets/celana/png/celana_27_rok_bunga_daster.png"
+      },
+      {
+        "id": "celana_28_celana_kulot_cream",
+        "name": "Celana Kulot Krem",
+        "category": "celana",
+        "gender": "female",
+        "tags": [
+          "kantor",
+          "modern",
+          "elegan",
+          "anak_muda"
+        ],
+        "svg": "assets/celana/svg/celana_28_celana_kulot_cream.svg",
+        "png": "assets/celana/png/celana_28_celana_kulot_cream.png"
+      },
+      {
+        "id": "celana_29_celana_palazzo_navy",
+        "name": "Celana Palazzo Navy",
+        "category": "celana",
+        "gender": "female",
+        "tags": [
+          "kantor",
+          "formal",
+          "muslimah",
+          "elegan"
+        ],
+        "svg": "assets/celana/svg/celana_29_celana_palazzo_navy.svg",
+        "png": "assets/celana/png/celana_29_celana_palazzo_navy.png"
+      },
+      {
+        "id": "celana_30_rok_panjang_sage",
+        "name": "Rok Panjang Muslimah Sage",
+        "category": "celana",
+        "gender": "female",
+        "tags": [
+          "muslimah",
+          "rapi",
+          "ibu_ibu",
+          "kantor",
+          "modern"
+        ],
+        "svg": "assets/celana/svg/celana_30_rok_panjang_sage.svg",
+        "png": "assets/celana/png/celana_30_rok_panjang_sage.png"
+      }
+    ],
+    "aksesoris": [
+      {
+        "id": "aks_01_bucket_hat_santai",
+        "name": "Topi Bucket Hat Santai",
+        "category": "aksesoris",
+        "gender": "unisex",
+        "socket": "headgear",
+        "replacesHair": false,
+        "tags": [
+          "signature",
+          "anak_muda",
+          "santai",
+          "nongkrong",
+          "kampung"
+        ],
+        "svg": "assets/aksesoris/svg/aks_01_bucket_hat_santai.svg",
+        "png": "assets/aksesoris/png/aks_01_bucket_hat_santai.png"
+      },
+      {
+        "id": "aks_02_peci_hitam",
+        "name": "Peci Hitam Beludru",
+        "category": "aksesoris",
+        "gender": "male",
+        "socket": "headgear",
+        "replacesHair": false,
+        "tags": [
+          "muslim",
+          "bapak_bapak",
+          "kampung",
+          "formal",
+          "tradisional"
+        ],
+        "svg": "assets/aksesoris/svg/aks_02_peci_hitam.svg",
+        "png": "assets/aksesoris/png/aks_02_peci_hitam.png"
+      },
+      {
+        "id": "aks_03_blangkon_jawa",
+        "name": "Blangkon Batik Jawa",
+        "category": "aksesoris",
+        "gender": "male",
+        "socket": "headgear",
+        "replacesHair": false,
+        "tags": [
+          "tradisional",
+          "kampung",
+          "bapak_bapak",
+          "komedi"
+        ],
+        "svg": "assets/aksesoris/svg/aks_03_blangkon_jawa.svg",
+        "png": "assets/aksesoris/png/aks_03_blangkon_jawa.png"
+      },
+      {
+        "id": "aks_04_topi_baseball_biru",
+        "name": "Topi Baseball Kasual",
+        "category": "aksesoris",
+        "gender": "unisex",
+        "socket": "headgear",
+        "replacesHair": false,
+        "tags": [
+          "anak_muda",
+          "santai",
+          "sporty",
+          "nongkrong"
+        ],
+        "svg": "assets/aksesoris/svg/aks_04_topi_baseball_biru.svg",
+        "png": "assets/aksesoris/png/aks_04_topi_baseball_biru.png"
+      },
+      {
+        "id": "aks_05_caping_petani",
+        "name": "Caping Anyaman Bambu",
+        "category": "aksesoris",
+        "gender": "unisex",
+        "socket": "headgear",
+        "replacesHair": false,
+        "tags": [
+          "kampung",
+          "petani",
+          "tradisional",
+          "komedi"
+        ],
+        "svg": "assets/aksesoris/svg/aks_05_caping_petani.svg",
+        "png": "assets/aksesoris/png/aks_05_caping_petani.png"
+      },
+      {
+        "id": "aks_06_helm_proyek_kuning",
+        "name": "Helm Proyek Kuning",
+        "category": "aksesoris",
+        "gender": "unisex",
+        "socket": "headgear",
+        "replacesHair": false,
+        "tags": [
+          "profesi",
+          "tukang",
+          "proyek",
+          "komedi"
+        ],
+        "svg": "assets/aksesoris/svg/aks_06_helm_proyek_kuning.svg",
+        "png": "assets/aksesoris/png/aks_06_helm_proyek_kuning.png"
+      },
+      {
+        "id": "aks_07_helm_ojol_hijau",
+        "name": "Helm Ojol Hijau",
+        "category": "aksesoris",
+        "gender": "unisex",
+        "socket": "headgear",
+        "replacesHair": true,
+        "tags": [
+          "profesi",
+          "ojol",
+          "jalanan",
+          "komedi"
+        ],
+        "svg": "assets/aksesoris/svg/aks_07_helm_ojol_hijau.svg",
+        "png": "assets/aksesoris/png/aks_07_helm_ojol_hijau.png"
+      },
+      {
+        "id": "aks_08_bando_pita_merah",
+        "name": "Bando Pita Merah",
+        "category": "aksesoris",
+        "gender": "female",
+        "socket": "headgear",
+        "replacesHair": false,
+        "tags": [
+          "imut",
+          "anak_muda",
+          "ibu_ibu",
+          "santai"
+        ],
+        "svg": "assets/aksesoris/svg/aks_08_bando_pita_merah.svg",
+        "png": "assets/aksesoris/png/aks_08_bando_pita_merah.png"
+      },
+      {
+        "id": "aks_09_headphone_studio",
+        "name": "Headphone Studio",
+        "category": "aksesoris",
+        "gender": "unisex",
+        "socket": "headgear",
+        "replacesHair": false,
+        "tags": [
+          "anak_muda",
+          "gaul",
+          "musik",
+          "modern"
+        ],
+        "svg": "assets/aksesoris/svg/aks_09_headphone_studio.svg",
+        "png": "assets/aksesoris/png/aks_09_headphone_studio.png"
+      },
+      {
+        "id": "aks_10_udeng_bali",
+        "name": "Udeng Ikat Kepala",
+        "category": "aksesoris",
+        "gender": "male",
+        "socket": "headgear",
+        "replacesHair": false,
+        "tags": [
+          "tradisional",
+          "komedi",
+          "unik",
+          "kampung",
+          "liburan"
+        ],
+        "svg": "assets/aksesoris/svg/aks_10_udeng_bali.svg",
+        "png": "assets/aksesoris/png/aks_10_udeng_bali.png"
+      },
+      {
+        "id": "aks_11_kacamata_bulat",
+        "name": "Kacamata Bulat Pintar",
+        "category": "aksesoris",
+        "gender": "unisex",
+        "socket": "eyewear",
+        "replacesHair": false,
+        "tags": [
+          "pelajar",
+          "kantor",
+          "pintar",
+          "santai"
+        ],
+        "svg": "assets/aksesoris/svg/aks_11_kacamata_bulat.svg",
+        "png": "assets/aksesoris/png/aks_11_kacamata_bulat.png"
+      },
+      {
+        "id": "aks_12_kacamata_kotak_tebal",
+        "name": "Kacamata Kotak Tebal",
+        "category": "aksesoris",
+        "gender": "unisex",
+        "socket": "eyewear",
+        "replacesHair": false,
+        "tags": [
+          "kantor",
+          "formal",
+          "bapak_bapak",
+          "serius"
+        ],
+        "svg": "assets/aksesoris/svg/aks_12_kacamata_kotak_tebal.svg",
+        "png": "assets/aksesoris/png/aks_12_kacamata_kotak_tebal.png"
+      },
+      {
+        "id": "aks_13_kacamata_hitam_gaul",
+        "name": "Kacamata Hitam Gaul",
+        "category": "aksesoris",
+        "gender": "unisex",
+        "socket": "eyewear",
+        "replacesHair": false,
+        "tags": [
+          "gaul",
+          "komedi",
+          "anak_muda",
+          "bos"
+        ],
+        "svg": "assets/aksesoris/svg/aks_13_kacamata_hitam_gaul.svg",
+        "png": "assets/aksesoris/png/aks_13_kacamata_hitam_gaul.png"
+      },
+      {
+        "id": "aks_14_kacamata_baca_ibu",
+        "name": "Kacamata Cat-Eye Ibu",
+        "category": "aksesoris",
+        "gender": "female",
+        "socket": "eyewear",
+        "replacesHair": false,
+        "tags": [
+          "ibu_ibu",
+          "kantor",
+          "guru",
+          "komedi"
+        ],
+        "svg": "assets/aksesoris/svg/aks_14_kacamata_baca_ibu.svg",
+        "png": "assets/aksesoris/png/aks_14_kacamata_baca_ibu.png"
+      },
+      {
+        "id": "aks_15_kacamata_3d_retro",
+        "name": "Kacamata 3D Bioskop",
+        "category": "aksesoris",
+        "gender": "unisex",
+        "socket": "eyewear",
+        "replacesHair": false,
+        "tags": [
+          "komedi",
+          "anak_muda",
+          "gaul",
+          "unik"
+        ],
+        "svg": "assets/aksesoris/svg/aks_15_kacamata_3d_retro.svg",
+        "png": "assets/aksesoris/png/aks_15_kacamata_3d_retro.png"
+      },
+      {
+        "id": "aks_16_kumis_melintir",
+        "name": "Kumis Melintir Komedi",
+        "category": "aksesoris",
+        "gender": "male",
+        "socket": "face",
+        "replacesHair": false,
+        "tags": [
+          "komedi",
+          "bapak_bapak",
+          "juragan",
+          "unik"
+        ],
+        "svg": "assets/aksesoris/svg/aks_16_kumis_melintir.svg",
+        "png": "assets/aksesoris/png/aks_16_kumis_melintir.png"
+      },
+      {
+        "id": "aks_17_jenggot_rapi",
+        "name": "Jenggot Rapi",
+        "category": "aksesoris",
+        "gender": "male",
+        "socket": "face",
+        "replacesHair": false,
+        "tags": [
+          "bapak_bapak",
+          "muslim",
+          "senior",
+          "ramah"
+        ],
+        "svg": "assets/aksesoris/svg/aks_17_jenggot_rapi.svg",
+        "png": "assets/aksesoris/png/aks_17_jenggot_rapi.png"
+      },
+      {
+        "id": "aks_18_masker_medis_biru",
+        "name": "Masker Medis Biru",
+        "category": "aksesoris",
+        "gender": "unisex",
+        "socket": "face",
+        "replacesHair": false,
+        "tags": [
+          "kota",
+          "ojol",
+          "komedi",
+          "modern"
+        ],
+        "svg": "assets/aksesoris/svg/aks_18_masker_medis_biru.svg",
+        "png": "assets/aksesoris/png/aks_18_masker_medis_biru.png"
+      },
+      {
+        "id": "aks_19_plester_pipi",
+        "name": "Plester Luka Pipi",
+        "category": "aksesoris",
+        "gender": "unisex",
+        "socket": "face",
+        "replacesHair": false,
+        "tags": [
+          "komedi",
+          "anak_muda",
+          "pelajar",
+          "lucu"
+        ],
+        "svg": "assets/aksesoris/svg/aks_19_plester_pipi.svg",
+        "png": "assets/aksesoris/png/aks_19_plester_pipi.png"
+      },
+      {
+        "id": "aks_20_dasi_merah_kantor",
+        "name": "Dasi Merah Kantor",
+        "category": "aksesoris",
+        "gender": "unisex",
+        "socket": "neck",
+        "replacesHair": false,
+        "tags": [
+          "kantor",
+          "formal",
+          "bos",
+          "rapi"
+        ],
+        "svg": "assets/aksesoris/svg/aks_20_dasi_merah_kantor.svg",
+        "png": "assets/aksesoris/png/aks_20_dasi_merah_kantor.png"
+      },
+      {
+        "id": "aks_21_syal_garis_hangat",
+        "name": "Syal Rajut Hangat",
+        "category": "aksesoris",
+        "gender": "unisex",
+        "socket": "neck",
+        "replacesHair": false,
+        "tags": [
+          "santai",
+          "hangat",
+          "anak_muda",
+          "liburan"
+        ],
+        "svg": "assets/aksesoris/svg/aks_21_syal_garis_hangat.svg",
+        "png": "assets/aksesoris/png/aks_21_syal_garis_hangat.png"
+      },
+      {
+        "id": "aks_22_kalung_emas_juragan",
+        "name": "Kalung Emas Juragan",
+        "category": "aksesoris",
+        "gender": "unisex",
+        "socket": "neck",
+        "replacesHair": false,
+        "tags": [
+          "komedi",
+          "bos",
+          "juragan",
+          "unik"
+        ],
+        "svg": "assets/aksesoris/svg/aks_22_kalung_emas_juragan.svg",
+        "png": "assets/aksesoris/png/aks_22_kalung_emas_juragan.png"
+      },
+      {
+        "id": "aks_23_lanyard_id_card",
+        "name": "Lanyard ID Card Kantor",
+        "category": "aksesoris",
+        "gender": "unisex",
+        "socket": "neck",
+        "replacesHair": false,
+        "tags": [
+          "kantor",
+          "panitia",
+          "anak_muda",
+          "profesi"
+        ],
+        "svg": "assets/aksesoris/svg/aks_23_lanyard_id_card.svg",
+        "png": "assets/aksesoris/png/aks_23_lanyard_id_card.png"
+      },
+      {
+        "id": "aks_24_tas_selempang_hitam",
+        "name": "Tas Selempang Hitam",
+        "category": "aksesoris",
+        "gender": "unisex",
+        "socket": "body",
+        "replacesHair": false,
+        "tags": [
+          "anak_muda",
+          "nongkrong",
+          "ojol",
+          "santai"
+        ],
+        "svg": "assets/aksesoris/svg/aks_24_tas_selempang_hitam.svg",
+        "png": "assets/aksesoris/png/aks_24_tas_selempang_hitam.png"
+      },
+      {
+        "id": "aks_25_handuk_leher_ronda",
+        "name": "Handuk Bahu Ronda",
+        "category": "aksesoris",
+        "gender": "unisex",
+        "socket": "body",
+        "replacesHair": false,
+        "tags": [
+          "kampung",
+          "tukang",
+          "bapak_bapak",
+          "sporty",
+          "komedi"
+        ],
+        "svg": "assets/aksesoris/svg/aks_25_handuk_leher_ronda.svg",
+        "png": "assets/aksesoris/png/aks_25_handuk_leher_ronda.png"
+      },
+      {
+        "id": "aks_26_celemek_masak",
+        "name": "Celemek Masak Dapur",
+        "category": "aksesoris",
+        "gender": "unisex",
+        "socket": "body",
+        "replacesHair": false,
+        "tags": [
+          "ibu_ibu",
+          "rumah",
+          "warung",
+          "komedi"
+        ],
+        "svg": "assets/aksesoris/svg/aks_26_celemek_masak.svg",
+        "png": "assets/aksesoris/png/aks_26_celemek_masak.png"
+      },
+      {
+        "id": "aks_27_es_teh_plastik",
+        "name": "Es Teh Plastik Sedotan",
+        "category": "aksesoris",
+        "gender": "unisex",
+        "socket": "hand_prop",
+        "replacesHair": false,
+        "tags": [
+          "signature",
+          "kampung",
+          "warung",
+          "santai",
+          "komedi"
+        ],
+        "svg": "assets/aksesoris/svg/aks_27_es_teh_plastik.svg",
+        "png": "assets/aksesoris/png/aks_27_es_teh_plastik.png"
+      },
+      {
+        "id": "aks_28_raket_nyamuk",
+        "name": "Raket Nyamuk Listrik",
+        "category": "aksesoris",
+        "gender": "unisex",
+        "socket": "hand_prop",
+        "replacesHair": false,
+        "tags": [
+          "signature",
+          "komedi",
+          "rumah",
+          "kampung",
+          "bapak_bapak",
+          "ibu_ibu"
+        ],
+        "svg": "assets/aksesoris/svg/aks_28_raket_nyamuk.svg",
+        "png": "assets/aksesoris/png/aks_28_raket_nyamuk.png"
+      },
+      {
+        "id": "aks_29_smartphone",
+        "name": "Smartphone di Tangan",
+        "category": "aksesoris",
+        "gender": "unisex",
+        "socket": "hand_prop",
+        "replacesHair": false,
+        "tags": [
+          "anak_muda",
+          "kantor",
+          "ojol",
+          "modern",
+          "ibu_ibu"
+        ],
+        "svg": "assets/aksesoris/svg/aks_29_smartphone.svg",
+        "png": "assets/aksesoris/png/aks_29_smartphone.png"
+      },
+      {
+        "id": "aks_30_kipas_lipat_emak",
+        "name": "Kipas Lipat Emak-Emak",
+        "category": "aksesoris",
+        "gender": "female",
+        "socket": "hand_prop",
+        "replacesHair": false,
+        "tags": [
+          "ibu_ibu",
+          "kampung",
+          "komedi",
+          "gosip",
+          "tradisional"
+        ],
+        "svg": "assets/aksesoris/svg/aks_30_kipas_lipat_emak.svg",
+        "png": "assets/aksesoris/png/aks_30_kipas_lipat_emak.png"
+      }
+    ]
+  },
+  "scriptRoles": {
+    "warga_konyol": {
+      "label": "Warga Santuy (Rambut Konyol)",
+      "gender": "male",
+      "tags": [
+        "konyol",
+        "kampung",
+        "santai",
+        "komedi",
+        "signature"
+      ]
+    },
+    "cewek_rapih": {
+      "label": "Cewek Rapih (Rambut / Kerudung)",
+      "gender": "female",
+      "tags": [
+        "rapih",
+        "krudung",
+        "modern",
+        "anak_muda",
+        "kantor"
+      ],
+      "defaultEyelashes": true
+    },
+    "ibu_ibu": {
+      "label": "Ibu-Ibu / Emak-Emak",
+      "gender": "female",
+      "tags": [
+        "ibu_ibu",
+        "rumah",
+        "kampung",
+        "krudung",
+        "muslimah"
+      ],
+      "defaultEyelashes": true
+    },
+    "anak_muda": {
+      "label": "Anak Muda / Nongkrong",
+      "gender": "any",
+      "tags": [
+        "anak_muda",
+        "gaul",
+        "santai",
+        "konyol",
+        "rapih"
+      ]
+    },
+    "kantor": {
+      "label": "Karyawan Kantor / Formal",
+      "gender": "any",
+      "tags": [
+        "kantor",
+        "formal",
+        "rapi",
+        "bos"
+      ]
+    },
+    "tukang_ojol": {
+      "label": "Tukang / Ojol / Pekerja",
+      "gender": "male",
+      "tags": [
+        "tukang",
+        "proyek",
+        "profesi",
+        "ojol",
+        "konyol"
+      ]
+    },
+    "pelajar": {
+      "label": "Pelajar SMA",
+      "gender": "any",
+      "tags": [
+        "pelajar",
+        "sekolah"
+      ]
+    }
+  }
+}

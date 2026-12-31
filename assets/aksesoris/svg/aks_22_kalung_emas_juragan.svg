@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024" width="1024" height="1024">
+
+        <path d="M 456 428 C 466 498, 558 498, 568 428" fill="none" stroke="#201B28" stroke-width="19" stroke-linecap="round"/>
+        <path d="M 456 428 C 466 498, 558 498, 568 428" fill="none" stroke="#FACC15" stroke-width="10" stroke-dasharray="14 6" stroke-linecap="round"/>
+        <circle cx="512" cy="506" r="24" fill="#FACC15" stroke="#201B28" stroke-width="6.5"/>
+        <text x="512" y="516" text-anchor="middle" font-family="Arial Black, sans-serif" font-weight="900" font-size="26" fill="#92400E">Rp</text>
+        
+</svg>

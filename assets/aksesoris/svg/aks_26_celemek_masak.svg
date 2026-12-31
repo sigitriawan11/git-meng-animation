@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024" width="1024" height="1024">
+<defs>
+
+    <pattern id="pat_a26" width="34" height="34" patternUnits="userSpaceOnUse">
+      <rect width="34" height="34" fill="#FFFFFF"/>
+      <rect x="0" y="6" width="34" height="10" fill="#93C5FD" fill-opacity="0.72"/>
+      <rect x="6" y="0" width="10" height="34" fill="#93C5FD" fill-opacity="0.72"/>
+      <rect x="0" y="21" width="34" height="3" fill="#3B82F6" fill-opacity="0.88"/>
+      <rect x="21" y="0" width="3" height="34" fill="#3B82F6" fill-opacity="0.88"/>
+    </pattern>
+    
+</defs>
+
+            <path d="M 472 438 L 476 490 M 552 438 L 548 490" stroke="#201B28" stroke-width="7.5" stroke-linecap="round"/>
+            <path d="M 404 568 L 382 564 M 620 568 L 642 564" stroke="#201B28" stroke-width="8.5" stroke-linecap="round"/>
+            <path d="M 464 486 L 560 486 L 566 558 L 614 568 L 608 734 C 556 746, 468 746, 416 734 L 410 568 L 458 558 Z"
+                  fill="url(#pat_a26)" stroke="#201B28" stroke-width="8.5" stroke-linejoin="round"/>
+            <path d="M 466 610 L 558 610 L 554 676 C 526 686, 498 686, 470 676 Z"
+                  fill="#EFF6FF" stroke="#201B28" stroke-width="6" stroke-linejoin="round"/>
+            
+</svg>

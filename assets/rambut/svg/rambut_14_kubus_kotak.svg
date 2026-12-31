@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024" width="1024" height="1024">
+
+        <path d="M 378 244 L 378 122 L 646 122 L 646 244 L 614 244 L 614 212 L 410 212 L 410 244 Z"
+              fill="#27242E" stroke="#201B28" stroke-width="10.5" stroke-linejoin="round"/>
+        <!-- Isometric top bevel illusion -->
+        <path d="M 378 122 L 410 96 L 674 96 L 646 122 Z" fill="#433E4F" stroke="#201B28" stroke-width="9" stroke-linejoin="round"/>
+        <path d="M 646 122 L 674 96 L 674 218 L 646 244 Z" fill="#18151D" stroke="#201B28" stroke-width="9" stroke-linejoin="round"/>
+        
+</svg>

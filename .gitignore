@@ -1,0 +1,44 @@
+# Dependencies
+node_modules/
+package-lock.json
+yarn.lock
+pnpm-lock.yaml
+
+# WSL / Windows "downloaded from internet" metadata
+*:Zone.Identifier
+*.Zone.Identifier
+desktop.ini
+Thumbs.db
+
+# Render output (dihasilkan ulang oleh render_video.py)
+_frames_tmp/
+keyframes/
+*.mp4
+*.webm
+*.mov
+video_storyboard_qc.png
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+env/
+
+# Log & file sementara
+*.log
+npm-debug.log*
+tmp/
+temp/
+*.tmp
+*.bak
+
+# Editor / OS
+.DS_Store
+.vscode/
+.idea/
+*.swp
+
+# Env lokal
+.env
+.env.local

@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024" width="1024" height="1024">
+
+        <!-- Sweeping asymmetrical udeng folds -->
+        <path d="M 384 224 C 414 196, 480 184, 512 174 C 546 184, 608 196, 640 224 "
+              fill="none"/>
+        <path d="M 384 224 L 392 176 L 468 184 L 512 142 L 560 184 L 632 162 L 640 224 C 570 206, 454 206, 384 224 Z"
+              fill="#F8FAFC" stroke="#201B28" stroke-width="9" stroke-linejoin="round"/>
+        <path d="M 388 214 Q 512 194, 636 214" fill="none" stroke="#EAB308" stroke-width="7"/>
+        <path d="M 498 186 L 512 156 L 526 186 Z" fill="#FDE047" stroke="#201B28" stroke-width="5" stroke-linejoin="round"/>
+        
+</svg>

@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024" width="1024" height="1024">
+
+    <!-- Short neck stem -->
+    <rect x="492" y="394" width="40" height="44" rx="14" fill="#EAD8C3" stroke="#201B28" stroke-width="9"/>
+    <!-- Ears seen from behind -->
+    <circle cx="386" cy="304" r="20" fill="#EFE0CC" stroke="#201B28" stroke-width="9"/>
+    <circle cx="638" cy="304" r="20" fill="#EFE0CC" stroke="#201B28" stroke-width="9"/>
+    <!-- Lower nape skin subtly shaded so it never blows out in golden sunlight -->
+    <rect x="388" y="185" width="248" height="222" rx="92" fill="#EFE0CC" stroke="#201B28" stroke-width="10.5"/>
+    <!-- Full back hair covering cranium down to lower nape + iconic Jambul Tsunami wave crest! -->
+    <path d="M 386 356 C 380 276, 384 196, 434 156 C 460 136, 476 136, 488 134 C 520 74, 626 62, 668 122 C 686 150, 662 186, 628 176 C 638 148, 616 128, 590 142 C 626 172, 644 228, 638 356 C 594 378, 430 378, 386 356 Z"
+          fill="#261E2B" stroke="#201B28" stroke-width="10.5" stroke-linecap="round" stroke-linejoin="round"/>
+    <!-- Subtle comic sheen & layered back hair volume -->
+    <path d="M 524 114 C 572 94, 622 98, 644 126" fill="none" stroke="#FFFFFF" stroke-opacity="0.2" stroke-width="7" stroke-linecap="round"/>
+    <path d="M 434 232 C 476 212, 550 212, 594 234" fill="none" stroke="#453752" stroke-width="8" stroke-linecap="round"/>
+    <path d="M 420 364 L 424 342 M 466 370 L 468 346 M 512 372 L 512 348 M 558 370 L 556 346 M 602 364 L 598 342"
+          stroke="#201B28" stroke-width="5.5" stroke-linecap="round"/>
+    
+</svg>

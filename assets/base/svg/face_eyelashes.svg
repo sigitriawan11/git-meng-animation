@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024" width="1024" height="1024">
+
+    <g stroke="#201B28" stroke-width="6" stroke-linecap="round" fill="none">
+      <path d="M 454 274 L 440 264"/>
+      <path d="M 459 267 L 448 255"/>
+      <path d="M 570 274 L 584 264"/>
+      <path d="M 565 267 L 576 255"/>
+    </g>
+    
+</svg>

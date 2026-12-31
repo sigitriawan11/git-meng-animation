@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024" width="1024" height="1024">
+
+    <path d="M 618 474 C 656 510, 678 552, 698 544"
+          fill="none" stroke="#201B28" stroke-width="15" stroke-linecap="round"/>
+    <!-- Rounded comic mitten hand ready for props -->
+    <ellipse cx="700" cy="544" rx="18" ry="15" transform="rotate(-16 700 544)"
+             fill="#FFF6EA" stroke="#201B28" stroke-width="8"/>
+    <circle cx="688" cy="532" r="7" fill="#FFF6EA" stroke="#201B28" stroke-width="6.5"/>
+    
+</svg>

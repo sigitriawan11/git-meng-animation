@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024" width="1024" height="1024">
+<defs>
+
+    <clipPath id="clip_c25">
+      <path d="M 412 634 L 612 634 L 628 874 C 628 888, 616 894, 598 894 L 426 894 C 408 894, 396 888, 396 874 Z"/>
+    </clipPath>
+    
+    <pattern id="pat_c25" width="48" height="48" patternUnits="userSpaceOnUse">
+      <rect width="48" height="48" fill="#6B3A1E"/>
+      <ellipse cx="24" cy="12" rx="7" ry="11" fill="#F4C46B" stroke="#6B3A1E" stroke-width="2"/>
+      <ellipse cx="24" cy="36" rx="7" ry="11" fill="#F4C46B" stroke="#6B3A1E" stroke-width="2"/>
+      <ellipse cx="12" cy="24" rx="11" ry="7" fill="#F4C46B" stroke="#6B3A1E" stroke-width="2"/>
+      <ellipse cx="36" cy="24" rx="11" ry="7" fill="#F4C46B" stroke="#6B3A1E" stroke-width="2"/>
+      <circle cx="24" cy="24" r="4.5" fill="#311608"/>
+      <circle cx="0" cy="0" r="3.5" fill="#311608"/>
+      <circle cx="48" cy="0" r="3.5" fill="#311608"/>
+      <circle cx="0" cy="48" r="3.5" fill="#311608"/>
+      <circle cx="48" cy="48" r="3.5" fill="#311608"/>
+    </pattern>
+    
+    
+</defs>
+
+    <g id="lower_clipped" clip-path="url(#clip_c25)">
+      <path d="M 412 634 L 612 634 L 628 874 C 628 888, 616 894, 598 894 L 426 894 C 408 894, 396 888, 396 874 Z" fill="url(#pat_c25)"/>
+      <path d="M 488 636 L 538 892" stroke="#201B28" stroke-width="5.5" stroke-opacity="0.5"/>
+      
+        <path d="M 366 632 L 460 632 L 444 906 L 364 906 Z"
+              fill="#120E1A" fill-opacity="0.16"/>
+        <path d="M 594 644 L 612 644 L 626 882 L 608 882 Z"
+              fill="#FFFFFF" fill-opacity="0.16"/>
+        
+    </g>
+    <path d="M 412 634 L 612 634 L 628 874 C 628 888, 616 894, 598 894 L 426 894 C 408 894, 396 888, 396 874 Z" fill="none" stroke="#201B28" stroke-width="10.5" stroke-linecap="round" stroke-linejoin="round"/>
+    
+    
+</svg>

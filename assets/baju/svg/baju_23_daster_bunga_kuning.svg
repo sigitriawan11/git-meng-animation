@@ -1,0 +1,55 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024" width="1024" height="1024">
+<defs>
+
+    <clipPath id="clip_b23">
+      <path d="M 432 426 L 592 426 C 610 426, 622 440, 626 462 L 642 678 C 644 696, 628 708, 608 708 L 416 708 C 396 708, 380 696, 382 678 L 398 462 C 402 440, 414 426, 432 426 Z"/>
+    </clipPath>
+    
+    <pattern id="pat_b23" width="64" height="64" patternUnits="userSpaceOnUse">
+      <rect width="64" height="64" fill="#FDE047"/>
+      <g transform="translate(18,18)">
+        <circle cx="0" cy="-8" r="6" fill="#EF4444"/>
+        <circle cx="8" cy="-2" r="6" fill="#EF4444"/>
+        <circle cx="5" cy="7" r="6" fill="#EF4444"/>
+        <circle cx="-5" cy="7" r="6" fill="#EF4444"/>
+        <circle cx="-8" cy="-2" r="6" fill="#EF4444"/>
+        <circle cx="0" cy="0" r="4.5" fill="#FEF08A"/>
+      </g>
+      <g transform="translate(50,48)">
+        <circle cx="0" cy="-7" r="5" fill="#EF4444" fill-opacity="0.9"/>
+        <circle cx="7" cy="-1" r="5" fill="#EF4444" fill-opacity="0.9"/>
+        <circle cx="4" cy="6" r="5" fill="#EF4444" fill-opacity="0.9"/>
+        <circle cx="-4" cy="6" r="5" fill="#EF4444" fill-opacity="0.9"/>
+        <circle cx="-7" cy="-1" r="5" fill="#EF4444" fill-opacity="0.9"/>
+        <circle cx="0" cy="0" r="4" fill="#FEF08A"/>
+      </g>
+      <ellipse cx="46" cy="18" rx="8" ry="4" transform="rotate(-25 46 18)" fill="#22C55E"/>
+      <ellipse cx="18" cy="50" rx="8" ry="4" transform="rotate(28 18 50)" fill="#22C55E"/>
+    </pattern>
+    
+    
+</defs>
+
+    
+        <path d="M 404 446 L 366 478 L 382 518 L 406 502 Z" fill="#FACC15" stroke="#201B28" stroke-width="9" stroke-linejoin="round"/>
+        <path d="M 620 446 L 658 478 L 642 518 L 618 502 Z" fill="#FACC15" stroke="#201B28" stroke-width="9" stroke-linejoin="round"/>
+        
+    <g id="torso_clipped" clip-path="url(#clip_b23)">
+      <path d="M 432 426 L 592 426 C 610 426, 622 440, 626 462 L 642 678 C 644 696, 628 708, 608 708 L 416 708 C 396 708, 380 696, 382 678 L 398 462 C 402 440, 414 426, 432 426 Z" fill="url(#pat_b23)"/>
+      <path d="M 460 426 Q 512 482, 564 426 Z" fill="#FFF6EA" stroke="#201B28" stroke-width="6"/><path d="M 460 426 Q 512 482, 564 426" fill="none" stroke="#DC2626" stroke-width="9"/><line x1="512" y1="464" x2="512" y2="546" stroke="#201B28" stroke-width="4.5"/><circle cx="512" cy="492" r="5.5" fill="#FFFFFF" stroke="#201B28" stroke-width="3.5"/><circle cx="512" cy="522" r="5.5" fill="#FFFFFF" stroke="#201B28" stroke-width="3.5"/>
+      
+    <!-- Crisp flat cel shadow band on left edge & under collar -->
+    <path d="M 380 422 L 456 422 L 434 716 L 376 716 Z"
+          fill="#120E1A" fill-opacity="0.16"/>
+    <path d="M 384 422 L 640 422 L 640 448 Q 512 464, 384 448 Z"
+          fill="#120E1A" fill-opacity="0.10"/>
+    <!-- Slim crisp paper-cut rim highlight on right edge -->
+    <path d="M 604 442 L 622 442 L 632 694 L 614 694 Z"
+          fill="#FFFFFF" fill-opacity="0.22"/>
+    
+    </g>
+    <path d="M 432 426 L 592 426 C 610 426, 622 440, 626 462 L 642 678 C 644 696, 628 708, 608 708 L 416 708 C 396 708, 380 696, 382 678 L 398 462 C 402 440, 414 426, 432 426 Z" fill="none" stroke="#201B28" stroke-width="10.5" stroke-linecap="round" stroke-linejoin="round"/>
+    
+    
+</svg>

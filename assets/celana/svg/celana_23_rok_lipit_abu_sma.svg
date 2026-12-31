@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024" width="1024" height="1024">
+<defs>
+
+    <clipPath id="clip_c23">
+      <path d="M 414 634 L 610 634 L 652 798 C 582 814, 442 814, 372 798 Z"/>
+    </clipPath>
+    
+    
+</defs>
+
+    <g id="lower_clipped" clip-path="url(#clip_c23)">
+      <path d="M 414 634 L 610 634 L 652 798 C 582 814, 442 814, 372 798 Z" fill="#94A3B8"/>
+      <line x1="434" y1="642" x2="416" y2="804" stroke="#000000" stroke-opacity="0.30" stroke-width="5" stroke-linecap="round"/>
+<line x1="466" y1="642" x2="455" y2="804" stroke="#000000" stroke-opacity="0.30" stroke-width="5" stroke-linecap="round"/>
+<line x1="498" y1="642" x2="495" y2="804" stroke="#000000" stroke-opacity="0.30" stroke-width="5" stroke-linecap="round"/>
+<line x1="530" y1="642" x2="534" y2="804" stroke="#000000" stroke-opacity="0.30" stroke-width="5" stroke-linecap="round"/>
+<line x1="562" y1="642" x2="574" y2="804" stroke="#000000" stroke-opacity="0.30" stroke-width="5" stroke-linecap="round"/>
+<line x1="594" y1="642" x2="613" y2="804" stroke="#000000" stroke-opacity="0.30" stroke-width="5" stroke-linecap="round"/>
+      
+        <path d="M 366 632 L 460 632 L 444 906 L 364 906 Z"
+              fill="#120E1A" fill-opacity="0.16"/>
+        <path d="M 594 644 L 612 644 L 626 882 L 608 882 Z"
+              fill="#FFFFFF" fill-opacity="0.16"/>
+        
+    </g>
+    <path d="M 414 634 L 610 634 L 652 798 C 582 814, 442 814, 372 798 Z" fill="none" stroke="#201B28" stroke-width="10.5" stroke-linecap="round" stroke-linejoin="round"/>
+    
+    
+</svg>

@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024" width="1024" height="1024">
+
+        <g transform="translate(706, 566)">
+          <!-- Bent red-white straw sticking out -->
+          <path d="M 6 -44 L 12 -90 L 38 -102" fill="none" stroke="#EF4444" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/>
+          <!-- Plastic bag knot & rubber band -->
+          <path d="M -14 -44 L 14 -44 L 8 -28 L -8 -28 Z" fill="#E2E8F0" stroke="#201B28" stroke-width="6"/>
+          <rect x="-12" y="-32" width="24" height="8" rx="4" fill="#FACC15" stroke="#201B28" stroke-width="3.5"/>
+          <!-- Plump clear plastic bag full of iced tea -->
+          <path d="M -10 -24 C -36 -16, -42 26, -30 56 C -16 70, 16 70, 30 56 C 42 26, 36 -16, 10 -24 Z"
+                fill="#E0F2FE" fill-opacity="0.72" stroke="#201B28" stroke-width="7.5" stroke-linejoin="round"/>
+          <path d="M -30 4 L 30 4 C 36 28, 32 48, 26 54 C 14 66, -14 66, -26 54 C -32 48, -36 28, -30 4 Z"
+                fill="#B45309" fill-opacity="0.88"/>
+          <!-- Floating ice cubes inside! -->
+          <rect x="-18" y="8" width="16" height="16" rx="4" transform="rotate(-12 -10 16)" fill="#FFFFFF" fill-opacity="0.78" stroke="#93C5FD" stroke-width="3"/>
+          <rect x="4" y="14" width="15" height="15" rx="4" transform="rotate(18 11 21)" fill="#FFFFFF" fill-opacity="0.78" stroke="#93C5FD" stroke-width="3"/>
+        </g>
+        
+</svg>

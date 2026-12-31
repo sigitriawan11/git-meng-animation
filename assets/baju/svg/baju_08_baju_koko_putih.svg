@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024" width="1024" height="1024">
+<defs>
+
+    <clipPath id="clip_b08">
+      <path d="M 432 426 L 592 426 C 610 426, 622 440, 626 462 L 642 678 C 644 696, 628 708, 608 708 L 416 708 C 396 708, 380 696, 382 678 L 398 462 C 402 440, 414 426, 432 426 Z"/>
+    </clipPath>
+    
+    
+</defs>
+
+    
+        <path d="M 404 446 L 366 478 L 382 518 L 406 502 Z" fill="#F1F5F9" stroke="#201B28" stroke-width="9" stroke-linejoin="round"/>
+        <path d="M 620 446 L 658 478 L 642 518 L 618 502 Z" fill="#F1F5F9" stroke="#201B28" stroke-width="9" stroke-linejoin="round"/>
+        
+    <g id="torso_clipped" clip-path="url(#clip_b08)">
+      <path d="M 432 426 L 592 426 C 610 426, 622 440, 626 462 L 642 678 C 644 696, 628 708, 608 708 L 416 708 C 396 708, 380 696, 382 678 L 398 462 C 402 440, 414 426, 432 426 Z" fill="#F9FAFB"/>
+      <rect x="478" y="454" width="22" height="184" rx="8" fill="#E8D5A8" stroke="#B79248" stroke-width="3.5"/><rect x="524" y="454" width="22" height="184" rx="8" fill="#E8D5A8" stroke="#B79248" stroke-width="3.5"/><path d="M 489 468 L 489 624 M 535 468 L 535 624" stroke="#9A742E" stroke-width="4" stroke-dasharray="8 8"/><rect x="468" y="424" width="88" height="28" rx="10" fill="#FFFFFF" stroke="#201B28" stroke-width="5.5"/><line x1="512" y1="452" x2="512" y2="624" stroke="#201B28" stroke-width="5"/>
+<circle cx="512" cy="476" r="6" fill="#D4AF37" stroke="#201B28" stroke-width="3.5"/>
+<circle cx="512" cy="524" r="6" fill="#D4AF37" stroke="#201B28" stroke-width="3.5"/>
+<circle cx="512" cy="572" r="6" fill="#D4AF37" stroke="#201B28" stroke-width="3.5"/>
+<circle cx="512" cy="620" r="6" fill="#D4AF37" stroke="#201B28" stroke-width="3.5"/>
+      
+    <!-- Crisp flat cel shadow band on left edge & under collar -->
+    <path d="M 380 422 L 456 422 L 434 716 L 376 716 Z"
+          fill="#120E1A" fill-opacity="0.13"/>
+    <path d="M 384 422 L 640 422 L 640 448 Q 512 464, 384 448 Z"
+          fill="#120E1A" fill-opacity="0.08"/>
+    <!-- Slim crisp paper-cut rim highlight on right edge -->
+    <path d="M 604 442 L 622 442 L 632 694 L 614 694 Z"
+          fill="#FFFFFF" fill-opacity="0.22"/>
+    
+    </g>
+    <path d="M 432 426 L 592 426 C 610 426, 622 440, 626 462 L 642 678 C 644 696, 628 708, 608 708 L 416 708 C 396 708, 380 696, 382 678 L 398 462 C 402 440, 414 426, 432 426 Z" fill="none" stroke="#201B28" stroke-width="10.5" stroke-linecap="round" stroke-linejoin="round"/>
+    
+    
+</svg>

@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024" width="1024" height="1024">
+
+    <!-- Left & Right expressive stickman legs -->
+    <path d="M 460 660 L 460 916" fill="none" stroke="#201B28" stroke-width="17" stroke-linecap="round"/>
+    <path d="M 564 660 L 564 916" fill="none" stroke="#201B28" stroke-width="17" stroke-linecap="round"/>
+
+    <!-- Left original cartoon sneaker (teal/slate + crisp white rubber sole) -->
+    <path d="M 434 918 C 434 898, 488 898, 502 924 L 502 942 C 502 948, 434 948, 434 938 Z"
+          fill="#334155" stroke="#201B28" stroke-width="8" stroke-linejoin="round"/>
+    <rect x="432" y="934" width="72" height="14" rx="5" fill="#FFFFFF" stroke="#201B28" stroke-width="6"/>
+    <path d="M 476 914 L 486 922" stroke="#FFFFFF" stroke-width="4.5" stroke-linecap="round"/>
+
+    <!-- Right original cartoon sneaker -->
+    <path d="M 538 918 C 538 898, 592 898, 606 924 L 606 942 C 606 948, 538 948, 538 938 Z"
+          fill="#334155" stroke="#201B28" stroke-width="8" stroke-linejoin="round"/>
+    <rect x="536" y="934" width="72" height="14" rx="5" fill="#FFFFFF" stroke="#201B28" stroke-width="6"/>
+    <path d="M 580 914 L 590 922" stroke="#FFFFFF" stroke-width="4.5" stroke-linecap="round"/>
+    
+</svg>

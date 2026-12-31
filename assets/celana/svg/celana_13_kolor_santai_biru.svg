@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024" width="1024" height="1024">
+<defs>
+
+    <clipPath id="clip_c13">
+      <path d="M 412 634 L 612 634 L 618 784 C 592 794, 546 794, 524 784 L 516 732 C 514 722, 510 722, 508 732 L 500 784 C 478 794, 432 794, 406 784 Z"/>
+    </clipPath>
+    
+    
+</defs>
+
+    <g id="lower_clipped" clip-path="url(#clip_c13)">
+      <path d="M 412 634 L 612 634 L 618 784 C 592 794, 546 794, 524 784 L 516 732 C 514 722, 510 722, 508 732 L 500 784 C 478 794, 432 794, 406 784 Z" fill="#2563EB"/>
+      <rect x="408" y="634" width="208" height="26" fill="#1D4ED8" stroke="#201B28" stroke-width="5"/><path d="M 412 774 Q 456 784, 500 774 M 524 774 Q 568 784, 612 774" fill="none" stroke="#93C5FD" stroke-width="5"/>
+      
+    <path d="M 404 632 L 452 632 L 452 912 L 388 912 Z"
+          fill="#120E1A" fill-opacity="0.16"/>
+    <path d="M 520 718 L 552 718 L 552 912 L 520 912 Z"
+          fill="#120E1A" fill-opacity="0.14"/>
+    <path d="M 584 654 L 600 654 L 592 894 L 578 894 Z"
+          fill="#FFFFFF" fill-opacity="0.16"/>
+    
+    </g>
+    <path d="M 412 634 L 612 634 L 618 784 C 592 794, 546 794, 524 784 L 516 732 C 514 722, 510 722, 508 732 L 500 784 C 478 794, 432 794, 406 784 Z" fill="none" stroke="#201B28" stroke-width="10.5" stroke-linecap="round" stroke-linejoin="round"/>
+    
+    
+</svg>

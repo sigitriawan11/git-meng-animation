@@ -1,0 +1,57 @@
+{
+  "version": "2.0.0",
+  "style": "Original 2.5D Indonesian Comedy Stickman (Warm Ivory Squircle-Pill Head + Paper-Cut Trapezoid Torso + Expressive Stick Limbs)",
+  "canvas": {
+    "width": 1024,
+    "height": 1024,
+    "threejsHeightMeters": 2.0,
+    "groundY": 952
+  },
+  "ink": {
+    "strokeColor": "#201B28",
+    "primaryStrokeWidth": 10.5,
+    "detailStrokeWidth": 5.5,
+    "thinStrokeWidth": 3.5,
+    "lightDirection": "top-right-cel-cut"
+  },
+  "anchors": {
+    "headCenter": { "x": 512, "y": 296, "w": 248, "h": 222, "rx": 92 },
+    "earLeft": { "x": 382, "y": 304 },
+    "earRight": { "x": 642, "y": 304 },
+    "faceCenter": { "x": 512, "y": 302 },
+    "eyeLeft": { "x": 472, "y": 284 },
+    "eyeRight": { "x": 552, "y": 284 },
+    "noseCenter": { "x": 512, "y": 308 },
+    "mouthCenter": { "x": 512, "y": 348 },
+    "crownTop": { "x": 512, "y": 185 },
+    "neckCollar": { "x": 512, "y": 420 },
+    "torsoCenter": { "x": 512, "y": 548, "topY": 424, "bottomY": 672, "leftX": 392, "rightX": 632 },
+    "shoulderLeft": { "x": 408, "y": 468 },
+    "shoulderRight": { "x": 616, "y": 468 },
+    "handRightGrip": { "x": 698, "y": 544 },
+    "handLeftRest": { "x": 324, "y": 608 },
+    "waistTop": { "x": 512, "y": 632, "width": 208 },
+    "legLeftX": 460,
+    "legRightX": 564,
+    "ankleY": 906,
+    "feetGroundY": 950
+  },
+  "layers": [
+    { "name": "rambut_back", "z": -0.056, "renderOrder": 1 },
+    { "name": "base_legs", "z": -0.025, "renderOrder": 2 },
+    { "name": "celana", "z": -0.015, "renderOrder": 3 },
+    { "name": "arm_left", "z": -0.006, "renderOrder": 4 },
+    { "name": "baju", "z": 0.005, "renderOrder": 5 },
+    { "name": "aksesoris_body", "z": 0.016, "renderOrder": 6 },
+    { "name": "aksesoris_neck", "z": 0.022, "renderOrder": 7 },
+    { "name": "arm_right", "z": 0.028, "renderOrder": 8 },
+    { "name": "base_head", "z": 0.036, "renderOrder": 9 },
+    { "name": "face_expression", "z": 0.044, "renderOrder": 10 },
+    { "name": "face_eyelashes", "z": 0.047, "renderOrder": 11 },
+    { "name": "aksesoris_face", "z": 0.052, "renderOrder": 12 },
+    { "name": "aksesoris_eyewear", "z": 0.058, "renderOrder": 13 },
+    { "name": "rambut_front", "z": 0.064, "renderOrder": 14 },
+    { "name": "aksesoris_headgear", "z": 0.076, "renderOrder": 15 },
+    { "name": "aksesoris_hand_prop", "z": 0.084, "renderOrder": 16 }
+  ]
+}

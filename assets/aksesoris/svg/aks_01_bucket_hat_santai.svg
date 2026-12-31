@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024" width="1024" height="1024">
+
+        <!-- Bucket hat crown -->
+        <path d="M 412 214 L 424 140 C 464 128, 560 128, 600 140 L 612 214 Z"
+              fill="#F59E0B" stroke="#201B28" stroke-width="9.5" stroke-linejoin="round"/>
+        <!-- Sloped wide brim -->
+        <path d="M 358 242 C 420 202, 604 202, 666 242 C 632 252, 392 252, 358 242 Z"
+              fill="#D97706" stroke="#201B28" stroke-width="9.5" stroke-linejoin="round"/>
+        <path d="M 416 196 Q 512 184, 608 196" fill="none" stroke="#FEF3C7" stroke-width="9"/>
+        
+</svg>

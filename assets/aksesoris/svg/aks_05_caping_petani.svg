@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024" width="1024" height="1024">
+<defs>
+
+            <linearGradient id="pat_a05" x1="0%" y1="0%" x2="100%" y2="0%">
+              <stop offset="0%" stop-color="#C99A4E"/>
+              <stop offset="55%" stop-color="#E7C278"/>
+              <stop offset="100%" stop-color="#F2D79B"/>
+            </linearGradient>
+            
+</defs>
+
+            <path d="M 294 232 L 512 96 L 730 232 C 632 254, 392 254, 294 232 Z"
+                  fill="url(#pat_a05)" stroke="#201B28" stroke-width="10" stroke-linejoin="round"/>
+            <path d="M 512 96 L 376 238 M 512 96 L 456 244 M 512 96 L 568 244 M 512 96 L 648 238"
+                  stroke="#926227" stroke-width="4" stroke-opacity="0.55"/>
+            <path d="M 358 194 Q 512 218, 666 194" fill="none" stroke="#926227" stroke-width="5"/>
+            <circle cx="512" cy="96" r="12" fill="#B47B34" stroke="#201B28" stroke-width="6"/>
+            
+</svg>
