@@ -234,7 +234,7 @@ function makeParkedScooter(lib, bodyColor = 0x1e3a8a) {
 /**
  * Sculpted Photorealistic Iced Tea Cup (LatheGeometry fluted cup + glossy amber tea + faceted crystal ice!)
  */
-export function createIcedTeaCup3D({ scale = 1.0, lid = true, strawColor = 0xdc2626, amberHex = 0xa84708 } = {}) {
+export function createIcedTeaCup3D({ scale = 1.0, lid = true, straw = true, strawColor = 0xdc2626, amberHex = 0xa84708 } = {}) {
   const g = new THREE.Group();
 
   // Rich glossy caramel-amber tea inside
@@ -275,12 +275,14 @@ export function createIcedTeaCup3D({ scale = 1.0, lid = true, strawColor = 0xdc2
   g.add(new THREE.Mesh(new THREE.LatheGeometry(cupPts, 16), cupMat));
 
   // Faceted crystal ice chunks floating above amber tea!
+  const iceGroup = new THREE.Group();
   for (let i = 0; i < 4; i++) {
     const ic = makeFacetedIce(0.032 * scale, i + 2);
     const a = (i / 4) * Math.PI * 2 + 0.35;
     ic.position.set(Math.cos(a) * 0.04 * scale, 0.218 * scale, Math.sin(a) * 0.04 * scale);
-    g.add(ic);
+    iceGroup.add(ic);
   }
+  g.add(iceGroup);
 
   if (lid) {
     // Dome plastic lid
@@ -299,18 +301,23 @@ export function createIcedTeaCup3D({ scale = 1.0, lid = true, strawColor = 0xdc2
     g.add(rim);
   }
 
-  // Curved bent straw!
-  const strawCurve = new THREE.CatmullRomCurve3([
-    new THREE.Vector3(0.0, 0.05 * scale, 0),
-    new THREE.Vector3(0.015 * scale, 0.31 * scale, 0),
-    new THREE.Vector3(0.075 * scale, 0.37 * scale, 0),
-  ]);
-  const straw = new THREE.Mesh(
-    new THREE.TubeGeometry(strawCurve, 12, 0.01 * scale, 8, false),
-    new THREE.MeshStandardMaterial({ color: strawColor, roughness: 0.32 })
-  );
-  g.add(straw);
+  if (straw) {
+    // Curved bent straw!
+    const strawCurve = new THREE.CatmullRomCurve3([
+      new THREE.Vector3(0.0, 0.05 * scale, 0),
+      new THREE.Vector3(0.015 * scale, 0.31 * scale, 0),
+      new THREE.Vector3(0.075 * scale, 0.37 * scale, 0),
+    ]);
+    const strawMesh = new THREE.Mesh(
+      new THREE.TubeGeometry(strawCurve, 12, 0.01 * scale, 8, false),
+      new THREE.MeshStandardMaterial({ color: strawColor, roughness: 0.32 })
+    );
+    g.add(strawMesh);
+  }
 
+  g.userData.tea = tea;
+  g.userData.iceGroup = iceGroup;
+  g.userData.scaleFactor = scale;
   return g;
 }
 
@@ -347,10 +354,18 @@ export function buildBaseStreet(lib) {
   root.add(roadRight);
 
   const centerRoadLid = new THREE.Group();
-  const centerAsphalt = new THREE.Mesh(new THREE.BoxGeometry(22, 0.24, 6.4), roadMat);
-  centerAsphalt.position.set(0, -0.12, 1.45);
-  centerAsphalt.receiveShadow = true;
-  centerRoadLid.add(centerAsphalt);
+  const roadSlabs = [];
+  const slabCount = 6;
+  const slabW = 22 / slabCount;
+  for (let i = 0; i < slabCount; i++) {
+    const slab = new THREE.Mesh(new THREE.BoxGeometry(slabW + 0.02, 0.24, 6.4), roadMat);
+    const sx = -11 + slabW * (i + 0.5);
+    slab.position.set(sx, -0.12, 1.45);
+    slab.userData.baseX = sx;
+    slab.receiveShadow = true;
+    centerRoadLid.add(slab);
+    roadSlabs.push(slab);
+  }
   root.add(centerRoadLid);
 
   // Photogrammetry Concrete Sidewalk WITH Iconic Yellow Tactile Guiding Strip!
@@ -651,7 +666,7 @@ export function buildBaseStreet(lib) {
     }
   }
 
-  return { root, centerRoadLid, southWalkGroup, plotBackdropWall };
+  return { root, centerRoadLid, roadSlabs, southWalkGroup, plotBackdropWall };
 }
 
 // ============================================================================
@@ -715,30 +730,42 @@ export function buildStage1Table(lib) {
   banner.rotation.z = -0.022;
   g.add(banner);
 
-  // HERO: SCULPTED INDONESIAN TERMOS ES (LatheGeometry ribbed profile + side handles + hinged lid!)
+  // HERO: SCULPTED SOLID DOUBLE-WALLED INDONESIAN TERMOS ES (Zero see-through holes!)
   const thermosGroup = new THREE.Group();
   thermosGroup.position.set(-0.68, 0.835, 0.04);
 
+  // Full closed double-wall profile: outer wall -> rolled top lip -> down into inner wall!
   const thermosPts = [
     new THREE.Vector2(0.0, 0.0),
     new THREE.Vector2(0.21, 0.0),
-    new THREE.Vector2(0.23, 0.04),
-    new THREE.Vector2(0.245, 0.18),
-    new THREE.Vector2(0.255, 0.36),
-    new THREE.Vector2(0.25, 0.48),
-    new THREE.Vector2(0.265, 0.51),
-    new THREE.Vector2(0.24, 0.53),
+    new THREE.Vector2(0.232, 0.04),
+    new THREE.Vector2(0.248, 0.18),
+    new THREE.Vector2(0.256, 0.36),
+    new THREE.Vector2(0.252, 0.485),
+    new THREE.Vector2(0.266, 0.515),
+    new THREE.Vector2(0.248, 0.532),
+    new THREE.Vector2(0.226, 0.512),
+    new THREE.Vector2(0.218, 0.08),
+    new THREE.Vector2(0.0, 0.08),
   ];
   const tBody = new THREE.Mesh(
-    new THREE.LatheGeometry(thermosPts, 24),
-    new THREE.MeshPhysicalMaterial({ color: 0xc81e1e, roughness: 0.28, clearcoat: 0.65 })
+    new THREE.LatheGeometry(thermosPts, 28),
+    new THREE.MeshPhysicalMaterial({ color: 0xc81e1e, roughness: 0.28, clearcoat: 0.65, side: THREE.DoubleSide })
   );
   tBody.castShadow = true;
   thermosGroup.add(tBody);
 
-  // Crisp white ribbed collar band + dual side carry handles!
+  // Crisp food-grade insulated white inner lining visible above the tea line!
+  const innerLiner = new THREE.Mesh(
+    new THREE.CylinderGeometry(0.224, 0.214, 0.43, 24, 1, true),
+    new THREE.MeshStandardMaterial({ color: 0xf1f5f9, roughness: 0.42, side: THREE.BackSide })
+  );
+  innerLiner.position.y = 0.295;
+  thermosGroup.add(innerLiner);
+
+  // Crisp white ribbed outer collar band + dual side carry handles!
   const tBand = new THREE.Mesh(
-    new THREE.CylinderGeometry(0.258, 0.254, 0.095, 24),
+    new THREE.CylinderGeometry(0.266, 0.264, 0.095, 28),
     new THREE.MeshStandardMaterial({ color: 0xf1f5f9, roughness: 0.35 })
   );
   tBand.position.y = 0.36;
@@ -750,20 +777,20 @@ export function buildStage1Table(lib) {
     thermosGroup.add(handle);
   }
 
-  // Glossy translucent tea surface inside termos
+  // Glossy rich amber tea filled high inside insulated thermos (top at y=0.455!)
   const meltedWater = new THREE.Mesh(
-    new THREE.CylinderGeometry(0.215, 0.2, 0.41, 18),
-    new THREE.MeshPhysicalMaterial({ color: 0xa84708, roughness: 0.08, clearcoat: 1.0 })
+    new THREE.CylinderGeometry(0.22, 0.208, 0.41, 20),
+    new THREE.MeshPhysicalMaterial({ color: 0xa84708, emissive: 0x451a03, emissiveIntensity: 0.16, roughness: 0.08, clearcoat: 1.0 })
   );
-  meltedWater.position.y = 0.26;
+  meltedWater.position.y = 0.25;
   thermosGroup.add(meltedWater);
 
-  // Sculpted Faceted Crystal Ice Chunks melting inside termos!
+  // Sculpted Faceted Crystal Ice Chunks bobbing visibly on top of the tea!
   const meltingIceGroup = new THREE.Group();
   for (let i = 0; i < 7; i++) {
     const ic = makeFacetedIce(0.062, i + 5);
     const a = (i / 7) * Math.PI * 2;
-    ic.position.set(Math.cos(a) * 0.088, 0.47 + (i % 2) * 0.03, Math.sin(a) * 0.088);
+    ic.position.set(Math.cos(a) * 0.09, 0.465 + (i % 2) * 0.025, Math.sin(a) * 0.09);
     meltingIceGroup.add(ic);
   }
   thermosGroup.add(meltingIceGroup);
@@ -793,7 +820,7 @@ export function buildStage1Table(lib) {
   }
   g.add(thermosGroup);
 
-  // Sculpted Glass Tea Pitcher (LatheGeometry + curved glass handle!)
+  // Sculpted Solid Glass Tea Pitcher (closed LatheGeometry + curved glass handle!)
   const pitcherG = new THREE.Group();
   pitcherG.position.set(0.32, 0.835, 0.08);
   const pPts = [
@@ -802,11 +829,14 @@ export function buildStage1Table(lib) {
     new THREE.Vector2(0.15, 0.12),
     new THREE.Vector2(0.12, 0.28),
     new THREE.Vector2(0.135, 0.35),
+    new THREE.Vector2(0.118, 0.35),
+    new THREE.Vector2(0.112, 0.31),
+    new THREE.Vector2(0.0, 0.31),
   ];
   pitcherG.add(
     new THREE.Mesh(
-      new THREE.LatheGeometry(pPts, 18),
-      new THREE.MeshPhysicalMaterial({ color: 0xa84708, roughness: 0.08, clearcoat: 1.0 })
+      new THREE.LatheGeometry(pPts, 20),
+      new THREE.MeshPhysicalMaterial({ color: 0xa84708, roughness: 0.08, clearcoat: 1.0, side: THREE.DoubleSide })
     )
   );
   const pHandleCurve = new THREE.CatmullRomCurve3([
@@ -817,7 +847,7 @@ export function buildStage1Table(lib) {
   pitcherG.add(new THREE.Mesh(new THREE.TubeGeometry(pHandleCurve, 12, 0.014, 8, false), lib.matGlass));
   g.add(pitcherG);
 
-  // 3 Sculpted Fluted Iced Tea Cups + Stack of empty cups + red plastic stool beside table
+  // 3 Sculpted Fluted Iced Tea Cups on table right
   for (let i = 0; i < 3; i++) {
     const cup = createIcedTeaCup3D({ scale: 1.05 });
     cup.position.set(0.62 + i * 0.2, 0.835, 0.22 - (i % 2) * 0.14);
@@ -846,47 +876,44 @@ export function buildStage1Table(lib) {
 }
 
 // ============================================================================
-// STAGE 2: Realistic Sculpted Indonesian Gerobak Ber-AC + Showcase Fridge + Aki Truk
+// STAGE 2: Realistic Sculpted Indonesian Gerobak Ber-AC (Modular for 1-by-1 Build!)
 // ============================================================================
 
 export function buildStage2ACCart(lib) {
   const g = new THREE.Group();
   g.position.set(0, 0.13, -3.2);
 
-  // Timber plank Gerobak cabinet framed in brushed aluminum angle-iron!
+  // PART 1: Wooden Gerobak Body + Brushed Steel Counter + 4 Spoked Wheels + Signboard
+  const cartBaseGroup = new THREE.Group();
   const cartBody = new THREE.Mesh(new THREE.BoxGeometry(2.64, 0.9, 1.2), lib.matWoodPlank);
   cartBody.position.y = 0.72;
   cartBody.castShadow = true;
   cartBody.receiveShadow = true;
-  g.add(cartBody);
+  cartBaseGroup.add(cartBody);
 
-  // Aluminum corner trim rails around Gerobak
   for (const cx of [-1.32, 1.32]) {
     for (const cz of [-0.6, 0.6]) {
       const trim = new THREE.Mesh(new THREE.BoxGeometry(0.06, 0.94, 0.06), lib.matBrushedSteel);
       trim.position.set(cx, 0.72, cz);
-      g.add(trim);
+      cartBaseGroup.add(trim);
     }
   }
 
-  // Scratched brushed stainless steel countertop!
   const counter = new THREE.Mesh(new THREE.BoxGeometry(2.8, 0.09, 1.32), lib.matBrushedSteel);
   counter.position.y = 1.22;
   counter.castShadow = true;
   counter.receiveShadow = true;
-  g.add(counter);
+  cartBaseGroup.add(counter);
 
-  // Two large SPOKED Indonesian Gerobak Cart Wheels + front support legs!
   for (const wx of [-1.05, 1.05]) {
     const wheel = makeSpokedWheel(0.32, lib);
     wheel.position.set(wx, 0.34, 0.64);
-    g.add(wheel);
+    cartBaseGroup.add(wheel);
     const wheelB = makeSpokedWheel(0.32, lib);
     wheelB.position.set(wx, 0.34, -0.64);
-    g.add(wheelB);
+    cartBaseGroup.add(wheelB);
   }
 
-  // Crisp backlit acrylic menu panel on front
   const cartSignTex = createSignTexture(["ES TEH BER-AC", "DINGIN POL • Rp3.000"], {
     bg: "#0369a1",
     border: "#facc15",
@@ -899,9 +926,10 @@ export function buildStage2ACCart(lib) {
     new THREE.MeshStandardMaterial({ map: cartSignTex, roughness: 0.38 })
   );
   cartSign.position.set(0, 0.72, 0.61);
-  g.add(cartSign);
+  cartBaseGroup.add(cartSign);
+  g.add(cartBaseGroup);
 
-  // HERO: DETAILED GLASS-DOOR SHOWCASE MINI-FRIDGE (3 wire racks + 9 sculpted iced-tea bottles + ice trays!)
+  // PART 2: Glass-Door Showcase Mini-Fridge (3 racks + bottles + ice!)
   const fridgeGroup = new THREE.Group();
   fridgeGroup.position.set(-0.92, 1.26, 0.04);
 
@@ -910,7 +938,6 @@ export function buildStage2ACCart(lib) {
   fShell.castShadow = true;
   fridgeGroup.add(fShell);
 
-  // Recessed illuminated chilled blue interior back panel
   const fBack = new THREE.Mesh(
     new THREE.PlaneGeometry(0.66, 0.88),
     new THREE.MeshStandardMaterial({ color: 0x0369a1, emissive: 0x0284c7, emissiveIntensity: 0.55, roughness: 0.35 })
@@ -918,13 +945,13 @@ export function buildStage2ACCart(lib) {
   fBack.position.set(0, 0.52, 0.25);
   fridgeGroup.add(fBack);
 
-  // 3 Chrome Wire Shelves stocked with sculpted iced-tea bottles & faceted crystal ice chunks!
   const bottlePts = [
     new THREE.Vector2(0.0, 0.0),
     new THREE.Vector2(0.042, 0.0),
     new THREE.Vector2(0.042, 0.13),
     new THREE.Vector2(0.018, 0.18),
     new THREE.Vector2(0.02, 0.21),
+    new THREE.Vector2(0.0, 0.21),
   ];
   const bottleGeo = new THREE.LatheGeometry(bottlePts, 10);
   const bottleMat = new THREE.MeshPhysicalMaterial({ color: 0xb45309, roughness: 0.12, clearcoat: 0.9 });
@@ -945,7 +972,6 @@ export function buildStage2ACCart(lib) {
       }
     }
   }
-  // Clearcoat glass showcase door + vertical chrome door handle!
   const fDoor = new THREE.Mesh(
     new THREE.PlaneGeometry(0.68, 0.9),
     new THREE.MeshPhysicalMaterial({ color: 0xe0f2fe, roughness: 0.04, clearcoat: 1.0, transparent: true, opacity: 0.22, depthWrite: false })
@@ -957,13 +983,12 @@ export function buildStage2ACCart(lib) {
   fridgeGroup.add(fHandle);
   g.add(fridgeGroup);
 
-  // HERO: DETAILED SPLIT AC BLOWER UNIT (Spinning turbine fan + copper pipe coils + slats!)
+  // PART 3: Split AC Blower Unit + Spinning Fan + Copper Coils + Cold Mist!
   const acGroup = new THREE.Group();
   acGroup.position.set(0.95, 1.46, -0.04);
   const acBody = new THREE.Mesh(new THREE.BoxGeometry(0.68, 0.4, 0.38), new THREE.MeshStandardMaterial({ color: 0xe2e4e8, roughness: 0.42 }));
   acBody.castShadow = true;
   acGroup.add(acBody);
-  // Dark slatted air vent opening + visible spinning cooling rotor!
   const acCavity = new THREE.Mesh(new THREE.BoxGeometry(0.54, 0.15, 0.08), lib.matIronBlack);
   acCavity.position.set(0, -0.08, 0.17);
   acGroup.add(acCavity);
@@ -975,7 +1000,6 @@ export function buildStage2ACCart(lib) {
     acFan.add(blade);
   }
   acGroup.add(acFan);
-  // Twin insulated copper refrigerant pipes looping out the right side of the AC unit!
   const acPipeCurve = new THREE.CatmullRomCurve3([
     new THREE.Vector3(0.34, 0.04, 0),
     new THREE.Vector3(0.46, 0.0, -0.06),
@@ -985,6 +1009,7 @@ export function buildStage2ACCart(lib) {
   acGroup.add(new THREE.Mesh(new THREE.TubeGeometry(acPipeCurve, 14, 0.022, 8, false), lib.matCopper));
   g.add(acGroup);
 
+  const mistGroup = new THREE.Group();
   const mistPuffs = [];
   for (let i = 0; i < 6; i++) {
     const m = new THREE.Mesh(
@@ -992,29 +1017,23 @@ export function buildStage2ACCart(lib) {
       new THREE.MeshBasicMaterial({ color: 0xbbe8ff, transparent: true, opacity: 0.42, depthWrite: false })
     );
     m.position.set(0.95 + (i - 2.5) * 0.07, 1.38, 0.22 + i * 0.15);
-    g.add(m);
+    mistGroup.add(m);
     mistPuffs.push(m);
   }
+  g.add(mistGroup);
 
-  // HERO: SCULPTED 12V TRUCK BATTERY ("AKI TRUK") with 6 Red Vent Caps, Brass Clamps & Heavy Cables!
+  // PART 4: 12V Truck Battery ("AKI TRUK") + 6 Red Caps + Heavy Jumper Cables + Spark!
   const akiGroup = new THREE.Group();
   akiGroup.position.set(-1.72, 0, 0.24);
   const akiBase = new THREE.Mesh(new THREE.BoxGeometry(0.82, 0.08, 0.56), lib.matIronBlack);
   akiBase.position.y = 0.04;
   akiGroup.add(akiBase);
-  const akiBox = new THREE.Mesh(
-    new THREE.BoxGeometry(0.76, 0.54, 0.5),
-    new THREE.MeshStandardMaterial({ color: 0x181a1f, roughness: 0.62 })
-  );
+  const akiBox = new THREE.Mesh(new THREE.BoxGeometry(0.76, 0.54, 0.5), new THREE.MeshStandardMaterial({ color: 0x181a1f, roughness: 0.62 }));
   akiBox.position.y = 0.31;
   akiBox.castShadow = true;
   akiGroup.add(akiBox);
-  // 6 Classic Indonesian Truck Battery Red Filler Caps along top!
   for (let c = 0; c < 6; c++) {
-    const cap = new THREE.Mesh(
-      new THREE.CylinderGeometry(0.036, 0.036, 0.04, 10),
-      new THREE.MeshStandardMaterial({ color: 0xdc2626, roughness: 0.4 })
-    );
+    const cap = new THREE.Mesh(new THREE.CylinderGeometry(0.036, 0.036, 0.04, 10), new THREE.MeshStandardMaterial({ color: 0xdc2626, roughness: 0.4 }));
     cap.position.set(-0.27 + c * 0.108, 0.59, -0.1);
     akiGroup.add(cap);
   }
@@ -1032,7 +1051,6 @@ export function buildStage2ACCart(lib) {
   akiLabel.position.set(0, 0.3, 0.258);
   akiGroup.add(akiLabel);
 
-  // Brass clamps & curved heavy-gauge jumper cables into cart voltage inverter!
   const redClamp = new THREE.Mesh(new THREE.CylinderGeometry(0.045, 0.045, 0.1, 10), lib.matCopper);
   redClamp.position.set(-0.22, 0.62, 0.12);
   akiGroup.add(redClamp);
@@ -1046,21 +1064,23 @@ export function buildStage2ACCart(lib) {
     new THREE.Vector3(0.4, 1.18, 0.12),
     new THREE.Vector3(0.55, 1.48, -0.05),
   ]);
-  akiGroup.add(new THREE.Mesh(new THREE.TubeGeometry(redCurve, 22, 0.032, 8, false), new THREE.MeshStandardMaterial({ color: 0xb91c1c, roughness: 0.48 })));
+  const redCable = new THREE.Mesh(new THREE.TubeGeometry(redCurve, 22, 0.032, 8, false), new THREE.MeshStandardMaterial({ color: 0xb91c1c, roughness: 0.48 }));
+  akiGroup.add(redCable);
   const blkCurve = new THREE.CatmullRomCurve3([
     new THREE.Vector3(0.22, 0.65, 0.12),
     new THREE.Vector3(0.32, 0.92, -0.14),
     new THREE.Vector3(0.5, 1.12, -0.08),
     new THREE.Vector3(0.62, 1.4, -0.06),
   ]);
-  akiGroup.add(new THREE.Mesh(new THREE.TubeGeometry(blkCurve, 22, 0.032, 8, false), new THREE.MeshStandardMaterial({ color: 0x111827, roughness: 0.55 })));
+  const blkCable = new THREE.Mesh(new THREE.TubeGeometry(blkCurve, 22, 0.032, 8, false), new THREE.MeshStandardMaterial({ color: 0x111827, roughness: 0.55 }));
+  akiGroup.add(blkCable);
 
   const spark = new THREE.Mesh(new THREE.OctahedronGeometry(0.085, 0), new THREE.MeshBasicMaterial({ color: 0xfef08a }));
   spark.position.set(0, 0.72, 0.12);
   akiGroup.add(spark);
   g.add(akiGroup);
 
-  // REALISTIC 8-PANEL STRIPED MARKET UMBRELLA anchored cleanly back-right!
+  // PART 5: 8-Panel Striped Market Umbrella anchored cleanly back-right!
   const umbGroup = new THREE.Group();
   umbGroup.position.set(1.12, 0, -0.55);
   const pole = new THREE.Mesh(new THREE.CylinderGeometry(0.038, 0.042, 3.35, 10), lib.matBrushedSteel);
@@ -1076,19 +1096,34 @@ export function buildStage2ACCart(lib) {
   canopy.position.set(-0.72, 3.4, 0.06);
   canopy.castShadow = true;
   umbGroup.add(canopy);
-  // Top finial cap
   const finial = new THREE.Mesh(new THREE.SphereGeometry(0.07, 10, 10), lib.matWoodDark);
   finial.position.set(-0.72, 3.74, 0.06);
   umbGroup.add(finial);
   g.add(umbGroup);
 
+  const cupsGroup = new THREE.Group();
   for (let i = 0; i < 3; i++) {
     const c = createIcedTeaCup3D({ scale: 1.05 });
     c.position.set(-0.2 + i * 0.25, 1.265, 0.34);
-    g.add(c);
+    cupsGroup.add(c);
   }
+  g.add(cupsGroup);
 
-  return { group: g, mistPuffs, spark, acFan };
+  return {
+    group: g,
+    cartBaseGroup,
+    umbGroup,
+    fridgeGroup,
+    akiGroup,
+    acGroup,
+    mistGroup,
+    cupsGroup,
+    redCable,
+    blkCable,
+    mistPuffs,
+    spark,
+    acFan,
+  };
 }
 
 // ============================================================================
@@ -1099,37 +1134,52 @@ export function buildStage3Factory(lib) {
   const g = new THREE.Group();
   g.position.set(0, 0.13, -3.5);
 
-  // Heavy Bolted Steel Platform + Structural I-Beam Gantry Frame
+  // 1. GANTRY & PLATFORM GROUP (Builds first!)
+  const gantryGroup = new THREE.Group();
   const base = new THREE.Mesh(new THREE.BoxGeometry(6.0, 0.44, 2.65), lib.matIronBlack);
   base.position.set(0.65, 0.22, 0);
   base.castShadow = true;
   base.receiveShadow = true;
-  g.add(base);
+  gantryGroup.add(base);
 
-  // Overhead gantry upright steel columns supporting marquee & dispenser
   for (const gx of [-1.25, 2.55]) {
     const col = new THREE.Mesh(new THREE.BoxGeometry(0.18, 4.1, 0.18), lib.matIronBlack);
     col.position.set(gx, 2.25, -0.55);
     col.castShadow = true;
-    g.add(col);
+    gantryGroup.add(col);
   }
   const topBeam = new THREE.Mesh(new THREE.BoxGeometry(4.1, 0.2, 0.22), lib.matIronBlack);
   topBeam.position.set(0.65, 4.15, -0.55);
-  g.add(topBeam);
+  gantryGroup.add(topBeam);
 
-  // HERO: SCULPTED INDUSTRIAL CRYSTAL BREWING VAT (Domed stainless caps + flange rings + pressure gauge!)
+  const facSignTex = createSignTexture(["PABRIK ES TEH DADANG", "OTOMATIS • 1000 GELAS/JAM"], {
+    w: 768,
+    h: 220,
+    bg: "#0f172a",
+    border: "#facc15",
+    textColors: ["#facc15", "#ffffff"],
+    fontSizes: [52, 36],
+    weathered: true,
+  });
+  const facSign = new THREE.Mesh(new THREE.BoxGeometry(3.5, 0.94, 0.18), new THREE.MeshStandardMaterial({ map: facSignTex, roughness: 0.38 }));
+  facSign.position.set(0.65, 4.18, -0.45);
+  gantryGroup.add(facSign);
+  g.add(gantryGroup);
+
+  // 2. HERO: SCULPTED INDUSTRIAL CRYSTAL BREWING VAT (Builds second, tea fills upward!)
   const vatGroup = new THREE.Group();
   vatGroup.position.set(-1.35, 0.44, -0.15);
 
-  // Stepped steel vat pedestal with 4 bolted industrial legs
   const vatBase = new THREE.Mesh(new THREE.CylinderGeometry(1.14, 1.2, 0.48, 24), lib.matIronBlack);
   vatBase.position.y = 0.24;
   vatBase.castShadow = true;
   vatGroup.add(vatBase);
 
-  // Glowing Deep Caramel-Amber Tea Core
+  // Glowing Deep Caramel-Amber Tea Core (bottom-anchored so scale.y fills smoothly bottom->top!)
+  const teaGeo = new THREE.CylinderGeometry(0.96, 0.96, 2.22, 24);
+  teaGeo.translate(0, 1.11, 0);
   const teaLiquid = new THREE.Mesh(
-    new THREE.CylinderGeometry(0.96, 0.96, 2.22, 24),
+    teaGeo,
     new THREE.MeshPhysicalMaterial({
       color: 0xa84708,
       emissive: 0x6b2805,
@@ -1138,10 +1188,9 @@ export function buildStage3Factory(lib) {
       clearcoat: 0.85,
     })
   );
-  teaLiquid.position.y = 1.65;
+  teaLiquid.position.y = 0.54;
   vatGroup.add(teaLiquid);
 
-  // Clearcoat Specular Glass Wall + 6 Brushed-Steel Vertical Sight-Cage Rods & Bolted Flange Rings!
   const glassWall = new THREE.Mesh(
     new THREE.CylinderGeometry(1.06, 1.06, 2.38, 24, 1, true),
     new THREE.MeshPhysicalMaterial({ color: 0xffffff, roughness: 0.04, clearcoat: 1.0, transparent: true, opacity: 0.18, depthWrite: false, side: THREE.DoubleSide })
@@ -1162,7 +1211,6 @@ export function buildStage3Factory(lib) {
     vatGroup.add(rod);
   }
 
-  // Sculpted Domed Stainless Vat Lid (`SphereGeometry` hemisphere + top motor housing)
   const domeLid = new THREE.Mesh(
     new THREE.SphereGeometry(1.12, 24, 12, 0, Math.PI * 2, 0, Math.PI * 0.45),
     lib.matBrushedSteel
@@ -1171,12 +1219,10 @@ export function buildStage3Factory(lib) {
   domeLid.castShadow = true;
   vatGroup.add(domeLid);
 
-  // Analog Brass Pressure Gauge mounted cleanly on front of Vat!
   const gauge = makePressureGauge(lib, 0.19);
   gauge.position.set(0.35, 0.42, 1.18);
   vatGroup.add(gauge);
 
-  // Caustic Golden Shimmer Ring glowing on platform around Vat!
   const vatCaustic = new THREE.Mesh(
     new THREE.RingGeometry(1.05, 1.85, 24),
     new THREE.MeshBasicMaterial({ map: lib.causticTex, color: 0xfbbf24, transparent: true, opacity: 0.42, blending: THREE.AdditiveBlending, depthWrite: false })
@@ -1185,7 +1231,6 @@ export function buildStage3Factory(lib) {
   vatCaustic.position.y = 0.02;
   vatGroup.add(vatCaustic);
 
-  // Spinning Faceted Crystal Ice Rotor inside Vat!
   const mixerRotor = new THREE.Group();
   mixerRotor.position.y = 1.68;
   for (let i = 0; i < 14; i++) {
@@ -1197,76 +1242,89 @@ export function buildStage3Factory(lib) {
   vatGroup.add(mixerRotor);
   g.add(vatGroup);
 
-  // Hammered Patina Copper Feed Pipeline + Bolted Flanges + Red Spoked Valve!
+  // 3. COPPER FEED PIPELINE + DISPENSER NOZZLE GROUP (Builds third!)
+  const dispenserGroup = new THREE.Group();
   const pipeCurve = new THREE.CatmullRomCurve3([
     new THREE.Vector3(-1.35, 3.45, -0.15),
     new THREE.Vector3(-0.6, 3.78, 0.1),
     new THREE.Vector3(0.4, 3.45, 0.45),
     new THREE.Vector3(0.4, 2.38, 0.45),
   ]);
-  g.add(new THREE.Mesh(new THREE.TubeGeometry(pipeCurve, 28, 0.13, 12, false), lib.matCopper));
+  const feedPipeGeo = new THREE.TubeGeometry(pipeCurve, 28, 0.13, 12, false);
+  const feedPipeMesh = new THREE.Mesh(feedPipeGeo, lib.matCopper);
+  dispenserGroup.add(feedPipeMesh);
+
+  const feedFlanges = [];
   for (const u of [0.22, 0.55, 0.85]) {
-    const pt = pipeCurve.getPoint(u);
-    const tan = pipeCurve.getTangent(u);
+    const pt = pipeCurve.getPointAt(u);
+    const tan = pipeCurve.getTangentAt(u);
     const fl = new THREE.Mesh(new THREE.TorusGeometry(0.17, 0.032, 8, 16), lib.matCopper);
     fl.position.copy(pt);
     fl.quaternion.setFromUnitVectors(new THREE.Vector3(0, 0, 1), tan);
-    g.add(fl);
+    dispenserGroup.add(fl);
+    feedFlanges.push({ mesh: fl, u });
   }
   const facValve = makeSpokedValve(0.17, 0xdc2626);
   facValve.position.set(-0.2, 3.62, 0.44);
-  g.add(facValve);
+  dispenserGroup.add(facValve);
 
-  // Sculpted Brushed-Steel Automatic Filling Nozzle Head + Shimmering Amber Stream
+  const nozzleHeadGroup = new THREE.Group();
   const dispHead = new THREE.Mesh(new THREE.BoxGeometry(0.95, 0.62, 0.72), lib.matBrushedSteel);
   dispHead.position.set(0.4, 2.22, 0.45);
   dispHead.castShadow = true;
-  g.add(dispHead);
+  nozzleHeadGroup.add(dispHead);
   const nozzle = new THREE.Mesh(new THREE.CylinderGeometry(0.08, 0.055, 0.24, 12), lib.matCopper);
   nozzle.position.set(0.4, 1.82, 0.45);
-  g.add(nozzle);
+  nozzleHeadGroup.add(nozzle);
+  dispenserGroup.add(nozzleHeadGroup);
 
+  // Top-anchored amber stream so scale.y pours downward cleanly from nozzle!
+  const streamGeo = new THREE.CylinderGeometry(0.048, 0.038, 0.72, 10);
+  streamGeo.translate(0, -0.36, 0);
   const pourStream = new THREE.Mesh(
-    new THREE.CylinderGeometry(0.048, 0.038, 0.72, 10),
+    streamGeo,
     new THREE.MeshPhysicalMaterial({ color: 0xd97706, emissive: 0x92400e, emissiveIntensity: 0.4, roughness: 0.08, clearcoat: 1.0 })
   );
-  pourStream.position.set(0.4, 1.46, 0.45);
-  g.add(pourStream);
+  pourStream.position.set(0.4, 1.82, 0.45);
+  dispenserGroup.add(pourStream);
+  g.add(dispenserGroup);
 
-  // DETAILED LIVE MOTORIZED CONVEYOR BELT (14 Chrome Side Rollers + Side Guard Rails + Finned Motor!)
+  // 4. TELESCOPING MOTORIZED CONVEYOR BELT GROUP (Pivoted at x=-0.9 so scale.x extends left->right!)
+  const conveyorGroup = new THREE.Group();
+  conveyorGroup.position.set(-0.9, 0, 0);
+  const ox = 0.9; // local x offset relative to pivot x=-0.9
+
   const beltLen = 6.8;
   const beltFrame = new THREE.Mesh(new THREE.BoxGeometry(beltLen, 0.24, 0.9), lib.matIronBlack);
-  beltFrame.position.set(2.3, 0.98, 0.45);
+  beltFrame.position.set(2.3 + ox, 0.98, 0.45);
   beltFrame.castShadow = true;
-  g.add(beltFrame);
+  conveyorGroup.add(beltFrame);
 
-  // Aluminum side guide rails along belt
   for (const rz of [0.02, 0.88]) {
     const rail = new THREE.Mesh(new THREE.BoxGeometry(beltLen, 0.06, 0.04), lib.matBrushedSteel);
-    rail.position.set(2.3, 1.18, rz);
-    g.add(rail);
+    rail.position.set(2.3 + ox, 1.18, rz);
+    conveyorGroup.add(rail);
   }
-  // 14 Chrome conveyor rollers along belt sides!
   for (let r = 0; r < 14; r++) {
     const roller = new THREE.Mesh(new THREE.CylinderGeometry(0.065, 0.065, 0.94, 10), lib.matBrushedSteel);
     roller.rotation.x = Math.PI / 2;
-    roller.position.set(-0.9 + r * 0.49, 1.04, 0.45);
-    g.add(roller);
+    roller.position.set((-0.9 + r * 0.49) + ox, 1.04, 0.45);
+    conveyorGroup.add(roller);
   }
-  // Industrial drive legs + finned motor gearbox
   for (const bx of [-0.6, 1.8, 4.2, 5.4]) {
     const leg = new THREE.Mesh(new THREE.BoxGeometry(0.14, 0.98, 0.72), lib.matIronBlack);
-    leg.position.set(bx, 0.49, 0.45);
-    g.add(leg);
+    leg.position.set(bx + ox, 0.49, 0.45);
+    conveyorGroup.add(leg);
   }
   const motor = new THREE.Mesh(new THREE.CylinderGeometry(0.22, 0.22, 0.46, 14), new THREE.MeshStandardMaterial({ color: 0x0369a1, roughness: 0.45, metalness: 0.65 }));
   motor.rotation.z = Math.PI / 2;
-  motor.position.set(5.45, 0.72, 0.72);
-  g.add(motor);
+  motor.position.set(5.45 + ox, 0.72, 0.72);
+  conveyorGroup.add(motor);
 
   const beltSurface = new THREE.Mesh(new THREE.BoxGeometry(beltLen - 0.1, 0.05, 0.74), new THREE.MeshStandardMaterial({ color: 0x16181d, roughness: 0.9 }));
-  beltSurface.position.set(2.3, 1.11, 0.45);
-  g.add(beltSurface);
+  beltSurface.position.set(2.3 + ox, 1.11, 0.45);
+  conveyorGroup.add(beltSurface);
+  g.add(conveyorGroup);
 
   // 12 Sculpted Fluted Iced Tea Cups Gliding Along Conveyor Belt!
   const conveyorCups = [];
@@ -1276,20 +1334,6 @@ export function buildStage3Factory(lib) {
     g.add(cup);
     conveyorCups.push(cup);
   }
-
-  // Industrial Steel-Framed Marquee Sign mounted on Gantry!
-  const facSignTex = createSignTexture(["PABRIK ES TEH DADANG", "OTOMATIS • 1000 GELAS/JAM"], {
-    w: 768,
-    h: 220,
-    bg: "#0f172a",
-    border: "#facc15",
-    textColors: ["#facc15", "#ffffff"],
-    fontSizes: [52, 36],
-    weathered: true,
-  });
-  const facSign = new THREE.Mesh(new THREE.BoxGeometry(3.5, 0.94, 0.18), new THREE.MeshStandardMaterial({ map: facSignTex, roughness: 0.38 }));
-  facSign.position.set(0.65, 4.18, -0.45);
-  g.add(facSign);
 
   const emptySignTex = createSignTexture(["STOK HABIS 0% !!", "TEH & ES LUDES"], {
     w: 512,
@@ -1304,7 +1348,23 @@ export function buildStage3Factory(lib) {
   emptySign.visible = false;
   g.add(emptySign);
 
-  return { group: g, mixerRotor, pourStream, conveyorCups, teaLiquid, emptySign, vatCaustic, facValve };
+  return {
+    group: g,
+    gantryGroup,
+    vatGroup,
+    dispenserGroup,
+    feedPipeMesh,
+    feedFlanges,
+    nozzleHeadGroup,
+    conveyorGroup,
+    mixerRotor,
+    pourStream,
+    conveyorCups,
+    teaLiquid,
+    emptySign,
+    vatCaustic,
+    facValve,
+  };
 }
 
 // ============================================================================
@@ -1321,6 +1381,7 @@ export function buildStage4Rivals(lib) {
     ["#15803d", "#f0fdf4"],
   ];
   const bankruptSigns = [];
+  const stalls = [];
 
   const rivalSignTex = createSignTexture(["ES TEH Rp2.000!", "JUMBO EMBER!!"], {
     bg: "#991b1b",
@@ -1337,7 +1398,7 @@ export function buildStage4Rivals(lib) {
     weathered: true,
   });
 
-  // Sculpted Translucent Plastic Water Bucket ("Ember" with rolled lip + metal wire handle!)
+  // Sculpted Solid-Wall Plastic Water Bucket ("Ember" with closed top amber surface + wire handle!)
   function createGiantBucket() {
     const bg = new THREE.Group();
     const bPts = [
@@ -1345,11 +1406,13 @@ export function buildStage4Rivals(lib) {
       new THREE.Vector2(0.22, 0.0),
       new THREE.Vector2(0.3, 0.52),
       new THREE.Vector2(0.325, 0.54),
-      new THREE.Vector2(0.31, 0.56),
+      new THREE.Vector2(0.305, 0.56),
+      new THREE.Vector2(0.285, 0.53),
+      new THREE.Vector2(0.0, 0.53),
     ];
     const bucketBody = new THREE.Mesh(
       new THREE.LatheGeometry(bPts, 20),
-      new THREE.MeshPhysicalMaterial({ color: 0x9a3412, roughness: 0.14, clearcoat: 0.8 })
+      new THREE.MeshPhysicalMaterial({ color: 0x9a3412, roughness: 0.14, clearcoat: 0.8, side: THREE.DoubleSide })
     );
     bucketBody.castShadow = true;
     bg.add(bucketBody);
@@ -1433,9 +1496,10 @@ export function buildStage4Rivals(lib) {
     bankruptSigns.push(bSign);
 
     g.add(sg);
+    stalls.push(sg);
   }
 
-  return { group: g, bankruptSigns };
+  return { group: g, stalls, bankruptSigns };
 }
 
 // ============================================================================
@@ -1445,31 +1509,35 @@ export function buildStage4Rivals(lib) {
 export function buildStage4PipeCutaway(lib) {
   const g = new THREE.Group();
 
-  // Photogrammetry Stratified Cross-Section: Damp Earth + Gravel Band + 3D Rocks + Tree Roots!
-  const floor = new THREE.Mesh(new THREE.BoxGeometry(22.5, 0.35, 6.4), lib.matEarth);
-  floor.position.set(0, -3.55, 1.4);
+  // Photogrammetry Stratified Cross-Section: Damp Earth + Gravel Band + 3D Rocks + Tree Roots
+  // Strictly spans x = -11.2 .. +6.5 so it meets the Citizen House concrete foundation cleanly!
+  const trenchW = 17.7;
+  const trenchCenterX = -2.35;
+
+  const floor = new THREE.Mesh(new THREE.BoxGeometry(trenchW, 0.35, 6.4), lib.matEarth);
+  floor.position.set(trenchCenterX, -3.55, 1.4);
   floor.receiveShadow = true;
   g.add(floor);
 
-  const backWall = new THREE.Mesh(new THREE.BoxGeometry(22.5, 3.6, 0.4), lib.matEarth);
-  backWall.position.set(0, -1.8, -1.7);
+  const backWall = new THREE.Mesh(new THREE.BoxGeometry(trenchW, 3.6, 0.4), lib.matEarth);
+  backWall.position.set(trenchCenterX, -1.8, -1.7);
   backWall.receiveShadow = true;
   g.add(backWall);
 
-  const gravelBand = new THREE.Mesh(new THREE.BoxGeometry(22.5, 0.42, 0.48), lib.matConcreteDark);
-  gravelBand.position.set(0, -0.34, -1.66);
+  const gravelBand = new THREE.Mesh(new THREE.BoxGeometry(trenchW, 0.42, 0.48), lib.matConcreteDark);
+  gravelBand.position.set(trenchCenterX, -0.34, -1.66);
   g.add(gravelBand);
 
-  // Embedded 3D Photogrammetry Rocks & Organic Twisting Roots jutting out of the soil cross-section!
+  // Embedded 3D Photogrammetry Rocks & Organic Twisting Roots strictly inside trench (x <= 5.4)!
   const rockMat = new THREE.MeshStandardMaterial({ color: 0x57534e, roughness: 0.94 });
-  for (let i = 0; i < 24; i++) {
+  for (let i = 0; i < 19; i++) {
     const rock = new THREE.Mesh(new THREE.DodecahedronGeometry(0.14 + (i % 4) * 0.06, 0), rockMat);
-    rock.position.set(-9.5 + i * 0.82, -0.55 - (i % 5) * 0.56, -1.42 + (i % 2) * 0.14);
+    rock.position.set(-9.6 + i * 0.82, -0.55 - (i % 5) * 0.56, -1.42 + (i % 2) * 0.14);
     rock.scale.set(1.2, 0.75, 0.9);
     rock.rotation.set(i, i * 0.7, 0.4);
     g.add(rock);
   }
-  for (const rx of [-5.2, -1.6, 3.4, 6.2]) {
+  for (const rx of [-5.2, -1.6, 2.6, 5.1]) {
     const rootCurve = new THREE.CatmullRomCurve3([
       new THREE.Vector3(rx, -0.2, -1.5),
       new THREE.Vector3(rx + 0.35, -0.95, -1.32),
@@ -1480,28 +1548,29 @@ export function buildStage4PipeCutaway(lib) {
 
   // Animated Wavy Caustics Shimmer Decal projected onto the damp underground trench floor!
   const trenchCaustic = new THREE.Mesh(
-    new THREE.PlaneGeometry(16, 4.2),
+    new THREE.PlaneGeometry(15.2, 4.2),
     new THREE.MeshBasicMaterial({ map: lib.causticTex, color: 0xfbbf24, transparent: true, opacity: 0.42, blending: THREE.AdditiveBlending, depthWrite: false })
   );
   trenchCaustic.rotation.x = -Math.PI / 2;
-  trenchCaustic.position.set(1.2, -3.35, 1.4);
+  trenchCaustic.position.set(-1.4, -3.35, 1.4);
   g.add(trenchCaustic);
 
   const trenchLight1 = new THREE.PointLight(0xffb74d, 7, 15);
   trenchLight1.position.set(-2.5, -1.0, 2.5);
   g.add(trenchLight1);
   const trenchLight2 = new THREE.PointLight(0x38bdf8, 5.5, 15);
-  trenchLight2.position.set(4.5, -1.0, 2.5);
+  trenchLight2.position.set(4.2, -1.0, 2.5);
   g.add(trenchLight2);
 
   // Main & Branch Crystal Glass + Hammered Copper Flanged Pipelines!
+  // mainPath plunges cleanly through the bolted copper collar at x=6.5 into the house concrete foundation (ZERO kitchen floor/sink clipping!)
   const mainPath = new THREE.CatmullRomCurve3([
     new THREE.Vector3(-4.5, 0.2, -1.4),
     new THREE.Vector3(-4.2, -2.0, -0.3),
     new THREE.Vector3(-1.0, -2.15, 0.9),
     new THREE.Vector3(3.2, -2.15, 1.1),
-    new THREE.Vector3(6.8, -1.9, 1.4),
-    new THREE.Vector3(8.4, 0.85, 1.6),
+    new THREE.Vector3(6.35, -1.85, 1.32),
+    new THREE.Vector3(7.45, -1.65, 1.32),
   ]);
   const branchPath = new THREE.CatmullRomCurve3([
     new THREE.Vector3(-1.0, -2.15, 0.9),
@@ -1511,42 +1580,60 @@ export function buildStage4PipeCutaway(lib) {
   ]);
 
   const teaPipeMat = new THREE.MeshPhysicalMaterial({
-    color: 0xb45309,
-    emissive: 0x7c2d12,
-    emissiveIntensity: 0.34,
-    roughness: 0.12,
-    clearcoat: 0.9,
+    color: 0xd97706,
+    emissive: 0x9a3412,
+    emissiveIntensity: 0.52,
+    roughness: 0.1,
+    clearcoat: 1.0,
   });
   const glassPipeMat = new THREE.MeshPhysicalMaterial({
-    color: 0xddf4ff,
+    color: 0xe0f2fe,
     roughness: 0.04,
     clearcoat: 1.0,
     transparent: true,
-    opacity: 0.2,
+    opacity: 0.16,
     depthWrite: false,
   });
 
-  const pipeValves = [];
-  for (const curve of [mainPath, branchPath]) {
-    g.add(new THREE.Mesh(new THREE.TubeGeometry(curve, 52, 0.29, 16, false), teaPipeMat));
-    g.add(new THREE.Mesh(new THREE.TubeGeometry(curve, 52, 0.38, 16, false), glassPipeMat));
-    for (let u = 0.14; u <= 0.86; u += 0.18) {
-      const pt = curve.getPoint(u);
-      const tan = curve.getTangent(u);
+  // Explicit TubeGeometries (52 tubular x 16 radial segs = 4992 indices) for real progressive setDrawRange flow!
+  const mainTeaMesh = new THREE.Mesh(new THREE.TubeGeometry(mainPath, 52, 0.3, 16, false), teaPipeMat);
+  const mainGlassMesh = new THREE.Mesh(new THREE.TubeGeometry(mainPath, 52, 0.38, 16, false), glassPipeMat);
+  const branchTeaMesh = new THREE.Mesh(new THREE.TubeGeometry(branchPath, 52, 0.3, 16, false), teaPipeMat);
+  const branchGlassMesh = new THREE.Mesh(new THREE.TubeGeometry(branchPath, 52, 0.38, 16, false), glassPipeMat);
+  g.add(mainTeaMesh, mainGlassMesh, branchTeaMesh, branchGlassMesh);
+
+  // Glossy liquid wavefront meniscus caps riding the exact TubeGeometry leading tip!
+  const teaWaveFront = new THREE.Mesh(new THREE.SphereGeometry(0.3, 14, 12), teaPipeMat);
+  const branchWaveFront = new THREE.Mesh(new THREE.SphereGeometry(0.3, 14, 12), teaPipeMat);
+  g.add(teaWaveFront, branchWaveFront);
+
+  const pipeFlanges = [];
+  const pipePiers = [];
+  const curveSpecs = [
+    { curve: mainPath, isMain: true, us: [0.18, 0.36, 0.54, 0.72, 0.86] },
+    { curve: branchPath, isMain: false, us: [0.22, 0.50, 0.78] },
+  ];
+  for (const spec of curveSpecs) {
+    for (const u of spec.us) {
+      const pt = spec.curve.getPointAt(u);
+      const tan = spec.curve.getTangentAt(u);
       const flange = new THREE.Mesh(new THREE.TorusGeometry(0.42, 0.068, 10, 18), lib.matCopper);
       flange.position.copy(pt);
       flange.quaternion.setFromUnitVectors(new THREE.Vector3(0, 0, 1), tan);
       g.add(flange);
-      // Concrete pipe support cradle pier underneath!
-      if (pt.y < -1.5) {
+      pipeFlanges.push({ mesh: flange, u, isMain: spec.isMain });
+      // Concrete pipe support cradle pier underneath (only strictly inside trench x <= 5.8!)
+      if (pt.y < -1.5 && pt.x <= 5.8) {
         const pier = new THREE.Mesh(new THREE.BoxGeometry(0.55, 1.1, 0.95), lib.matConcreteDark);
         pier.position.set(pt.x, -2.9, pt.z);
         g.add(pier);
+        pipePiers.push({ mesh: pier, u, isMain: spec.isMain });
       }
     }
   }
 
   // Spinning Cast-Iron Red Gate Valve & Analog Pressure Gauge right on main PDET pipeline!
+  const pipeValves = [];
   const pdetValve = makeSpokedValve(0.28, 0xdc2626);
   pdetValve.position.set(-0.8, -1.62, 1.15);
   g.add(pdetValve);
@@ -1575,22 +1662,59 @@ export function buildStage4PipeCutaway(lib) {
   for (let i = 0; i < 28; i++) {
     const ic = makeFacetedIce(0.14, i + 1);
     g.add(ic);
-    flowingIce.push({ mesh: ic, offset: i / 28, curve: i < 20 ? mainPath : branchPath });
+    flowingIce.push({ mesh: ic, offset: i / 28, curve: i < 20 ? mainPath : branchPath, isMain: i < 20 });
   }
 
-  // V-RAY ARCHVIZ CITIZEN KITCHEN CUTAWAY (Subway ceramic tiles, granite counter, stainless sink, curved gooseneck faucet, shelf!)
+  // ==========================================================================
+  // V-RAY ARCHVIZ CITIZEN KITCHEN CUTAWAY (Solid Ceramic Tiled Floor + Foundation + ZERO Dirt Leaks!)
+  // ==========================================================================
   const faucetStation = new THREE.Group();
   faucetStation.position.set(8.4, 0.13, 1.6);
 
-  const kitchenWall = new THREE.Mesh(new THREE.BoxGeometry(3.1, 2.75, 0.26), lib.matTile);
-  kitchenWall.position.set(0.45, 1.38, -0.42);
+  // Warm Ceramic Indoor Kitchen Floor Slab (top flush at local y=0.0 = world y=0.13!)
+  const kitchenFloorMat = new THREE.MeshStandardMaterial({
+    color: 0xe6dfd3,
+    map: lib.matTile.map,
+    bumpMap: lib.matTile.bumpMap,
+    bumpScale: 0.014,
+    roughness: 0.42,
+  });
+  const kitchenFloor = new THREE.Mesh(new THREE.BoxGeometry(5.5, 0.28, 5.2), kitchenFloorMat);
+  kitchenFloor.position.set(0.85, -0.14, 1.55);
+  kitchenFloor.receiveShadow = true;
+  faucetStation.add(kitchenFloor);
+
+  // Solid Reinforced Concrete House Foundation descending to trench bottom (seals earth trench cleanly at world x=6.5!)
+  const foundationBlock = new THREE.Mesh(new THREE.BoxGeometry(5.5, 3.55, 5.2), lib.matConcreteDark);
+  foundationBlock.position.set(0.85, -2.055, 1.55);
+  foundationBlock.receiveShadow = true;
+  faucetStation.add(foundationBlock);
+
+  // Bolted Copper Entry Sleeve Collar on the left foundation wall (world x=6.5) where mainPath enters house!
+  const entryCollar = new THREE.Mesh(new THREE.TorusGeometry(0.46, 0.08, 10, 20), lib.matCopper);
+  entryCollar.rotation.y = Math.PI / 2;
+  entryCollar.position.set(-1.92, -1.96, -0.28);
+  faucetStation.add(entryCollar);
+
+  // Full Subway-Tile Back Kitchen Wall + Wooden Skirting Baseboard + Cozy Right Return Wall!
+  const kitchenWall = new THREE.Mesh(new THREE.BoxGeometry(5.5, 3.15, 0.26), lib.matTile);
+  kitchenWall.position.set(0.85, 1.575, -0.45);
   kitchenWall.castShadow = true;
   kitchenWall.receiveShadow = true;
   faucetStation.add(kitchenWall);
 
+  const skirting = new THREE.Mesh(new THREE.BoxGeometry(5.5, 0.14, 0.06), lib.matWoodDark);
+  skirting.position.set(0.85, 0.07, -0.3);
+  faucetStation.add(skirting);
+
+  const rightReturnWall = new THREE.Mesh(new THREE.BoxGeometry(0.24, 3.15, 4.6), lib.plasterMat(lib.plasterCream, 0.72));
+  rightReturnWall.position.set(3.48, 1.575, 1.75);
+  rightReturnWall.receiveShadow = true;
+  faucetStation.add(rightReturnWall);
+
   // Upper wooden kitchen shelf with ceramic bowls & spice jars!
-  const shelf = new THREE.Mesh(new THREE.BoxGeometry(2.5, 0.08, 0.36), lib.matWoodPlank);
-  shelf.position.set(0.45, 2.25, -0.14);
+  const shelf = new THREE.Mesh(new THREE.BoxGeometry(2.65, 0.08, 0.36), lib.matWoodPlank);
+  shelf.position.set(0.45, 2.25, -0.15);
   shelf.castShadow = true;
   faucetStation.add(shelf);
   const jarColors = [0xdc2626, 0x0f766e, 0xeab308, 0xf8fafc];
@@ -1599,7 +1723,7 @@ export function buildStage4PipeCutaway(lib) {
       new THREE.CylinderGeometry(0.08, 0.09, 0.22, 12),
       new THREE.MeshPhysicalMaterial({ color: jarColors[j], roughness: 0.2, clearcoat: 0.8 })
     );
-    jar.position.set(-0.45 + j * 0.56, 2.4, -0.14);
+    jar.position.set(-0.45 + j * 0.56, 2.4, -0.15);
     faucetStation.add(jar);
   }
 
@@ -1613,46 +1737,111 @@ export function buildStage4PipeCutaway(lib) {
     weathered: true,
   });
   const keranSign = new THREE.Mesh(new THREE.PlaneGeometry(2.1, 0.6), new THREE.MeshStandardMaterial({ map: keranTex, roughness: 0.45 }));
-  keranSign.position.set(0.45, 1.85, -0.27);
+  keranSign.position.set(0.45, 1.85, -0.3);
   faucetStation.add(keranSign);
 
-  // Dark granite counter + recessed stainless steel sink basin!
-  const cabinet = new THREE.Mesh(new THREE.BoxGeometry(1.85, 0.72, 0.88), lib.matWoodDark);
-  cabinet.position.set(0.1, 0.36, 0.08);
+  // Dark Timber Kitchen Cabinet with Recessed Toe-Kick Plinth + Granite Counter + Recessed Stainless Sink!
+  const toeKick = new THREE.Mesh(new THREE.BoxGeometry(1.78, 0.1, 0.78), lib.matIronBlack);
+  toeKick.position.set(0.1, 0.05, 0.04);
+  faucetStation.add(toeKick);
+
+  const cabinet = new THREE.Mesh(new THREE.BoxGeometry(1.9, 0.64, 0.88), lib.matWoodDark);
+  cabinet.position.set(0.1, 0.41, 0.08);
+  cabinet.castShadow = true;
+  cabinet.receiveShadow = true;
   faucetStation.add(cabinet);
-  const granite = new THREE.Mesh(new THREE.BoxGeometry(1.92, 0.08, 0.94), lib.matIronBlack);
-  granite.position.set(0.1, 0.74, 0.08);
+
+  // Cabinet door seam trim + brushed steel handles
+  const doorSeam = new THREE.Mesh(new THREE.BoxGeometry(0.02, 0.54, 0.02), lib.matIronBlack);
+  doorSeam.position.set(0.1, 0.41, 0.525);
+  faucetStation.add(doorSeam);
+  for (const hx of [-0.04, 0.24]) {
+    const handle = new THREE.Mesh(new THREE.CylinderGeometry(0.012, 0.012, 0.18, 8), lib.matBrushedSteel);
+    handle.position.set(hx, 0.46, 0.545);
+    faucetStation.add(handle);
+  }
+
+  const granite = new THREE.Mesh(new THREE.BoxGeometry(1.98, 0.08, 0.94), lib.matIronBlack);
+  granite.position.set(0.1, 0.76, 0.08);
+  granite.receiveShadow = true;
   faucetStation.add(granite);
-  const sinkRim = new THREE.Mesh(new THREE.BoxGeometry(0.95, 0.04, 0.62), lib.matBrushedSteel);
-  sinkRim.position.set(0.02, 0.785, 0.12);
+
+  const sinkRim = new THREE.Mesh(new THREE.BoxGeometry(0.98, 0.04, 0.64), lib.matBrushedSteel);
+  sinkRim.position.set(0.02, 0.805, 0.12);
+  sinkRim.receiveShadow = true;
   faucetStation.add(sinkRim);
 
-  // Sleek Curved Chrome Gooseneck Faucet (`TubeGeometry`!) + Spinning Red Valve!
+  // Dark brushed-steel inner sink basin depression + chrome drain grate
+  const sinkBasin = new THREE.Mesh(
+    new THREE.BoxGeometry(0.84, 0.015, 0.5),
+    new THREE.MeshStandardMaterial({ color: 0x64748b, roughness: 0.34, metalness: 0.82 })
+  );
+  sinkBasin.position.set(0.02, 0.822, 0.12);
+  faucetStation.add(sinkBasin);
+
+  // Sleek Curved Chrome Gooseneck Faucet + Clean Offset Horizontal Valve Tee (Zero clip with cup!)
+  const faucetBase = new THREE.Mesh(new THREE.CylinderGeometry(0.068, 0.08, 0.06, 14), lib.matBrushedSteel);
+  faucetBase.position.set(0, 0.84, -0.18);
+  faucetStation.add(faucetBase);
+
   const gooseCurve = new THREE.CatmullRomCurve3([
-    new THREE.Vector3(0, 0.8, -0.18),
+    new THREE.Vector3(0, 0.84, -0.18),
     new THREE.Vector3(0, 1.48, -0.16),
     new THREE.Vector3(0, 1.66, 0.02),
     new THREE.Vector3(0, 1.42, 0.15),
   ]);
   faucetStation.add(new THREE.Mesh(new THREE.TubeGeometry(gooseCurve, 22, 0.042, 12, false), lib.matBrushedSteel));
-  const redValve = makeSpokedValve(0.11, 0xdc2626);
-  redValve.position.set(0.18, 1.05, -0.12);
+
+  // Horizontal chrome valve stem extending to right so redValve never touches glass cup!
+  const valveStem = new THREE.Mesh(new THREE.CylinderGeometry(0.024, 0.024, 0.32, 10), lib.matBrushedSteel);
+  valveStem.rotation.z = Math.PI / 2;
+  valveStem.position.set(0.16, 1.12, -0.16);
+  faucetStation.add(valveStem);
+
+  const redValve = makeSpokedValve(0.115, 0xdc2626);
+  redValve.position.set(0.32, 1.12, -0.16);
   redValve.rotation.y = Math.PI / 2;
   faucetStation.add(redValve);
 
+  // Top-anchored faucet amber stream so scale.y pours downward smoothly from gooseneck spout!
+  const fStreamGeo = new THREE.CylinderGeometry(0.042, 0.034, 0.56, 10);
+  fStreamGeo.translate(0, -0.28, 0);
   const faucetStream = new THREE.Mesh(
-    new THREE.CylinderGeometry(0.044, 0.036, 0.5, 10),
+    fStreamGeo,
     new THREE.MeshPhysicalMaterial({ color: 0xd97706, emissive: 0x92400e, emissiveIntensity: 0.35, roughness: 0.08, clearcoat: 1.0 })
   );
-  faucetStream.position.set(0, 1.15, 0.15);
+  faucetStream.position.set(0, 1.42, 0.15);
   faucetStation.add(faucetStream);
 
-  const citizenCup = createIcedTeaCup3D({ scale: 1.5, lid: false });
-  citizenCup.position.set(0, 0.8, 0.15);
+  // Clear Glass Cup (NO straw clashing with faucet pour!) centered directly under spout!
+  const citizenCup = createIcedTeaCup3D({ scale: 1.42, lid: false, straw: false });
+  citizenCup.position.set(0, 0.83, 0.15);
   faucetStation.add(citizenCup);
   g.add(faucetStation);
 
-  return { group: g, mainPath, flowingIce, redValve, pipeValves, faucetStream, trenchCaustic };
+  return {
+    group: g,
+    mainPath,
+    branchPath,
+    mainTeaMesh,
+    mainGlassMesh,
+    branchTeaMesh,
+    branchGlassMesh,
+    teaWaveFront,
+    branchWaveFront,
+    pipeFlanges,
+    pipePiers,
+    meterBox,
+    pdetValve,
+    pdetGauge,
+    faucetStation,
+    citizenCup,
+    flowingIce,
+    redValve,
+    pipeValves,
+    faucetStream,
+    trenchCaustic,
+  };
 }
 
 // ============================================================================
@@ -2031,6 +2220,7 @@ export function buildStage6Chaos(lib) {
     return gg;
   }
 
+  const galons = [];
   const galonCoords = [
     [-5.6, 1.85], [-4.8, 2.35], [-3.9, 1.95], [-3.0, 2.45], [-2.1, 2.15],
     [-1.2, 2.55], [1.1, 2.45], [2.1, 2.15], [3.0, 2.55], [3.9, 1.95],
@@ -2039,12 +2229,15 @@ export function buildStage6Chaos(lib) {
   for (let i = 0; i < galonCoords.length; i++) {
     const [gx, gz] = galonCoords[i];
     const gal = createGalon(1.34);
-    gal.position.set(gx, 0.06, gz);
+    const baseY = i % 4 === 0 ? 0.28 : 0.06;
+    gal.position.set(gx, baseY, gz);
     if (i % 4 === 0) {
       gal.rotation.z = Math.PI / 2;
-      gal.position.y = 0.28;
     }
+    gal.userData.baseY = baseY;
+    gal.userData.baseScale = 1.34;
     g.add(gal);
+    galons.push(gal);
   }
 
   // 2. Wrinkled Cloth Protest Banners lashed onto Gnarled Bamboo Poles!
@@ -2057,6 +2250,7 @@ export function buildStage6Chaos(lib) {
   for (const sp of protestSpecs) {
     const bg = new THREE.Group();
     bg.position.set(sp.pos[0], sp.pos[1], sp.pos[2]);
+    bg.userData.baseY = sp.pos[1];
     const tex = createSignTexture(sp.lines, { bg: sp.bg, border: "#111827", textColors: sp.tc, fontSizes: [54, 48], weathered: true });
     // Slightly subdivided undulating cloth banner!
     const bGeo = new THREE.PlaneGeometry(2.55, 1.0, 8, 4);
@@ -2079,10 +2273,12 @@ export function buildStage6Chaos(lib) {
 
   // 3. TRUE SCULPTED BLACK GOVERNMENT SUVs (ExtrudeGeometry Sleek SUV Silhouette + Raked Windshield + 5-Spoke Alloy Wheels + Chrome Grille!)
   const sirens = [];
-  function createSculptedTaxSUV(x, z, rotY) {
+  const suvs = [];
+  function createSculptedTaxSUV(x, z, rotY, startX) {
     const car = new THREE.Group();
     car.position.set(x, 0.06, z);
     car.rotation.y = rotY;
+    const wheels = [];
 
     const paintMat = new THREE.MeshPhysicalMaterial({
       color: 0x0f1218,
@@ -2190,6 +2386,7 @@ export function buildStage6Chaos(lib) {
           wg.add(spoke);
         }
         car.add(wg);
+        wheels.push(wg);
       }
     }
 
@@ -2215,11 +2412,13 @@ export function buildStage6Chaos(lib) {
     car.add(sirenLight);
     sirens.push({ red: sRed, blue: sBlue, light: sirenLight });
 
+    g.add(car);
+    suvs.push({ group: car, wheels, startX, targetX: x, targetZ: z, targetRotY: rotY });
     return car;
   }
 
-  g.add(createSculptedTaxSUV(-2.25, -1.55, 0.24));
-  g.add(createSculptedTaxSUV(2.45, -1.45, Math.PI - 0.28));
+  createSculptedTaxSUV(-2.25, -1.55, 0.24, -12.5);
+  createSculptedTaxSUV(2.45, -1.45, Math.PI - 0.28, 12.5);
 
   const tapeTex = createSignTexture(["DILARANG MASUK • SEGEL PAJAK • DILARANG MASUK"], {
     w: 1024,
@@ -2234,7 +2433,7 @@ export function buildStage6Chaos(lib) {
   tape.position.set(0, 1.25, -2.45);
   g.add(tape);
 
-  return { group: g, banners, sirens };
+  return { group: g, galons, suvs, banners, tape, sirens };
 }
 
 export function createMoneyParticles() {

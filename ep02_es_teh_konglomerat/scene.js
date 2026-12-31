@@ -385,12 +385,22 @@ const smooth = (t, a, b) => {
   const x = clamp01((t - a) / (b - a));
   return x * x * (3 - 2 * x);
 };
+const easeOutCubic = (x) => {
+  const c = clamp01(x);
+  return 1 - Math.pow(1 - c, 3);
+};
 const easeOutBack = (x) => {
   const c1 = 1.70158;
   const c3 = c1 + 1;
   return 1 + c3 * Math.pow(x - 1, 3) + c1 * Math.pow(x - 1, 2);
 };
 const lerp = (a, b, f) => a + (b - a) * f;
+
+function setTubeProgress(mesh, u, tubularSegs, radialSegs) {
+  const segs = Math.floor(clamp01(u) * tubularSegs);
+  mesh.geometry.setDrawRange(0, segs * radialSegs * 6);
+  mesh.visible = segs > 0;
+}
 
 function applyCamera(px, py, pz, lx, ly, lz, fov = 45, shake = 0, t = 0) {
   if (shake > 0) {
@@ -460,6 +470,137 @@ function setSkyMode(mode) {
   }
 }
 
+function resetStageDefaults() {
+  // Street excavation slabs reset cleanly closed
+  street.centerRoadLid.visible = true;
+  street.roadSlabs.forEach((slab) => {
+    slab.visible = true;
+    slab.position.set(slab.userData.baseX, -0.12, 1.45);
+    slab.rotation.set(0, 0, 0);
+    slab.scale.setScalar(1);
+  });
+  street.southWalkGroup.visible = true;
+  street.plotBackdropWall.visible = true;
+
+  // Stage 2 sub-groups reset to full built state
+  stage2.group.scale.setScalar(1);
+  stage2.cartBaseGroup.visible = true;
+  stage2.cartBaseGroup.scale.setScalar(1);
+  stage2.cartBaseGroup.position.set(0, 0, 0);
+  stage2.umbGroup.visible = true;
+  stage2.umbGroup.scale.setScalar(1);
+  stage2.cupsGroup.visible = true;
+  stage2.cupsGroup.scale.setScalar(1);
+  stage2.fridgeGroup.visible = true;
+  stage2.fridgeGroup.scale.setScalar(1);
+  stage2.fridgeGroup.position.set(-0.92, 1.26, 0.04);
+  stage2.akiGroup.visible = true;
+  stage2.akiGroup.scale.setScalar(1);
+  stage2.akiGroup.position.set(-1.72, 0, 0.24);
+  stage2.redCable.visible = true;
+  stage2.redCable.geometry.setDrawRange(0, Infinity);
+  stage2.blkCable.visible = true;
+  stage2.blkCable.geometry.setDrawRange(0, Infinity);
+  stage2.acGroup.visible = true;
+  stage2.acGroup.scale.setScalar(1);
+  stage2.acGroup.position.set(0.95, 1.46, -0.04);
+  stage2.mistGroup.visible = true;
+
+  // Stage 3 sub-groups reset to full built state
+  stage3.group.scale.setScalar(1);
+  stage3.gantryGroup.visible = true;
+  stage3.gantryGroup.scale.setScalar(1);
+  stage3.vatGroup.visible = true;
+  stage3.vatGroup.scale.setScalar(1);
+  stage3.teaLiquid.visible = true;
+  stage3.teaLiquid.scale.setScalar(1);
+  stage3.dispenserGroup.visible = true;
+  stage3.feedPipeMesh.visible = true;
+  stage3.feedPipeMesh.geometry.setDrawRange(0, Infinity);
+  stage3.feedFlanges.forEach((f) => {
+    f.mesh.visible = true;
+    f.mesh.scale.setScalar(1);
+  });
+  stage3.facValve.visible = true;
+  stage3.facValve.scale.setScalar(1);
+  stage3.nozzleHeadGroup.visible = true;
+  stage3.nozzleHeadGroup.scale.setScalar(1);
+  stage3.pourStream.visible = true;
+  stage3.pourStream.scale.setScalar(1);
+  stage3.conveyorGroup.visible = true;
+  stage3.conveyorGroup.scale.setScalar(1);
+  stage3.conveyorCups.forEach((c) => {
+    c.visible = true;
+    c.scale.setScalar(1);
+  });
+
+  // Stage 4A rival stalls reset
+  stage4Rivals.group.scale.setScalar(1);
+  stage4Rivals.stalls.forEach((s) => {
+    s.visible = true;
+    s.scale.setScalar(1);
+  });
+  stage4Rivals.bankruptSigns.forEach((b) => {
+    b.visible = false;
+    b.scale.setScalar(1);
+  });
+
+  // Stage 4B pipes & kitchen reset
+  stage4Pipes.mainGlassMesh.visible = true;
+  stage4Pipes.mainGlassMesh.geometry.setDrawRange(0, Infinity);
+  stage4Pipes.branchGlassMesh.visible = true;
+  stage4Pipes.branchGlassMesh.geometry.setDrawRange(0, Infinity);
+  stage4Pipes.mainTeaMesh.visible = true;
+  stage4Pipes.mainTeaMesh.geometry.setDrawRange(0, Infinity);
+  stage4Pipes.branchTeaMesh.visible = true;
+  stage4Pipes.branchTeaMesh.geometry.setDrawRange(0, Infinity);
+  stage4Pipes.teaWaveFront.visible = false;
+  stage4Pipes.branchWaveFront.visible = false;
+  stage4Pipes.pipeFlanges.forEach((f) => {
+    f.mesh.visible = true;
+    f.mesh.scale.setScalar(1);
+  });
+  stage4Pipes.pipePiers.forEach((p) => {
+    p.mesh.visible = true;
+    p.mesh.scale.setScalar(1);
+  });
+  stage4Pipes.meterBox.visible = true;
+  stage4Pipes.meterBox.scale.setScalar(1);
+  stage4Pipes.pdetValve.visible = true;
+  stage4Pipes.pdetValve.scale.setScalar(1);
+  stage4Pipes.pdetGauge.visible = true;
+  stage4Pipes.pdetGauge.scale.setScalar(1);
+  stage4Pipes.faucetStream.visible = true;
+  stage4Pipes.faucetStream.scale.setScalar(1);
+  stage4Pipes.trenchCaustic.material.opacity = 0.42;
+  if (stage4Pipes.citizenCup.userData.tea) {
+    stage4Pipes.citizenCup.userData.tea.scale.setScalar(1);
+  }
+  if (stage4Pipes.citizenCup.userData.iceGroup) {
+    stage4Pipes.citizenCup.userData.iceGroup.position.y = 0;
+  }
+
+  // Stage 6 chaos reset
+  stage6Chaos.galons.forEach((gal) => {
+    gal.visible = true;
+    gal.scale.setScalar(gal.userData.baseScale);
+    gal.position.y = gal.userData.baseY;
+  });
+  stage6Chaos.banners.forEach((b) => {
+    b.visible = true;
+    b.scale.setScalar(1);
+    b.position.y = b.userData.baseY;
+    b.rotation.z = 0;
+  });
+  stage6Chaos.suvs.forEach((s) => {
+    s.group.visible = true;
+    s.group.position.set(s.targetX, 0.06, s.targetZ);
+    s.group.rotation.set(0, s.targetRotY, 0);
+  });
+  stage6Chaos.tape.visible = true;
+  stage6Chaos.tape.scale.setScalar(1);
+}
+
 function evaluateScene(t) {
   if (!cast.dadang) return;
 
@@ -473,9 +614,7 @@ function evaluateScene(t) {
   stage6Chaos.group.visible = false;
   moneyFx.group.visible = false;
 
-  street.centerRoadLid.visible = true;
-  street.southWalkGroup.visible = true;
-  street.plotBackdropWall.visible = true;
+  resetStageDefaults();
 
   cast.dadang.group.visible = false;
   cast.dadangCEO.group.visible = false;
@@ -557,22 +696,59 @@ function evaluateScene(t) {
   }
 
   // ==========================================================================
-  // BEAT 2b & 3a (12.08s -> 23.02s): Spline Sweep Gerobak Ber-AC -> Queue Dolly + Shake!
+  // BEAT 2b & 3a (12.08s -> 23.02s): 1-by-1 Gerobak Ber-AC Build -> Queue Dolly + Shake!
   // ==========================================================================
   else if (t < 23.02) {
     stage2.group.visible = true;
-    const pop = t < 12.75 ? easeOutBack(clamp01((t - 12.08) / 0.65)) : 1.0;
-    stage2.group.scale.set(pop, pop, pop);
 
-    stage2.acFan.rotation.x = t * 18.0;
+    // 1-by-1 Progressive Assembly synced to narration:
+    // 12.08-13.2s: Gerobak Frame + Umbrella + Cups
+    // 13.25-14.2s: "pakai kulkas mini" -> Showcase Fridge drops onto left counter
+    // 14.50-15.4s: "dan aki truk" -> 12V Battery drops + Red/Black Jumper Cables wire in!
+    // 15.25-16.2s: "biar ber-AC!" -> Split AC mounts + Fan spins up + Cold Mist blasts!
+    const pCart = easeOutCubic((t - 12.08) / 0.65);
+    stage2.cartBaseGroup.visible = pCart > 0.001;
+    stage2.cartBaseGroup.scale.set(pCart, pCart, pCart);
+    stage2.cartBaseGroup.position.y = (1 - pCart) * -0.22;
+
+    const pUmb = easeOutCubic((t - 12.55) / 0.55);
+    stage2.umbGroup.visible = pUmb > 0.001;
+    stage2.umbGroup.scale.set(pUmb, pUmb, pUmb);
+
+    const pCups = easeOutCubic((t - 12.92) / 0.38);
+    stage2.cupsGroup.visible = pCups > 0.001;
+    stage2.cupsGroup.scale.setScalar(pCups);
+
+    const pFridge = easeOutCubic((t - 13.25) / 0.68);
+    stage2.fridgeGroup.visible = pFridge > 0.001;
+    stage2.fridgeGroup.scale.setScalar(0.25 + pFridge * 0.75);
+    stage2.fridgeGroup.position.set(-0.92, 1.26 + (1 - pFridge) * 1.15, 0.04);
+
+    const pAki = easeOutCubic((t - 14.48) / 0.55);
+    stage2.akiGroup.visible = pAki > 0.001;
+    stage2.akiGroup.scale.setScalar(0.25 + pAki * 0.75);
+    stage2.akiGroup.position.set(-1.72 - (1 - pAki) * 0.65, (1 - pAki) * 0.55, 0.24);
+
+    const pCable = clamp01((t - 14.92) / 0.48);
+    setTubeProgress(stage2.redCable, pCable, 22, 8);
+    setTubeProgress(stage2.blkCable, pCable, 22, 8);
+
+    const pAC = easeOutCubic((t - 15.22) / 0.62);
+    stage2.acGroup.visible = pAC > 0.001;
+    stage2.acGroup.scale.setScalar(0.22 + pAC * 0.78);
+    stage2.acGroup.position.set(0.95 + (1 - pAC) * 0.65, 1.46 + (1 - pAC) * 0.32, -0.04);
+
+    const pMist = clamp01((t - 15.72) / 0.45);
+    stage2.mistGroup.visible = pMist > 0.01;
+    stage2.acFan.rotation.x = t * 18.0 * pAC;
     stage2.mistPuffs.forEach((m, idx) => {
       const cyc = (t * 1.8 + idx * 0.18) % 1.0;
       m.position.z = 0.2 + cyc * 1.05;
       m.position.y = 1.38 - cyc * 0.16 + Math.sin(t * 7 + idx) * 0.05;
       m.scale.setScalar(0.6 + cyc * 1.05);
-      m.material.opacity = (1.0 - cyc) * 0.48;
+      m.material.opacity = pMist * (1.0 - cyc) * 0.48;
     });
-    stage2.spark.visible = Math.floor(t * 14) % 3 === 0;
+    stage2.spark.visible = t >= 15.32 && Math.floor(t * 14) % 3 === 0;
     stage2.spark.rotation.y = t * 10;
 
     cast.dadang.group.visible = true;
@@ -586,9 +762,9 @@ function evaluateScene(t) {
       cast.dadang.setProp("sweat", false);
       cast.dadang.animate(t, "proud");
 
-      // README.md #4: Follow-Path Spline sweeping Aki Truk -> Showcase Fridge -> Dadang & AC!
-      const u = smooth(t, 12.2, 17.2);
-      setCamSpline(splineBeat2AC, u, [-0.55, 1.4, -3.2], [-0.1, 1.5, -3.25], 46);
+      // README.md #4: Follow-Path Spline framing Cart -> Fridge -> Aki Truk -> AC Blower!
+      const u = smooth(t, 12.15, 17.2);
+      setCamSpline(splineBeat2AC, u, [-0.55, 1.42, -3.2], [-0.05, 1.5, -3.25], 47);
     } else {
       const qReveal = clamp01((t - 17.65) / 1.4);
       cast.queue.forEach((ch, idx) => {
@@ -617,28 +793,70 @@ function evaluateScene(t) {
   }
 
   // ==========================================================================
-  // BEAT 3b (23.02s -> 30.35s): Spline Tracking Shot along Industrial Vat & Moving Conveyor!
+  // BEAT 3b (23.02s -> 30.35s): 1-by-1 Factory Build (Gantry -> Vat -> Copper Pipe -> Telescoping Conveyor!)
   // ==========================================================================
   else if (t < 30.35) {
     stage3.group.visible = true;
     stage3.emptySign.visible = false;
-    stage3.teaLiquid.visible = true;
-    const pop = t < 23.7 ? easeOutBack(clamp01((t - 23.02) / 0.65)) : 1.0;
-    stage3.group.scale.set(pop, pop, pop);
 
-    stage3.mixerRotor.rotation.y = t * 3.8;
+    // 1. Platform + Gantry Marquee rises (23.02-23.58s)
+    const pGantry = easeOutCubic((t - 23.02) / 0.56);
+    stage3.gantryGroup.visible = pGantry > 0.001;
+    stage3.gantryGroup.scale.set(1, Math.max(0.01, pGantry), 1);
+
+    // 2. Industrial Crystal Vat builds (23.42-24.08s) + Amber Tea fills bottom->top (23.82-24.55s)
+    const pVat = easeOutCubic((t - 23.42) / 0.65);
+    stage3.vatGroup.visible = pVat > 0.001;
+    stage3.vatGroup.scale.setScalar(pVat);
+
+    const pTeaFill = easeOutCubic((t - 23.82) / 0.72);
+    stage3.teaLiquid.visible = pTeaFill > 0.01;
+    stage3.teaLiquid.scale.set(1, Math.max(0.02, pTeaFill), 1);
+
+    // 3. Hammered Copper Feed Pipe draws out (24.18-24.85s) + Flanges + Valve + Nozzle Head + Stream!
+    const pPipe = clamp01((t - 24.18) / 0.68);
+    setTubeProgress(stage3.feedPipeMesh, pPipe, 28, 12);
+    stage3.feedFlanges.forEach((fl) => {
+      const pf = easeOutCubic((pPipe - fl.u) / 0.14);
+      fl.mesh.visible = pf > 0.001;
+      fl.mesh.scale.setScalar(pf);
+    });
+    const pValve = easeOutCubic((t - 24.52) / 0.3);
+    stage3.facValve.visible = pValve > 0.001;
+    stage3.facValve.scale.setScalar(pValve);
+
+    const pHead = easeOutCubic((t - 24.65) / 0.4);
+    stage3.nozzleHeadGroup.visible = pHead > 0.001;
+    stage3.nozzleHeadGroup.scale.setScalar(pHead);
+
+    const pPour = easeOutCubic((t - 25.0) / 0.36);
+    stage3.pourStream.visible = pPour > 0.01;
+    stage3.pourStream.scale.set(1 + Math.sin(t * 28) * 0.12, pPour, 1 + Math.cos(t * 28) * 0.12);
+
+    // 4. Motorized Conveyor Belt telescopes cleanly left->right ("plus ban berjalan otomatis kayak pabrik!")
+    const pBelt = easeOutCubic((t - 25.25) / 0.92);
+    stage3.conveyorGroup.visible = pBelt > 0.001;
+    stage3.conveyorGroup.scale.set(Math.max(0.04, pBelt), 1, 1);
+
+    stage3.mixerRotor.rotation.y = t * 3.8 * pVat;
     stage3.facValve.rotation.z = t * 2.5;
-    stage3.pourStream.scale.set(1 + Math.sin(t * 28) * 0.12, 1, 1 + Math.cos(t * 28) * 0.12);
+
     const beltSpan = 6.6;
+    const beltReachX = -0.9 + pBelt * beltSpan;
+    const cupsActive = clamp01((t - 25.62) / 0.75);
     stage3.conveyorCups.forEach((cup, i) => {
       const u = ((i / 12) + t * 0.24) % 1.0;
-      cup.position.x = -0.9 + u * beltSpan;
+      const cx = -0.9 + u * beltSpan;
+      cup.position.x = cx;
       cup.position.y = 1.14 + Math.sin(u * Math.PI * 10) * 0.008;
+      // Only show cups that fit along the currently-extended conveyor belt!
+      cup.visible = cupsActive > 0.01 && cx <= beltReachX - 0.18 && cx >= -0.85;
+      cup.scale.setScalar(Math.min(1, cupsActive * 1.4));
     });
 
     for (let i = 0; i < 5; i++) {
       const ch = cast.queue[i];
-      ch.group.visible = true;
+      ch.group.visible = t >= 26.2 + i * 0.12;
       ch.group.position.set(6.4 + i * 1.15, 0.13, -2.9 + (i % 2) * 0.4);
       ch.setFace("senang");
       ch.animate(t, "cheer", i * 0.6);
@@ -671,18 +889,20 @@ function evaluateScene(t) {
   }
 
   // ==========================================================================
-  // BEAT 4a (30.35s -> 33.98s): Stepped Hard Cut — 10 Indonesian Tenda Lipat Rivals!
+  // BEAT 4a (30.35s -> 33.98s): 1-by-1 Domino Pop-Up — 10 Indonesian Tenda Lipat Rivals!
   // ==========================================================================
   else if (t < 33.98) {
     stage3.group.visible = true;
     stage4Rivals.group.visible = true;
-    stage4Rivals.bankruptSigns.forEach((s) => (s.visible = false));
 
-    const rPop = clamp01((t - 30.35) / 0.55);
-    stage4Rivals.group.scale.set(1, easeOutBack(rPop), 1);
+    stage4Rivals.stalls.forEach((stall, idx) => {
+      const startT = 30.35 + idx * 0.22;
+      const p = easeOutCubic((t - startT) / 0.44);
+      stall.visible = p > 0.001;
+      stall.scale.set(0.35 + p * 0.65, p, 0.35 + p * 0.65);
 
-    cast.rivals.forEach((ch, idx) => {
-      ch.group.visible = true;
+      const ch = cast.rivals[idx];
+      ch.group.visible = p > 0.45;
       ch.group.position.set(-12.0 + idx * 2.6, 0.25, 6.72);
       ch.setFace("ngakak");
       ch.animate(t, "cheer", idx * 0.5);
@@ -711,26 +931,113 @@ function evaluateScene(t) {
   }
 
   // ==========================================================================
-  // BEAT 4c (35.42s -> 41.45s): FPV Spline Dive Underground Cutaway PDET -> ArchViz Kitchen!
+  // BEAT 4c (35.42s -> 41.45s): Progressive Excavation -> PDET Pipe Assembly -> Real Flowing Tea Wave -> ArchViz Kitchen!
   // ==========================================================================
   else if (t < 41.45) {
     stage3.group.visible = true;
     stage4Pipes.group.visible = true;
-    street.centerRoadLid.visible = false;
     street.southWalkGroup.visible = false;
 
-    stage4Pipes.flowingIce.forEach((item) => {
-      const u = (item.offset + t * 0.22) % 1.0;
-      const pt = item.curve.getPoint(u);
-      item.mesh.position.set(pt.x, pt.y + 0.06, pt.z + 0.16);
-      item.mesh.rotation.set(t * 3 + item.offset * 10, t * 2.5, t * 2);
+    // 1. "dia gali trotoar," (35.42-36.35s): 6 asphalt road slabs visibly split & peel away cleanly left->right!
+    street.centerRoadLid.visible = t < 36.45;
+    street.roadSlabs.forEach((slab, idx) => {
+      const pDig = clamp01((t - (35.42 + idx * 0.11)) / 0.36);
+      const ed = easeOutCubic(pDig);
+      slab.visible = pDig < 0.99;
+      slab.position.set(slab.userData.baseX, -0.12 - ed * 0.55, 1.45 + ed * 5.2);
+      slab.rotation.x = ed * 0.32;
+      slab.scale.setScalar(1 - ed * 0.55);
     });
-    stage4Pipes.redValve.rotation.z = t * 5.0;
-    stage4Pipes.pipeValves.forEach((v) => (v.rotation.z = -t * 3.5));
-    stage4Pipes.faucetStream.scale.set(1 + Math.sin(t * 25) * 0.14, 1, 1 + Math.cos(t * 25) * 0.14);
+
+    // 2. "pasang pipa es teh kayak PDAM" (36.02-37.18s): Glass pipes extrude + Concrete Piers + Copper Flanges + Meter!
+    const pGlass = clamp01((t - 36.02) / 1.12);
+    const pBranchGlass = clamp01((pGlass - 0.3) / 0.6);
+    setTubeProgress(stage4Pipes.mainGlassMesh, pGlass, 52, 16);
+    setTubeProgress(stage4Pipes.branchGlassMesh, pBranchGlass, 52, 16);
+
+    stage4Pipes.pipePiers.forEach((pr) => {
+      const refP = pr.isMain ? pGlass : pBranchGlass;
+      const pp = easeOutCubic((refP - (pr.u - 0.14)) / 0.18);
+      pr.mesh.visible = pp > 0.001;
+      pr.mesh.scale.set(1, Math.max(0.01, pp), 1);
+    });
+    stage4Pipes.pipeFlanges.forEach((fl) => {
+      const refP = fl.isMain ? pGlass : pBranchGlass;
+      const pf = easeOutCubic((refP - fl.u) / 0.12);
+      fl.mesh.visible = pf > 0.001;
+      fl.mesh.scale.setScalar(pf);
+    });
+
+    const pHardware = easeOutCubic((t - 36.68) / 0.48);
+    stage4Pipes.meterBox.visible = pHardware > 0.001;
+    stage4Pipes.meterBox.scale.setScalar(pHardware);
+    stage4Pipes.pdetValve.visible = pHardware > 0.001;
+    stage4Pipes.pdetValve.scale.setScalar(pHardware);
+    stage4Pipes.pdetGauge.visible = pHardware > 0.001;
+    stage4Pipes.pdetGauge.scale.setScalar(pHardware);
+
+    // 3. REAL PROGRESSIVE FLOWING AMBER ICED TEA WAVE UNDERGROUND (37.12-39.05s)!
+    const pFlow = clamp01((t - 37.12) / 1.9);
+    const pBranchFlow = clamp01((pFlow - 0.32) / 0.62);
+    const mainFlowSegs = Math.floor(pFlow * 52);
+    const branchFlowSegs = Math.floor(pBranchFlow * 52);
+    const exactMainU = mainFlowSegs / 52;
+    const exactBranchU = branchFlowSegs / 52;
+
+    setTubeProgress(stage4Pipes.mainTeaMesh, pFlow, 52, 16);
+    setTubeProgress(stage4Pipes.branchTeaMesh, pBranchFlow, 52, 16);
+
+    if (mainFlowSegs > 0 && exactMainU < 0.94) {
+      stage4Pipes.teaWaveFront.visible = true;
+      stage4Pipes.teaWaveFront.position.copy(stage4Pipes.mainPath.getPointAt(exactMainU));
+    } else {
+      stage4Pipes.teaWaveFront.visible = false;
+    }
+    if (branchFlowSegs > 0 && exactBranchU < 0.94) {
+      stage4Pipes.branchWaveFront.visible = true;
+      stage4Pipes.branchWaveFront.position.copy(stage4Pipes.branchPath.getPointAt(exactBranchU));
+    } else {
+      stage4Pipes.branchWaveFront.visible = false;
+    }
+
+    // Faceted Crystal Ice Chunks ride strictly INSIDE the surging amber tea wave (arc-length aligned!)
+    stage4Pipes.flowingIce.forEach((item) => {
+      const maxU = item.isMain ? 0.86 : 0.92;
+      const u = ((item.offset + t * 0.22) % 1.0) * maxU;
+      const flowLimit = item.isMain ? exactMainU : exactBranchU;
+      item.mesh.visible = flowLimit > 0.06 && u < flowLimit - 0.02;
+      if (item.mesh.visible) {
+        const pt = item.curve.getPointAt(u);
+        item.mesh.position.set(pt.x, pt.y + 0.06, pt.z + 0.16);
+        item.mesh.rotation.set(t * 3 + item.offset * 10, t * 2.5, t * 2);
+      }
+    });
+
+    stage4Pipes.trenchCaustic.material.opacity = 0.05 + pFlow * 0.4;
+    stage4Pipes.pipeValves.forEach((v) => (v.rotation.z = -t * 3.5 * pFlow));
+
+    // 4. "langsung ke keran rumah warga!" (39.25-41.45s): Red valve spins, amber tea shoots down into cup & fills up!
+    const pValveOpen = clamp01((t - 39.26) / 0.45);
+    stage4Pipes.redValve.rotation.z = t * 5.2 * pValveOpen;
+
+    const pPourDown = easeOutCubic((t - 39.42) / 0.42);
+    stage4Pipes.faucetStream.visible = pPourDown > 0.01;
+    stage4Pipes.faucetStream.scale.set(
+      1 + Math.sin(t * 25) * 0.14,
+      pPourDown,
+      1 + Math.cos(t * 25) * 0.14
+    );
+
+    const pCupFill = easeOutCubic((t - 39.68) / 1.15);
+    if (stage4Pipes.citizenCup.userData.tea) {
+      stage4Pipes.citizenCup.userData.tea.scale.set(1, 0.12 + pCupFill * 0.88, 1);
+    }
+    if (stage4Pipes.citizenCup.userData.iceGroup) {
+      stage4Pipes.citizenCup.userData.iceGroup.position.y = (pCupFill - 1.0) * 0.25;
+    }
 
     cast.citizen.group.visible = true;
-    cast.citizen.group.position.set(9.35, 0.13, 1.65);
+    cast.citizen.group.position.set(9.45, 0.13, 1.68);
     cast.citizen.setFace("senang");
     cast.citizen.animate(t, "cheer");
 
@@ -739,17 +1046,23 @@ function evaluateScene(t) {
       setCamSpline(splineBeat4Pipes, u, [-0.6, -1.55, 0.6], [2.4, -1.45, 0.8], 48);
     } else {
       const f = smooth(t, 39.25, 41.35);
-      setCam([8.35, 2.0, 6.6], [8.85, 1.88, 5.95], [8.8, 1.3, 1.6], [8.85, 1.3, 1.6], f, 45);
+      setCam([8.45, 2.02, 6.4], [8.88, 1.9, 5.75], [8.88, 1.32, 1.6], [8.92, 1.32, 1.6], f, 44);
     }
   }
 
   // ==========================================================================
-  // BEAT 5a (41.45s -> 43.80s): Stepped Cut — Rivals Bankrupt!
+  // BEAT 5a (41.45s -> 43.80s): Stepped Cut — Rivals Bankrupt Boards Slap In 1-by-1!
   // ==========================================================================
   else if (t < 43.8) {
     stage3.group.visible = true;
     stage4Rivals.group.visible = true;
-    stage4Rivals.bankruptSigns.forEach((s) => (s.visible = true));
+
+    stage4Rivals.bankruptSigns.forEach((s, idx) => {
+      const p = easeOutCubic((t - (41.45 + idx * 0.14)) / 0.26);
+      s.visible = p > 0.001;
+      const sc = lerp(1.38, 1.0, p);
+      s.scale.set(sc, sc, sc);
+    });
 
     cast.rivals.forEach((ch, idx) => {
       ch.group.visible = true;
@@ -768,6 +1081,7 @@ function evaluateScene(t) {
   else if (t < 46.62) {
     stage3.group.visible = true;
     stage3.teaLiquid.visible = false;
+    stage3.pourStream.visible = false;
     stage3.emptySign.visible = true;
     stage5Shortage.visible = true;
 
@@ -784,7 +1098,7 @@ function evaluateScene(t) {
   }
 
   // ==========================================================================
-  // BEAT 5c & 6a (46.62s -> 57.45s): Architectural Sunset Crane -> Organic Rooftop Tea Farm -> CEO Dadang!
+  // BEAT 5c & 6a (46.62s -> 57.45s): Architectural Sunset Crane -> Floor-by-Floor Tower -> Rooftop Tea -> CEO Dadang!
   // ==========================================================================
   else if (t < 57.45) {
     street.plotBackdropWall.visible = false;
@@ -799,7 +1113,7 @@ function evaluateScene(t) {
       const startT = 46.62 + idx * 0.56;
       const p = clamp01((t - startT) / 0.62);
       fl.visible = p > 0.001;
-      const sc = 1 - Math.pow(1 - p, 3);
+      const sc = easeOutCubic(p);
       fl.scale.set(sc, sc, sc);
     });
 
@@ -820,11 +1134,9 @@ function evaluateScene(t) {
     cast.dadangCEO.animate(t, "ceo_chill");
 
     if (t < 50.35) {
-      // README.md #5: Architectural Crane Rig sweeping up the reflective glass & helical reactor tower!
       const u = smooth(t, 46.62, 50.3);
       setCamSpline(splineBeat5Tower, u, [0, 7.2, -6.2], [0, 13.8, -6.2], 48);
     } else if (t < 53.2) {
-      // Orbit smoothly over the 180-card organic SSS Rooftop Tea Plantation!
       const f = smooth(t, 50.35, 53.1);
       const ang = lerp(0.42, -0.38, f);
       applyCamera(Math.sin(ang) * 16.5, 27.6, -6.2 + Math.cos(ang) * 16.5, 0, 22.8, -6.2, 46);
@@ -844,7 +1156,7 @@ function evaluateScene(t) {
   }
 
   // ==========================================================================
-  // BEAT 6b & 6c (57.45s -> 67.0s): TWIST KLIMAKS — Demo Galon, Sculpted Tax SUVs & CEO Panic!
+  // BEAT 6b & 6c (57.45s -> 67.0s): TWIST KLIMAKS — Progressive Demo Wave -> Driving-In Tax SUVs -> CEO Panic!
   // ==========================================================================
   else {
     street.plotBackdropWall.visible = false;
@@ -866,11 +1178,41 @@ function evaluateScene(t) {
     hemiLight.intensity = 0.6;
 
     stage6Chaos.group.visible = true;
+
+    // 1. 19L Aqua Gallons & Protest Banners surge in staggered waves (57.45-58.65s)!
+    stage6Chaos.galons.forEach((gal, idx) => {
+      const pg = easeOutCubic((t - (57.45 + idx * 0.055)) / 0.34);
+      gal.visible = pg > 0.001;
+      gal.scale.setScalar(gal.userData.baseScale * pg);
+      gal.position.y = gal.userData.baseY + (1 - pg) * 0.9;
+    });
+
     stage6Chaos.banners.forEach((b, idx) => {
-      b.visible = true;
-      b.position.y = 2.5 + Math.sin(t * 9.5 + idx * 1.7) * 0.14;
+      const pb = easeOutCubic((t - (57.62 + idx * 0.16)) / 0.38);
+      b.visible = pb > 0.001;
+      b.scale.setScalar(pb);
+      b.position.y = b.userData.baseY - (1 - pb) * 1.2 + Math.sin(t * 9.5 + idx * 1.7) * 0.14 * pb;
       b.rotation.z = Math.sin(t * 6.0 + idx) * 0.06;
     });
+
+    // 2. Sculpted Black Government Tax SUVs physically DRIVE IN with spinning wheels & brake pitch (59.45-60.95s)!
+    const pDrive = easeOutCubic((t - 59.45) / 1.42);
+    const brakeDip = pDrive > 0.72 && pDrive < 1.0 ? Math.sin(((pDrive - 0.72) / 0.28) * Math.PI) * 0.045 : 0;
+    stage6Chaos.suvs.forEach((suv, idx) => {
+      suv.group.visible = t >= 59.35;
+      const curX = lerp(suv.startX, suv.targetX, pDrive);
+      suv.group.position.set(curX, 0.06, suv.targetZ);
+      suv.group.rotation.set(0, suv.targetRotY, idx === 0 ? -brakeDip : -brakeDip);
+      const distTraveled = Math.abs(curX - suv.startX);
+      suv.wheels.forEach((w) => {
+        w.rotation.z = -distTraveled / 0.36;
+      });
+    });
+
+    // 3. "DILARANG MASUK • SEGEL PAJAK" yellow tape stretches across gate (60.55-61.25s)!
+    const pTape = easeOutCubic((t - 60.55) / 0.65);
+    stage6Chaos.tape.visible = pTape > 0.01;
+    stage6Chaos.tape.scale.set(Math.max(0.02, pTape), 1, 1);
 
     const flashA = Math.floor(t * 10) % 2 === 0;
     stage6Chaos.sirens.forEach((sr, idx) => {
@@ -881,13 +1223,14 @@ function evaluateScene(t) {
     });
 
     cast.protesters.forEach((ch, idx) => {
-      ch.group.visible = true;
+      const pp = easeOutCubic((t - (57.45 + idx * 0.06)) / 0.45);
+      ch.group.visible = pp > 0.01;
       ch.setFace("emosi");
       ch.animate(t, "protest", idx * 0.45);
     });
 
     cast.taxOfficers.forEach((ch, idx) => {
-      ch.group.visible = true;
+      ch.group.visible = t >= 60.35 + idx * 0.14;
       ch.setFace("julid");
       ch.animate(t, "stern", idx * 0.5);
     });
@@ -901,16 +1244,14 @@ function evaluateScene(t) {
     cast.dadangCEO.setProp("sweat", true);
     cast.dadangCEO.animate(t, "shocked");
 
-    if (t < 59.85) {
-      // README.md #6: Procedural Noise Handheld Documentary Shake over angry protest & sculpted 19L gallons!
-      const f = smooth(t, 57.45, 59.8);
+    if (t < 59.45) {
+      const f = smooth(t, 57.45, 59.4);
       setCam([-1.8, 4.9, 13.4], [-0.4, 3.6, 11.4], [-0.2, 1.5, 0.4], [-0.1, 1.45, 0.6], f, 48, 0.044, t);
     } else if (t < 62.15) {
-      // Crisp close tracking across the 2 Sculpted Black Petugas Pajak SUVs + flashing red/blue sirens!
-      const f = smooth(t, 59.85, 62.1);
-      setCam([3.8, 2.9, 7.6], [0.2, 2.45, 7.0], [0.6, 1.25, -1.3], [0.1, 1.25, -1.4], f, 46, 0.038, t);
+      // Wide-to-medium tracking catching BOTH Black Petugas Pajak SUVs driving in & braking in front of the gate!
+      const f = smooth(t, 59.45, 62.1);
+      setCam([0.8, 3.2, 9.2], [0.2, 2.45, 7.2], [0.0, 1.25, -1.4], [0.1, 1.25, -1.4], f, 47, 0.036, t);
     } else {
-      // Dramatic comic punchline push-in on Shocked CEO Dadang!
       const f = smooth(t, 62.15, 66.2);
       setCam([1.5, 18.35, 2.8], [0.45, 18.1, 1.15], [0.0, 17.75, -1.85], [0.0, 17.78, -1.85], f, 41, 0.025, t);
     }
@@ -924,6 +1265,7 @@ function evaluateScene(t) {
 window.renderCoverPose = function (w = 1080, h = 1920) {
   isCoverMode = true;
   resizeRender(w, h);
+  resetStageDefaults();
 
   stage1.group.visible = false;
   stage2.group.visible = false;
