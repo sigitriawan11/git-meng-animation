@@ -19,6 +19,11 @@ const MIME = {
   ".webp": "image/webp",
   ".mp4": "video/mp4",
   ".webm": "video/webm",
+  ".mp3": "audio/mpeg",
+  ".wav": "audio/wav",
+  ".ttf": "font/ttf",
+  ".glb": "model/gltf-binary",
+  ".gltf": "model/gltf+json",
   ".ico": "image/x-icon",
 };
 
@@ -53,9 +58,11 @@ const server = http.createServer((req, res) => {
 
 server.listen(PORT, "127.0.0.1", () => {
   console.log("====================================================");
-  console.log("  Server Lokal Three.js 2.5D Stickman AKTIF!");
-  console.log(`  Video Player : http://localhost:${PORT}/video_tanah_kosong/`);
-  console.log(`  Studio Karakter : http://localhost:${PORT}/preview/`);
+  console.log("  Server Lokal Three.js Studio AKTIF!");
+  console.log(`  Studio Blocky 3D : http://localhost:${PORT}/preview_blocky/`);
+  console.log(`  Studio 2.5D      : http://localhost:${PORT}/preview/`);
+  console.log(`  EP03 Jalan Abadi : http://localhost:${PORT}/ep03_proyek_jalan_abadi/`);
+  console.log(`  EP02 Es Teh      : http://localhost:${PORT}/ep02_es_teh_konglomerat/`);
   console.log("  Tekan Ctrl+C di jendela ini untuk mematikan server.");
   console.log("====================================================");
 });

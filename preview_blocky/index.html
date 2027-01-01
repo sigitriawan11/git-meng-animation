@@ -1,0 +1,383 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <script>
+    if (!location.pathname.endsWith("/") && !location.pathname.endsWith(".html")) {
+      location.replace(location.pathname + "/" + location.search + location.hash);
+    }
+  </script>
+  <title>Blocky 3D Character Studio — Chibi Beveled Modular (Three.js r188)</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect x='8' y='8' width='48' height='48' rx='12' fill='%2315919b' stroke='%2318181b' stroke-width='5'/%3E%3Ccircle cx='24' cy='28' r='4' fill='%23fff'/%3E%3Ccircle cx='40' cy='28' r='4' fill='%23fff'/%3E%3Cpath d='M22 40 Q32 48 42 40' fill='none' stroke='%23fff' stroke-width='4' stroke-linecap='round'/%3E%3C/svg%3E" />
+  <style>
+    @font-face {
+      font-family: "Poppins";
+      src: url("../ep03_proyek_jalan_abadi/fonts/Poppins-Bold.ttf") format("truetype");
+      font-weight: 700;
+      font-display: swap;
+    }
+    @font-face {
+      font-family: "Poppins";
+      src: url("../ep03_proyek_jalan_abadi/fonts/Poppins-ExtraBold.ttf") format("truetype");
+      font-weight: 800;
+      font-display: swap;
+    }
+    :root {
+      --bg: #0c1017;
+      --panel: #141a24;
+      --card: #1c2433;
+      --card-hover: #253045;
+      --border: #2a364b;
+      --text: #f1f5f9;
+      --muted: #94a3b8;
+      --accent: #f97316;
+      --teal: #14b8a6;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html, body {
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+      background: var(--bg);
+      color: var(--text);
+      font-family: "Poppins", system-ui, -apple-system, sans-serif;
+    }
+    .app {
+      display: grid;
+      grid-template-columns: 1fr 420px;
+      width: 100vw;
+      height: 100vh;
+    }
+    body.stage-only .app {
+      grid-template-columns: 1fr !important;
+      grid-template-rows: 1fr !important;
+    }
+    body.stage-only .sidebar,
+    body.stage-only .stage-hud,
+    body.stage-only .stage-badge {
+      display: none !important;
+    }
+    .stage-wrap {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+      background: radial-gradient(circle at 50% 35%, #eef2f7 0%, #cfd8e5 100%);
+    }
+    #stageCanvas {
+      width: 100%;
+      height: 100%;
+      display: block;
+      cursor: grab;
+    }
+    #stageCanvas:active { cursor: grabbing; }
+    .stage-hud {
+      position: absolute;
+      inset: 14px 16px auto 16px;
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 10px;
+      pointer-events: none;
+    }
+    .hud-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      pointer-events: auto;
+      background: rgba(15, 20, 30, 0.82);
+      backdrop-filter: blur(10px);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      border-radius: 14px;
+      padding: 6px 8px;
+    }
+    .hud-btn {
+      background: rgba(30, 41, 59, 0.9);
+      color: #e2e8f0;
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      border-radius: 9px;
+      padding: 6px 10px;
+      font-size: 11px;
+      font-weight: 700;
+      cursor: pointer;
+      font-family: inherit;
+      transition: background 0.15s, border-color 0.15s;
+    }
+    .hud-btn:hover { background: #334155; }
+    .hud-btn.active {
+      background: var(--accent);
+      color: #111827;
+      border-color: var(--accent);
+    }
+    .hud-btn.glb {
+      background: #10b981;
+      color: #052e16;
+      border-color: #10b981;
+    }
+    .hud-btn.glb:hover { background: #34d399; }
+    .stage-badge {
+      position: absolute;
+      left: 16px;
+      bottom: 14px;
+      background: rgba(15, 20, 30, 0.78);
+      backdrop-filter: blur(8px);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      border-radius: 12px;
+      padding: 8px 12px;
+      font-size: 11px;
+      color: #cbd5e1;
+      pointer-events: none;
+    }
+    .stage-badge strong { color: #fff; }
+    .sidebar {
+      background: var(--panel);
+      border-left: 1px solid var(--border);
+      display: flex;
+      flex-direction: column;
+      height: 100vh;
+      overflow: hidden;
+    }
+    .sb-head {
+      padding: 16px 18px 12px;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+    }
+    .sb-head h1 { font-size: 16px; font-weight: 800; color: #fff; }
+    .sb-head p { font-size: 11px; color: var(--muted); margin-top: 2px; }
+    .sb-body {
+      flex: 1;
+      overflow-y: auto;
+      padding: 14px 16px 24px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+    .sec-title {
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--muted);
+      margin-bottom: 7px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .grid-2 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 6px; }
+    .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; }
+    .grid-4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; }
+    .pill {
+      background: var(--card);
+      color: #e2e8f0;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 8px 8px;
+      font-size: 11px;
+      font-weight: 700;
+      cursor: pointer;
+      text-align: center;
+      font-family: inherit;
+      transition: all 0.14s ease;
+    }
+    .pill:hover { background: var(--card-hover); border-color: #475569; }
+    .pill.active {
+      background: rgba(249, 115, 22, 0.18);
+      border-color: var(--accent);
+      color: #fff;
+    }
+    .swatch-row { display: flex; gap: 8px; }
+    .swatch {
+      flex: 1;
+      height: 34px;
+      border-radius: 10px;
+      border: 2px solid transparent;
+      cursor: pointer;
+      position: relative;
+    }
+    .swatch.active { border-color: #fff; box-shadow: 0 0 0 2px var(--accent); }
+    .tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 5px;
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 8px;
+    }
+    .tab {
+      background: transparent;
+      color: var(--muted);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      padding: 5px 10px;
+      font-size: 11px;
+      font-weight: 700;
+      cursor: pointer;
+      font-family: inherit;
+    }
+    .tab.active {
+      background: var(--teal);
+      border-color: var(--teal);
+      color: #042f2e;
+    }
+    .sb-foot {
+      padding: 12px 16px;
+      border-top: 1px solid var(--border);
+      display: flex;
+      gap: 8px;
+      background: #10151e;
+    }
+    .btn-primary {
+      flex: 1;
+      background: #10b981;
+      color: #052e16;
+      border: none;
+      border-radius: 10px;
+      padding: 10px 12px;
+      font-size: 12px;
+      font-weight: 800;
+      cursor: pointer;
+      font-family: inherit;
+    }
+    .btn-secondary {
+      background: var(--card);
+      color: #e2e8f0;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 10px 12px;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+      font-family: inherit;
+    }
+    .btn-secondary:hover { background: var(--card-hover); }
+    #toast {
+      position: fixed;
+      top: 18px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: rgba(15, 23, 42, 0.95);
+      border: 1px solid rgba(16, 185, 129, 0.6);
+      color: #ecfdf5;
+      padding: 9px 16px;
+      border-radius: 10px;
+      font-size: 12px;
+      font-weight: 700;
+      display: none;
+      z-index: 40;
+    }
+    #toast.show { display: block; }
+    .toggle-inline {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      font-size: 11px;
+      text-transform: none;
+      letter-spacing: 0;
+      color: #cbd5e1;
+      cursor: pointer;
+    }
+    @media (max-width: 960px) {
+      .app { grid-template-columns: 1fr; grid-template-rows: 52vh 48vh; }
+      .sidebar { height: auto; border-left: none; border-top: 1px solid var(--border); }
+    }
+  </style>
+  <script type="importmap">
+  {
+    "imports": {
+      "three": "/node_modules/three/build/three.module.js",
+      "three/addons/": "/node_modules/three/examples/jsm/"
+    }
+  }
+  </script>
+</head>
+<body>
+  <div id="toast"></div>
+  <div class="app">
+    <div class="stage-wrap">
+      <canvas id="stageCanvas"></canvas>
+      <div class="stage-hud">
+        <div class="hud-group">
+          <button class="hud-btn active" data-view="threequarter">3/4 Hero</button>
+          <button class="hud-btn" data-view="front">Depan</button>
+          <button class="hud-btn" data-view="side">Samping</button>
+          <button class="hud-btn" data-view="back">Belakang</button>
+          <button class="hud-btn" id="btnTurntable">Putar 360°</button>
+        </div>
+        <div class="hud-group">
+          <button class="hud-btn active" data-light="studio">Studio</button>
+          <button class="hud-btn" data-light="day">Siang</button>
+          <button class="hud-btn" data-light="sunset">Senja</button>
+          <button class="hud-btn glb" id="btnGlbTop">Export .GLB</button>
+        </div>
+      </div>
+      <div class="stage-badge">
+        <strong>Chibi Blocky Beveled 3D</strong> • Drag untuk putar 360° • Scroll untuk zoom
+      </div>
+    </div>
+
+    <aside class="sidebar">
+      <div class="sb-head">
+        <div>
+          <h1>Blocky 3D Studio</h1>
+          <p>Modular Rig • 8 Wajah + Kedip • Export GLB</p>
+        </div>
+        <button class="btn-secondary" id="btnRandom" style="padding: 6px 10px; font-size: 11px;">Acak</button>
+      </div>
+
+      <div class="sb-body">
+        <div>
+          <div class="sec-title">Preset Siap Pakai</div>
+          <div class="grid-3" id="presetGrid"></div>
+        </div>
+
+        <div>
+          <div class="sec-title">Warna Kulit</div>
+          <div class="swatch-row" id="skinRow"></div>
+        </div>
+
+        <div>
+          <div class="sec-title">
+            <span>Ekspresi Wajah (8)</span>
+            <label class="toggle-inline">
+              <input type="checkbox" id="chkBlink" checked /> Kedip Otomatis
+            </label>
+          </div>
+          <div class="grid-4" id="faceGrid"></div>
+        </div>
+
+        <div>
+          <div class="sec-title">
+            <span>Animasi 3D (10)</span>
+            <label class="toggle-inline">
+              <input type="checkbox" id="chkPlay" checked /> Putar Animasi
+            </label>
+          </div>
+          <div class="grid-2" id="animGrid"></div>
+        </div>
+
+        <div>
+          <div class="sec-title">Kustomisasi Modular 3D</div>
+          <div class="tabs" id="catTabs">
+            <button class="tab active" data-cat="hair">Rambut</button>
+            <button class="tab" data-cat="top">Baju</button>
+            <button class="tab" data-cat="bottom">Bawahan</button>
+            <button class="tab" data-cat="shoes">Sepatu</button>
+            <button class="tab" data-cat="acc">Aksesoris</button>
+            <button class="tab" data-cat="prop">Prop Tangan</button>
+          </div>
+          <div id="catBody" style="margin-top: 10px;"></div>
+        </div>
+      </div>
+
+      <div class="sb-foot">
+        <button class="btn-secondary" id="btnCopyJson">Copy JSON</button>
+        <button class="btn-primary" id="btnExportGlb">Download .GLB (3D)</button>
+      </div>
+    </aside>
+  </div>
+
+  <script type="module" src="./app.js"></script>
+</body>
+</html>

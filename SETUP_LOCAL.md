@@ -30,9 +30,12 @@ Browser memblokir modul JS jika `index.html` dibuka langsung via `file://`, jadi
 ### 3. Jalankan Server Lokal (1 Klik!)
 1. Buka folder hasil ekstrak.
 2. **Double-click `START_WINDOWS.bat`**.
-3. Jendela terminal hitam akan muncul dan Chrome/Edge otomatis terbuka ke:
-   - **Video Player & Exporter**: `http://localhost:8765/video_tanah_kosong/`
-   - **Bonus Studio Karakter 2.5D**: `http://localhost:8765/preview/`
+3. Jendela terminal hitam akan muncul dan Chrome/Edge otomatis terbuka ke server lokal (`http://localhost:8765`):
+   - **Studio Karakter Blocky 3D (+ Export `.glb`)**: `http://localhost:8765/preview_blocky/`
+   - **Studio Karakter 2.5D**: `http://localhost:8765/preview/`
+   - **Episode 03 — Proyek Jalan Abadi (9:16)**: `http://localhost:8765/ep03_proyek_jalan_abadi/`
+   - **Episode 02 — Es Teh Konglomerat (9:16)**: `http://localhost:8765/ep02_es_teh_konglomerat/`
+   - **Video Player 16:9**: `http://localhost:8765/video_tanah_kosong/`
 
 ### 4. Export Video dengan GPU Laptop (~10 Detik Jadi!)
 1. Di bilah kontrol bawah halaman `video_tanah_kosong/`:
