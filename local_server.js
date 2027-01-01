@@ -59,6 +59,7 @@ const server = http.createServer((req, res) => {
 server.listen(PORT, "127.0.0.1", () => {
   console.log("====================================================");
   console.log("  Server Lokal Three.js Studio AKTIF!");
+  console.log(`  EP04 Diam 5 Dtk  : http://localhost:${PORT}/ep04_kota_diam_5_detik/`);
   console.log(`  Studio Blocky 3D : http://localhost:${PORT}/preview_blocky/`);
   console.log(`  Studio 2.5D      : http://localhost:${PORT}/preview/`);
   console.log(`  EP03 Jalan Abadi : http://localhost:${PORT}/ep03_proyek_jalan_abadi/`);

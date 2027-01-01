@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <script>
+    if (!location.pathname.endsWith("/") && !location.pathname.endsWith(".html")) {
+      location.replace(location.pathname + "/" + location.search + location.hash);
+    }
+  </script>
+  <title>EP04 — Di Kota Ini: Diam 5 Detik Jadi Fasilitas Umum (Blocky 3D, 9:16)</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect x='8' y='8' width='48' height='48' rx='12' fill='%230284c7' stroke='%2318181b' stroke-width='5'/%3E%3Ctext x='32' y='44' text-anchor='middle' font-size='32' font-weight='800' fill='%23fde047'%3E5%3C/text%3E%3C/svg%3E" />
+  <style>
+    @font-face {
+      font-family: "Poppins";
+      src: url("./fonts/Poppins-Bold.ttf") format("truetype");
+      font-weight: 700;
+      font-style: normal;
+      font-display: swap;
+    }
+    @font-face {
+      font-family: "Poppins";
+      src: url("./fonts/Poppins-ExtraBold.ttf") format("truetype");
+      font-weight: 800;
+      font-style: normal;
+      font-display: swap;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html, body {
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+      background: #0a0c10;
+      font-family: "Poppins", system-ui, sans-serif;
+      color: #f1f5f9;
+    }
+    #app {
+      width: 100vw;
+      height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+    }
+    #displayCanvas {
+      max-width: 100vw;
+      max-height: 100vh;
+      width: auto;
+      height: 100vh;
+      aspect-ratio: 9 / 16;
+      display: block;
+      background: #111318;
+      box-shadow: 0 0 60px rgba(0, 0, 0, 0.85);
+    }
+    body.render-mode #displayCanvas {
+      width: 100vw;
+      height: 100vh;
+      box-shadow: none;
+    }
+    #sceneBar {
+      position: fixed;
+      top: 12px;
+      left: 50%;
+      transform: translateX(-50%);
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+      justify-content: center;
+      max-width: 96vw;
+      padding: 6px 10px;
+      border-radius: 12px;
+      background: rgba(12, 16, 24, 0.84);
+      backdrop-filter: blur(10px);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      z-index: 20;
+    }
+    #sceneBar.hidden, #hud.hidden { display: none !important; }
+    .chip {
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      background: rgba(30, 41, 59, 0.85);
+      color: #e2e8f0;
+      font-size: 11px;
+      font-weight: 700;
+      padding: 5px 9px;
+      border-radius: 8px;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+    .chip:hover { background: #334155; border-color: #38bdf8; }
+    .chip.active { background: #f97316; border-color: #fb923c; color: #fff; }
+    #hud {
+      position: fixed;
+      bottom: 14px;
+      left: 50%;
+      transform: translateX(-50%);
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 8px 14px;
+      border-radius: 14px;
+      background: rgba(12, 16, 24, 0.88);
+      backdrop-filter: blur(10px);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      z-index: 20;
+      max-width: 96vw;
+      flex-wrap: wrap;
+      justify-content: center;
+    }
+    #hud button, #hud select {
+      font-family: inherit;
+      font-size: 12px;
+      font-weight: 700;
+      border-radius: 8px;
+      padding: 7px 12px;
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      background: #1e293b;
+      color: #f8fafc;
+      cursor: pointer;
+    }
+    #btnPlay { background: #2563eb; border-color: #3b82f6; min-width: 74px; }
+    #btnExport { background: #16a34a; border-color: #22c55e; }
+    #btnExport.recording { background: #dc2626; border-color: #ef4444; }
+    #scrubber { width: 210px; accent-color: #f97316; cursor: pointer; }
+    #timeLabel { font-size: 12px; font-weight: 700; min-width: 96px; text-align: center; color: #cbd5e1; }
+    #divider { width: 1px; height: 22px; background: rgba(255, 255, 255, 0.18); }
+    #toast {
+      position: fixed;
+      top: 66px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: rgba(15, 23, 42, 0.94);
+      border: 1px solid rgba(56, 189, 248, 0.55);
+      color: #f8fafc;
+      padding: 9px 16px;
+      border-radius: 10px;
+      font-size: 12.5px;
+      font-weight: 700;
+      z-index: 30;
+      display: none;
+    }
+    #toast.show { display: block; }
+  </style>
+  <script type="importmap">
+  {
+    "imports": {
+      "three": "/node_modules/three/build/three.module.js",
+      "three/addons/": "/node_modules/three/examples/jsm/"
+    }
+  }
+  </script>
+</head>
+<body>
+  <div id="app">
+    <canvas id="displayCanvas" width="720" height="1280"></canvas>
+  </div>
+  <div id="toast"></div>
+  <div id="sceneBar">
+    <button class="chip" data-t="2.0">1. Kota Lari</button>
+    <button class="chip" data-t="5.2">2. Perda 5 Detik</button>
+    <button class="chip" data-t="12.8">3. Ngobrol Lari</button>
+    <button class="chip" data-t="19.8">4. Raka Timer</button>
+    <button class="chip" data-t="24.5">5a. Cor Kaki</button>
+    <button class="chip" data-t="31.5">5b. Tiang Lampu</button>
+    <button class="chip" data-t="37.2">6a. Bu Sari</button>
+    <button class="chip" data-t="46.8">6b. Halte + Bus</button>
+    <button class="chip" data-t="55.2">7. Bima Lampu Merah</button>
+    <button class="chip" data-t="59.0">8a. Pak Wali</button>
+    <button class="chip" data-t="68.5">8b. Tugu Air Mancur</button>
+    <button class="chip" data-t="74.5">9a. Kota Senja</button>
+    <button class="chip" data-t="81.2">9b. Punchline Raka</button>
+  </div>
+  <div id="hud">
+    <button id="btnPlay">Play</button>
+    <input id="scrubber" type="range" min="0" max="83.2" step="0.02" value="0" />
+    <span id="timeLabel">0.00s / 83.2s</span>
+    <span id="divider"></span>
+    <select id="exportRes" title="Resolusi 9:16">
+      <option value="720x1280" selected>720×1280 (9:16 HD)</option>
+      <option value="1080x1920">1080×1920 (9:16 FHD)</option>
+    </select>
+    <select id="exportFps" title="Frame Rate">
+      <option value="30" selected>30 FPS</option>
+      <option value="60">60 FPS</option>
+    </select>
+    <button id="btnExport">Export Video + Audio</button>
+  </div>
+  <audio id="masterAudio" src="./audio/master_audio.mp3" preload="auto" crossorigin="anonymous"></audio>
+  <script type="module" src="./scene.js"></script>
+</body>
+</html>
