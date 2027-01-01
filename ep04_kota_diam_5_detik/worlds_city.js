@@ -382,7 +382,7 @@ export function buildCityWorld(lib) {
     world.add(curb);
   }
 
-  // 6. PERDA 01 Official Street Sign (Beat 1 Hook at x=-5.15, z=19.8 — poles behind board, zero text overlap!)
+  // 6. PERDA 01 Official Street Sign with Rotating Red Warning Beacon (x=-5.15, z=19.8)
   const perdaGroup = new THREE.Group();
   perdaGroup.position.set(-5.15, 0.14, 19.8);
   perdaGroup.rotation.y = 0.25;
@@ -393,12 +393,12 @@ export function buildCityWorld(lib) {
     perdaGroup.add(pole);
   }
   const perdaTex = makeSignTexture([
-    { text: "PERDA KOTA NO. 01", size: 40, color: "#fde047", y: 0.22 },
-    { text: "DILARANG DIAM", size: 64, color: "#ffffff", y: 0.50 },
-    { text: "LEBIH DARI 5 DETIK!", size: 50, color: "#fca5a5", y: 0.78 },
+    { text: "PERDA KOTA NO. 01", size: 36, color: "#fde047", y: 0.19 },
+    { text: "DILARANG DIAM > 5 DETIK!", size: 42, color: "#ffffff", y: 0.49 },
+    { text: "SANKSI: DICOR JADI FASILITAS UMUM", size: 26, color: "#fca5a5", y: 0.78 },
   ], { bg: "#0f2c59", border: "#f8fafc", w: 768, h: 420 });
   const perdaBoard = new THREE.Mesh(
-    new THREE.BoxGeometry(1.78, 1.02, 0.08),
+    new THREE.BoxGeometry(1.88, 1.06, 0.08),
     [
       lib.matIronBlack,
       lib.matIronBlack,
@@ -411,7 +411,133 @@ export function buildCityWorld(lib) {
   perdaBoard.position.set(0, 2.08, 0);
   perdaBoard.castShadow = true;
   perdaGroup.add(perdaBoard);
+
+  // Warning Red Siren Beacon mounted on top of PERDA sign
+  const beaconBase = new THREE.Mesh(new THREE.CylinderGeometry(0.11, 0.14, 0.08, 12), lib.matIronBlack);
+  beaconBase.position.set(0, 2.65, 0);
+  perdaGroup.add(beaconBase);
+  const beaconDomeMat = new THREE.MeshStandardMaterial({
+    color: 0xdc2626,
+    emissive: 0xef4444,
+    emissiveIntensity: 3.2,
+    roughness: 0.18,
+  });
+  const beaconDome = new THREE.Mesh(new THREE.CylinderGeometry(0.085, 0.1, 0.16, 14), beaconDomeMat);
+  beaconDome.position.set(0, 2.77, 0);
+  perdaGroup.add(beaconDome);
   world.add(perdaGroup);
+
+  // 6B. Empty Outdoor Warteg Table & Stools on Left Sidewalk (z=12.6) — Nobody dares to sit!
+  const wartegSet = new THREE.Group();
+  wartegSet.position.set(-8.2, 0.14, 12.6);
+  const wTable = new THREE.Mesh(new THREE.BoxGeometry(1.15, 0.08, 1.9), lib.matWoodPlank);
+  wTable.position.y = 0.74;
+  wTable.castShadow = true;
+  wTable.receiveShadow = true;
+  wartegSet.add(wTable);
+  for (const [lx, lz] of [[-0.48, -0.82], [0.48, -0.82], [-0.48, 0.82], [0.48, 0.82]]) {
+    const leg = new THREE.Mesh(new THREE.BoxGeometry(0.07, 0.74, 0.07), lib.matIronBlack);
+    leg.position.set(lx, 0.37, lz);
+    wartegSet.add(leg);
+  }
+  // Empty stools pushed around empty table + condiment jars
+  for (const sz of [-0.5, 0.5]) {
+    const stool = new THREE.Mesh(new THREE.CylinderGeometry(0.22, 0.2, 0.46, 12), new THREE.MeshStandardMaterial({ color: 0xef4444, roughness: 0.45 }));
+    stool.position.set(0.76, 0.23, sz);
+    stool.castShadow = true;
+    wartegSet.add(stool);
+  }
+  const emptyTagTex = makeSignTexture([{ text: "KURSI KOSONG (DILARANG DIAM!)", size: 32, color: "#fde047" }], {
+    bg: "#7f1d1d",
+    border: "#ffffff",
+    w: 580,
+    h: 110,
+  });
+  const emptyTag = new THREE.Mesh(new THREE.BoxGeometry(0.06, 0.26, 1.45), new THREE.MeshStandardMaterial({ map: emptyTagTex, roughness: 0.4 }));
+  emptyTag.position.set(0.58, 0.92, 0);
+  wartegSet.add(emptyTag);
+  world.add(wartegSet);
+
+  // 6C. Realistic 3D Vegetable & Groceries Stall ("LAPAK SAYUR SEGAR") behind Bu Sari (x=8.35, z=-1.5)
+  const sayurStall = new THREE.Group();
+  sayurStall.position.set(8.45, 0.14, -1.5);
+
+  // Wooden stall counter & shelves
+  const counter = new THREE.Mesh(new THREE.BoxGeometry(1.15, 0.88, 3.8), lib.matWoodPlank);
+  counter.position.set(0, 0.44, 0);
+  counter.castShadow = true;
+  counter.receiveShadow = true;
+  sayurStall.add(counter);
+
+  const clothSkirt = new THREE.Mesh(
+    new THREE.BoxGeometry(1.18, 0.72, 3.84),
+    new THREE.MeshStandardMaterial({ color: 0x15803d, roughness: 0.85 })
+  );
+  clothSkirt.position.set(0, 0.36, 0);
+  sayurStall.add(clothSkirt);
+
+  // 4 Bamboo/Wood roof poles + striped green-orange market canopy
+  for (const [px, pz] of [[-0.5, -1.78], [0.5, -1.78], [-0.5, 1.78], [0.5, 1.78]]) {
+    const p = new THREE.Mesh(new THREE.CylinderGeometry(0.04, 0.045, 2.55, 8), lib.matWoodDark);
+    p.position.set(px, 1.275, pz);
+    p.castShadow = true;
+    sayurStall.add(p);
+  }
+  const canopy = new THREE.Mesh(
+    new THREE.BoxGeometry(1.85, 0.1, 4.1),
+    new THREE.MeshStandardMaterial({ color: 0xea580c, roughness: 0.65 })
+  );
+  canopy.position.set(-0.18, 2.56, 0);
+  canopy.rotation.z = 0.14;
+  canopy.castShadow = true;
+  sayurStall.add(canopy);
+
+  // Crisp Market Signboard ("LAPAK SAYUR & BUMBU MASAK")
+  const sayurSignTex = makeSignTexture([
+    { text: "LAPAK SAYUR SEGAR", size: 54, color: "#fde047", y: 0.35 },
+    { text: "CABAI • WORTEL • AYAM • SOP", size: 32, color: "#ffffff", y: 0.74 },
+  ], { bg: "#14532d", border: "#facc15", w: 680, h: 180 });
+  const sayurSign = new THREE.Mesh(
+    new THREE.BoxGeometry(0.09, 0.54, 2.9),
+    [
+      lib.matWoodDark,
+      new THREE.MeshStandardMaterial({ map: sayurSignTex, roughness: 0.35 }),
+      lib.matWoodDark,
+      lib.matWoodDark,
+      lib.matWoodDark,
+      lib.matWoodDark,
+    ]
+  );
+  sayurSign.position.set(-0.85, 2.34, 0);
+  sayurStall.add(sayurSign);
+
+  // 5 Wooden Crates packed with colorful 3D vegetables (tomatoes, carrots, cabbages, chilies, potatoes!)
+  const crateSpecs = [
+    { z: -1.35, color: 0xef4444, r: 0.085, count: 14 }, // Red tomatoes
+    { z: -0.68, color: 0xf97316, r: 0.075, count: 16 }, // Orange carrots
+    { z: 0.0,   color: 0x4ade80, r: 0.115, count: 8  }, // Green cabbages
+    { z: 0.68,  color: 0xdc2626, r: 0.055, count: 18 }, // Red chilies
+    { z: 1.35,  color: 0xfacc15, r: 0.08,  count: 14 }, // Corn / Tofu / Spices
+  ];
+  crateSpecs.forEach((cs, ci) => {
+    const crate = new THREE.Mesh(new THREE.BoxGeometry(0.68, 0.18, 0.56), lib.matWoodDark);
+    crate.position.set(-0.14, 0.96, cs.z);
+    crate.rotation.z = 0.14;
+    crate.castShadow = true;
+    sayurStall.add(crate);
+
+    const vegMat = new THREE.MeshStandardMaterial({ color: cs.color, roughness: 0.48 });
+    const vegGeo = new THREE.SphereGeometry(cs.r, 8, 8);
+    for (let k = 0; k < cs.count; k++) {
+      const v = new THREE.Mesh(vegGeo, vegMat);
+      const gx = ((k % 3) - 1) * 0.15;
+      const gz = (Math.floor(k / 3) % 3 - 1) * 0.14;
+      const gy = Math.floor(k / 9) * 0.08;
+      v.position.set(-0.14 + gx, 1.07 + gy + (ci % 2) * 0.01, cs.z + gz);
+      sayurStall.add(v);
+    }
+  });
+  world.add(sayurStall);
 
   // 7. Dense 2–3 Story Ruko Buildings lining BOTH sides of the avenue (Zero Empty Gaps!)
   const plasters = [lib.plasterCream, lib.plasterTeal, lib.plasterOchre, lib.plasterWhite, lib.plasterSage];

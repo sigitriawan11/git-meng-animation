@@ -27,11 +27,18 @@ import {
   createBimaTrafficLightFacility,
   createBuSariBusStopFacility,
   createCar3D,
+  createChatBubble3D,
   createCityBus3D,
   createCountdownTimer3D,
+  createFoodBowlProp3D,
+  createHotCoffeeProp3D,
+  createMapsHologram3D,
   createMiniLampFacility,
+  createOjolMotor3D,
   createPakWaliMonumentFacility,
   createRakaStreetlightFacility,
+  createShoppingBagProp3D,
+  createThoughtBubble3D,
 } from "./worlds_facilities.js";
 import { DURATION, drawSubtitleOverlay } from "./subtitles.js";
 
@@ -236,7 +243,7 @@ raka.group.position.copy(RAKA_POS);
 raka.group.rotation.y = RAKA_ROT_Y;
 scene.add(raka.group);
 
-// Hero 2: Bu Sari (Navy Hijab + Yellow Hoodie + Pleated Skirt)
+// Hero 2: Bu Sari (Navy Hijab + Yellow Hoodie + Pleated Skirt + Vegetable Market Basket!)
 const buSari = new CharacterBlocky3D({
   skin: "fair_warm",
   hair: "hijab_navy",
@@ -251,7 +258,16 @@ const buSari = new CharacterBlocky3D({
 });
 buSari.group.position.set(SARI_POS.x + 0.25, SARI_POS.y + 0.09, SARI_POS.z);
 buSari.group.rotation.y = -Math.PI * 0.5;
+// Attach woven shopping basket filled with scallions, carrot & tomato to Bu Sari's left hand!
+const sariBasket = createShoppingBagProp3D();
+sariBasket.position.set(0.0, -0.26, 0.06);
+buSari.pivots.elbowL.add(sariBasket);
 scene.add(buSari.group);
+
+const sariThought = createThoughtBubble3D();
+sariThought.position.set(SARI_POS.x + 0.25, SARI_POS.y + 2.38, SARI_POS.z - 0.85);
+sariThought.visible = false;
+scene.add(sariThought);
 
 // 2 Bus Stop Passengers who run in and sit next to Bu Sari!
 const pass1 = new CharacterBlocky3D({
@@ -276,7 +292,7 @@ const pass2 = new CharacterBlocky3D({
 });
 scene.add(pass2.group);
 
-// Hero 3: Bima (Bang Ojol — Green Helmet + Jacket + 3D Backpack + Smartphone!)
+// Hero 3: Bima (Bang Ojol — Green Helmet + Jacket + 3D Backpack + Smartphone + 3D OJOL SCOOTER + GPS MAPS!)
 const bima = new CharacterBlocky3D({
   ...BLOCKY_PRESETS.bang_ojol,
   face: "bingung",
@@ -284,6 +300,18 @@ const bima = new CharacterBlocky3D({
 bima.group.position.copy(BIMA_POS);
 bima.group.rotation.y = BIMA_ROT_Y;
 scene.add(bima.group);
+
+const ojolMotor = createOjolMotor3D(lib);
+ojolMotor.group.position.set(-4.05, 0.0, -12.1);
+ojolMotor.group.rotation.y = Math.PI; // Facing North (-Z) driving toward intersection
+ojolMotor.group.visible = false;
+scene.add(ojolMotor.group);
+
+const bimaMapsPopup = createMapsHologram3D();
+bimaMapsPopup.scale.set(0.94, 1.18, 1);
+bimaMapsPopup.position.set(BIMA_POS.x + 1.15, BIMA_POS.y + 1.98, BIMA_POS.z + 0.08);
+bimaMapsPopup.visible = false;
+scene.add(bimaMapsPopup);
 
 // Hero 4: Pak Wali (Batik Kawung + Peci + Round Glasses + Mustache + Microphone!)
 const pakWali = new CharacterBlocky3D({
@@ -302,37 +330,111 @@ speechPaper.position.set(-0.24, 1.09, 0.42);
 speechPaper.rotation.set(-0.45, 0.18, 0.08);
 waliFacility.waliPlatform.add(speechPaper);
 
-// 4 Active City Runners for Beat 1 ("makan sambil lari, ngopi sambil lari, ngobrol sambil lari!")
+// ============================================================================
+// BEAT 1 STORYTELLING CAST ("Explain the World & Rule Clearly in Seconds 0–15!")
+// ============================================================================
+
+// A. 2 Already-Concreted Citizens visible right from t=0s as instant visual proof of the city's absurd rule!
+const earlyProofGroup = new THREE.Group();
+for (const [ex, ez, erot, elabel, ecfg] of [
+  [5.25, 18.2, -Math.PI * 0.55, "JL. ANTIGABUT", { skin: "warm_tan", hair: "botak_3_helai", top: "rompi_proyek_oranye", bottom: "celana_kargo_army", shoes: "boot_proyek", face: "kaget" }],
+  [-5.35, 10.6, Math.PI * 0.45, "DILARANG DIAM", { skin: "fair_warm", hair: "bob_rapi", top: "daster_bunga_kuning", bottom: "rok_lipit_mocca", shoes: "sandal_kulit", face: "kaget" }],
+]) {
+  const holder = new THREE.Group();
+  holder.position.set(ex, 0.14, ez);
+  holder.rotation.y = erot;
+  holder.add(createMiniLampFacility(lib, elabel));
+  const ch = new CharacterBlocky3D(ecfg, { showContactShadow: false });
+  ch.animate(0, "idle", 0);
+  ch.pivots.pelvis.position.y = 0.58;
+  ch.pivots.shoulderR.rotation.set(0, 0, 1.32);
+  holder.add(ch.group);
+  earlyProofGroup.add(holder);
+}
+scene.add(earlyProofGroup);
+
+// B. Demo Citizen right next to PERDA 01 Sign (t=3.9–7.0s): pauses -> timer 3..2..1 flashes -> PANICS & sprints away!
+const panicRunner = new CharacterBlocky3D({
+  skin: "sawo_matang",
+  hair: "kribo_brokoli",
+  top: "kaos_santuy_toska",
+  bottom: "celana_pendek_santai",
+  shoes: "sneakers_putih",
+  face: "kaget",
+});
+panicRunner.group.position.set(-6.65, 0.14, 19.35);
+scene.add(panicRunner.group);
+
+const panicTimer = createCountdownTimer3D();
+panicTimer.group.position.set(-6.65, 0.14 + 2.22, 19.35);
+scene.add(panicTimer.group);
+
+// C. Dedicated "Makan Sambil Lari" Citizen (t=7.0–10.8s) holding 3D Noodle/Bakso Bowl passing empty Warteg chairs!
+const eatRunner = new CharacterBlocky3D({
+  skin: "warm_tan",
+  hair: "landak_spiky",
+  top: "kaos_santuy_toska",
+  bottom: "jeans_biru_klasik",
+  shoes: "sneakers_putih",
+  face: "senang",
+});
+const eatBowl = createFoodBowlProp3D();
+eatBowl.position.set(0.02, -0.23, 0.06);
+eatBowl.rotation.x = 1.48;
+eatRunner.pivots.elbowL.add(eatBowl);
+scene.add(eatRunner.group);
+
+// D. Dedicated "Ngopi Sambil Lari" Office Worker (t=10.8–12.4s) holding Hot Steaming Coffee + Briefcase!
+const coffeeRunner = new CharacterBlocky3D({
+  skin: "sawo_matang",
+  hair: "jambul_tsunami",
+  top: "jas_hitam_formal",
+  bottom: "celana_bahan_hitam",
+  shoes: "pantofel_hitam",
+  extras: ["dasi_merah"],
+  prop: "koper_bos",
+  face: "smirk",
+});
+const hotCoffeeCup = createHotCoffeeProp3D();
+hotCoffeeCup.position.set(0.0, -0.23, 0.06);
+hotCoffeeCup.rotation.x = 1.52;
+coffeeRunner.pivots.elbowL.add(hotCoffeeCup);
+scene.add(coffeeRunner.group);
+
+// E. Additional Background Crowd Runners visible in opening avenue (0.0–3.9s & beyond)
 const runners = [
   {
-    char: new CharacterBlocky3D({ skin: "warm_tan", hair: "landak_spiky", top: "kaos_santuy_toska", bottom: "jeans_biru_klasik", shoes: "sneakers_putih", prop: "es_teh_cup", face: "senang" }),
-    x: -6.4, zStart: 28, zEnd: 6, speed: 3.1, dir: -1, phase: 0.0,
-  },
-  {
-    char: new CharacterBlocky3D({ skin: "sawo_matang", hair: "jambul_tsunami", top: "jas_hitam_formal", bottom: "celana_bahan_hitam", shoes: "pantofel_hitam", extras: ["dasi_merah"], prop: "koper_bos", face: "smirk" }),
-    x: -7.5, zStart: 7, zEnd: 29, speed: 3.4, dir: 1, phase: 1.2,
-  },
-  {
     char: new CharacterBlocky3D({ skin: "fair_warm", hair: "bob_rapi", top: "hoodie_kuning_santai", bottom: "rok_lipit_mocca", shoes: "sneakers_putih", prop: "es_teh_cup", face: "ngakak" }),
-    x: 6.4, zStart: 26, zEnd: 5, speed: 2.8, dir: -1, phase: 2.1,
+    x: 6.3, zStart: 24.5, zEnd: 6, speed: 3.3, dir: -1, phase: 0.4,
   },
   {
     char: new CharacterBlocky3D({ skin: "sawo_matang", hair: "kribo_brokoli", top: "rompi_proyek_biru", bottom: "celana_kargo_army", shoes: "boot_proyek", hat: "topi_baseball_biru", prop: "smartphone", face: "senang" }),
-    x: 7.5, zStart: 4, zEnd: 28, speed: 3.0, dir: 1, phase: 0.7,
+    x: -6.3, zStart: 24.8, zEnd: 11.5, speed: 3.5, dir: -1, phase: 0.0,
+  },
+  {
+    char: new CharacterBlocky3D({ skin: "warm_tan", hair: "kuncir_kuda", top: "kaos_garis_pelaut", bottom: "jeans_biru_klasik", shoes: "sneakers_putih", prop: "es_teh_cup", face: "senang" }),
+    x: 5.2, zStart: 12.5, zEnd: 24.5, speed: 3.2, dir: 1, phase: 1.1,
+  },
+  {
+    char: new CharacterBlocky3D({ skin: "fair_warm", hair: "rambut_rapi_belah", top: "kemeja_flanel_merah", bottom: "celana_chino_khaki", shoes: "sneakers_putih", prop: "koper_bos", face: "smirk" }),
+    x: 7.2, zStart: 15.0, zEnd: 25.0, speed: 3.1, dir: 1, phase: 0.5,
   },
 ];
 runners.forEach((r) => scene.add(r.char.group));
 
-// 2 Citizens Chatting Enthusiastically While Jogging in Place (Beat 1: 11.2 - 14.6s)
+// F. 2 Citizens Chatting Enthusiastically While Jogging in Place + Comic Chat Bubbles (12.3–14.6s)
 const chatJoggerA = new CharacterBlocky3D({
   skin: "warm_tan",
   hair: "kuncir_kuda",
   top: "kaos_garis_pelaut",
   bottom: "jeans_biru_klasik",
   shoes: "sneakers_putih",
-  prop: "es_teh_cup",
   face: "ngakak",
 });
+const chatCoffeeA = createHotCoffeeProp3D();
+chatCoffeeA.position.set(0.0, -0.22, 0.06);
+chatCoffeeA.rotation.x = 1.48;
+chatJoggerA.pivots.elbowR.add(chatCoffeeA);
 chatJoggerA.group.position.set(6.2, 0.14, 13.0);
 chatJoggerA.group.rotation.y = 0.08;
 scene.add(chatJoggerA.group);
@@ -349,6 +451,14 @@ const chatJoggerB = new CharacterBlocky3D({
 chatJoggerB.group.position.set(6.2, 0.14, 14.55);
 chatJoggerB.group.rotation.y = Math.PI - 0.08;
 scene.add(chatJoggerB.group);
+
+const chatBubbleA = createChatBubble3D("HAHAHA!", "#ffffff", "#0f172a");
+chatBubbleA.position.set(6.2, 0.14 + 2.25, 13.0);
+scene.add(chatBubbleA);
+
+const chatBubbleB = createChatBubble3D("LARI TERUS!", "#fef08a", "#0f172a");
+chatBubbleB.position.set(6.2, 0.14 + 2.25, 14.55);
+scene.add(chatBubbleB);
 
 // ============================================================================
 // Helper Interpolation & Camera Choreography
@@ -416,12 +526,14 @@ function updateWorldAt(t) {
   bloomPass.strength = lerp(0.14, 0.28, goldenMix);
 
   // --------------------------------------------------------------------------
-  // B. CITY RUNNERS & CHATTING JOGGERS (Beat 1 active, cleared cleanly in Beat 7)
+  // B. BEAT 1 STORYTELLING CAST (0.0–15.0s: World Proof, Panic Timer, Eat, Coffee, Chat!)
   // --------------------------------------------------------------------------
   const showRunners = t < 35.0;
-  runners.forEach((r) => {
-    r.char.group.visible = showRunners;
-    if (!showRunners) return;
+  runners.forEach((r, idx) => {
+    // Keep PERDA demo shot (3.8–7.2s) & noodle-eat shot (7.0–10.9s) unobstructed on left sidewalk
+    const hideLeftDistraction = idx === 1 && t >= 3.6 && t < 11.2;
+    r.char.group.visible = showRunners && !hideLeftDistraction;
+    if (!r.char.group.visible) return;
     const span = Math.abs(r.zEnd - r.zStart);
     const dist = (t * r.speed + r.phase * 4.0) % span;
     const zz = r.dir < 0 ? r.zStart - dist : r.zStart + dist;
@@ -430,18 +542,85 @@ function updateWorldAt(t) {
     r.char.animate(t, "run", r.phase);
   });
 
-  chatJoggerA.group.visible = t < 35.0;
-  chatJoggerB.group.visible = t < 35.0;
-  if (chatJoggerA.group.visible) {
+  // B1. Demo citizen next to PERDA 01 sign (3.8–7.1s): pauses -> timer 3..2..1 -> panics & sprints away!
+  const showPanic = t >= 3.5 && t < 7.2;
+  panicRunner.group.visible = showPanic;
+  if (showPanic) {
+    if (t < 5.55) {
+      panicRunner.group.position.set(-6.68, 0.14, 19.45);
+      panicRunner.group.rotation.y = 0.4;
+      setFaceIfChanged(panicRunner, t < 4.5 ? "bingung" : "kaget");
+      panicRunner.animate(t, t < 4.5 ? "think" : "shocked", 0.0);
+      const rem = 3.2 - Math.max(0, t - 3.9) * 1.35;
+      panicTimer.group.position.set(-6.68, 0.14 + 2.22, 19.45);
+      panicTimer.update(Math.max(0.8, rem), t >= 3.9);
+    } else {
+      const bolt = (t - 5.55) * 5.2;
+      panicRunner.group.position.set(-6.68, 0.14, 19.45 - bolt);
+      panicRunner.group.rotation.y = Math.PI;
+      setFaceIfChanged(panicRunner, "kaget");
+      panicRunner.animate(t, "run", 0.0);
+      panicTimer.update(5, false);
+    }
+  } else {
+    panicTimer.update(5, false);
+  }
+
+  // B2. Dedicated "Makan Sambil Lari" Citizen (7.0–10.85s) holding upright Noodle/Bakso Bowl passing empty Warteg table!
+  const showEat = t >= 6.8 && t < 11.2;
+  eatRunner.group.visible = showEat;
+  if (showEat) {
+    const uEat = smoothstep(7.0, 10.85, t);
+    const ez = lerp(15.8, 10.2, uEat);
+    eatRunner.group.position.set(-6.35, 0.14, ez);
+    eatRunner.group.rotation.y = Math.PI - 0.15;
+    eatRunner.animate(t, "run", 0.2);
+    eatRunner.pivots.shoulderL.rotation.set(-0.92, 0.18, -0.15);
+    eatRunner.pivots.elbowL.rotation.set(-0.55, 0, 0);
+    const scoop = Math.sin(t * 7.5) * 0.35;
+    eatRunner.pivots.shoulderR.rotation.set(-1.05 + scoop, -0.25, 0.15);
+    eatRunner.pivots.elbowR.rotation.set(-1.1 - scoop * 0.4, 0, 0);
+  }
+
+  // B3. Dedicated "Ngopi Sambil Lari" Office Worker (10.7–12.38s) holding upright Hot Steaming Coffee + Briefcase!
+  const showCoffee = t >= 10.5 && t < 12.38;
+  coffeeRunner.group.visible = showCoffee;
+  if (showCoffee) {
+    const uCof = smoothstep(10.8, 12.38, t);
+    const cz = lerp(18.6, 15.2, uCof);
+    coffeeRunner.group.position.set(6.05, 0.14, cz);
+    coffeeRunner.group.rotation.y = Math.PI + 0.15;
+    coffeeRunner.animate(t, "run", 0.8);
+    coffeeRunner.pivots.shoulderL.rotation.set(-0.98, 0.15, -0.12);
+    coffeeRunner.pivots.elbowL.rotation.set(-0.62, 0, 0);
+    if (hotCoffeeCup.userData.puffs) {
+      hotCoffeeCup.userData.puffs.forEach((p, idx) => {
+        p.position.y = 0.17 + ((t * 0.9 + idx * 0.33) % 1) * 0.24;
+      });
+    }
+  }
+
+  // B4. 2 Citizens Chatting While Jogging in Place + Chat Bubbles (12.3–14.6s)
+  const showChat = t < 35.0;
+  chatJoggerA.group.visible = showChat;
+  chatJoggerB.group.visible = showChat;
+  const showChatBubbles = t >= 12.2 && t < 14.8;
+  chatBubbleA.visible = showChatBubbles;
+  chatBubbleB.visible = showChatBubbles;
+  if (showChat) {
     chatJoggerA.animate(t, "run", 0.0);
     chatJoggerB.animate(t, "run", 1.5);
+    chatJoggerA.pivots.shoulderR.rotation.set(-0.82, -0.15, 0.12);
+    chatJoggerA.pivots.elbowR.rotation.set(-0.68, 0, 0);
+    chatBubbleA.position.y = 0.14 + 2.24 + Math.sin(t * 9.0) * 0.04;
+    chatBubbleB.position.y = 0.14 + 2.24 + Math.cos(t * 9.0) * 0.04;
   }
 
   // --------------------------------------------------------------------------
   // C. HERO 1 — RAKA -> STREETLIGHT FACILITY ("JL. ANTIGABUT ->")
   // --------------------------------------------------------------------------
+  raka.group.visible = t >= 12.4;
   if (t < 15.6) {
-    // Jogging along sidewalk before stopping at RAKA_POS
     const approach = smoothstep(12.5, 15.6, t);
     raka.group.position.set(RAKA_POS.x, RAKA_POS.y, lerp(11.5, RAKA_POS.z, approach));
     raka.group.rotation.y = lerp(Math.PI, RAKA_ROT_Y, smoothstep(14.8, 15.6, t));
@@ -450,7 +629,6 @@ function updateWorldAt(t) {
     rakaTimer.update(5, false);
     rakaFacility.update(0, 0, 0, 0, 1.0);
   } else if (t < 23.1) {
-    // Stopped searching pockets for motorcycle key — countdown 5..4..3..2..1..0!
     raka.group.position.copy(RAKA_POS);
     raka.group.rotation.y = RAKA_ROT_Y;
     setFaceIfChanged(raka, t < 22.1 ? "bingung" : "kaget");
@@ -459,7 +637,6 @@ function updateWorldAt(t) {
     rakaTimer.update(rem, t >= 16.4 && t <= 23.0);
     rakaFacility.update(0, 0, 0, 0, 1.0);
   } else {
-    // Word-accurate Build 1-per-1: Concrete base (23.3-25.2) -> Steel pole (25.6-27.4) -> Lamp on (27.8-29.5) -> Sign (30.0-31.6)
     raka.group.position.copy(RAKA_POS);
     raka.group.rotation.y = RAKA_ROT_Y;
     rakaTimer.update(0, false);
@@ -473,7 +650,6 @@ function updateWorldAt(t) {
     const isEnding = t >= 77.5;
     setFaceIfChanged(raka, isEnding ? "smirk" : "kaget");
     raka.animate(t, "idle", 0.0);
-    // Freeze legs locked in concrete; lift right arm cleanly to support street sign once attached!
     raka.pivots.pelvis.position.y = 0.58;
     raka.pivots.torso.rotation.set(0, 0, 0);
     raka.pivots.hipL.rotation.set(0, 0, 0);
@@ -487,31 +663,41 @@ function updateWorldAt(t) {
   }
 
   // --------------------------------------------------------------------------
-  // D. HERO 2 — BU SARI -> BUS STOP ("HALTE BU SARI") + PASSENGERS + CITY BUS
+  // D. HERO 2 — BU SARI AT VEGETABLE STALL ("MASAK APA YA??") -> HALTE BUS
   // --------------------------------------------------------------------------
   if (t < 39.6) {
-    buSari.group.position.set(SARI_POS.x + 0.12, SARI_POS.y, SARI_POS.z);
-    buSari.group.rotation.y = -Math.PI * 0.5;
-    const isStopped = t >= 34.4;
+    buSari.group.position.set(SARI_POS.x + 0.72, SARI_POS.y, SARI_POS.z);
+    buSari.group.rotation.y = -Math.PI * 0.42;
+    const isStopped = t >= 34.1;
     setFaceIfChanged(buSari, isStopped ? "bingung" : "senang");
     buSari.animate(t, isStopped ? "think" : "walk", 0.4);
-    const rem = 5.0 - Math.max(0, t - 34.8) * (5.0 / 4.4);
-    sariTimer.update(rem, t >= 34.8 && t < 39.55);
+    buSari.pivots.shoulderL.rotation.set(-0.52, 0, -0.18);
+    buSari.pivots.elbowL.rotation.set(-0.45, 0, 0);
+
+    const rem = 5.0 - Math.max(0, t - 34.6) * (5.0 / 4.6);
+    sariTimer.group.position.set(SARI_POS.x + 0.72, SARI_POS.y + 2.24, SARI_POS.z + 0.72);
+    sariTimer.update(rem, t >= 34.6 && t < 39.55);
+
+    sariThought.visible = t >= 34.2 && t < 39.55;
+    sariThought.position.set(SARI_POS.x + 0.72, SARI_POS.y + 2.52 + Math.sin(t * 3.5) * 0.04, SARI_POS.z - 0.65);
     sariFacility.update(0, 0, 0, 0, 0);
   } else {
     sariTimer.update(0, false);
+    sariThought.visible = false;
     const pFloor = smoothstep(39.7, 41.0, t);
     const pFrame = smoothstep(41.0, 42.1, t);
     const pRoof = smoothstep(42.0, 42.9, t);
     const pBench = smoothstep(42.7, 44.1, t);
     sariFacility.update(pFloor, pFrame, pRoof, pBench, goldenMix);
 
-    buSari.group.position.set(SARI_POS.x + 0.12, SARI_POS.y + pFloor * 0.09, SARI_POS.z);
+    buSari.group.position.set(lerp(SARI_POS.x + 0.72, SARI_POS.x + 0.14, smoothstep(39.6, 40.6, t)), SARI_POS.y + pFloor * 0.09, SARI_POS.z);
     buSari.group.rotation.y = -Math.PI * 0.5;
     setFaceIfChanged(buSari, "kaget");
     buSari.animate(t, "idle", 0.9);
     buSari.pivots.pelvis.position.y = 0.58;
     buSari.pivots.torso.rotation.set(0, 0, 0);
+    buSari.pivots.shoulderL.rotation.set(-0.32, 0, -0.14);
+    buSari.pivots.elbowL.rotation.set(-0.35, 0, 0);
     buSari.pivots.head.rotation.y = Math.sin(t * 2.2) * 0.12;
   }
 
@@ -549,19 +735,66 @@ function updateWorldAt(t) {
   cityBus.wheels.forEach((w) => { w.rotation.x = -busWheelSpin; });
 
   // --------------------------------------------------------------------------
-  // E. HERO 3 — BIMA OJOL -> INTERSECTION TRAFFIC LIGHT + 3 OBEDIENT CARS
+  // E. HERO 3 — BIMA RIDES OJOL SCOOTER -> STOPS TO CHECK GPS MAPS -> RED LIGHT!
   // --------------------------------------------------------------------------
-  bima.group.position.copy(BIMA_POS);
-  bima.group.rotation.y = BIMA_ROT_Y;
-  if (t < 52.0) {
+  const showMotor = t >= 47.8;
+  ojolMotor.group.visible = showMotor;
+
+  if (t < 49.85) {
+    const ride = smoothstep(48.1, 49.85, t);
+    const mz = lerp(-3.6, -12.15, ride);
+    const mx = lerp(-3.55, -3.9, ride);
+    ojolMotor.group.position.set(mx, 0.0, mz);
+    ojolMotor.group.rotation.y = Math.PI + 0.14 * (1 - ride);
+    const spin = (-3.6 - mz) / 0.28;
+    ojolMotor.wheels.forEach((w) => { w.rotation.x = spin; });
+
+    bima.group.position.set(mx, 0.34, mz + 0.28);
+    bima.group.rotation.y = ojolMotor.group.rotation.y;
+    setFaceIfChanged(bima, "senang");
+    bima.animate(t, "sit", 0.0);
+    bima.pivots.shoulderL.rotation.set(-1.12, 0.12, -0.15);
+    bima.pivots.elbowL.rotation.set(-0.22, 0, 0);
+    bima.pivots.shoulderR.rotation.set(-1.12, -0.12, 0.15);
+    bima.pivots.elbowR.rotation.set(-0.22, 0, 0);
+
+    bimaTimer.update(5, false);
+    bimaMapsPopup.visible = false;
+    bimaFacility.update(0, 0, 0, "red");
+  } else if (t < 52.05) {
+    // Scooter parked cleanly to Bima's right so Bima's face, Timer, GPS Maps Popup & "OJOL KILAT" box NEVER overlap!
+    ojolMotor.group.position.set(-3.72, 0.0, -12.45);
+    ojolMotor.group.rotation.y = Math.PI + 0.42;
+
+    const hop = smoothstep(49.85, 50.25, t);
+    bima.group.position.set(lerp(-4.55, BIMA_POS.x, hop), BIMA_POS.y, lerp(-12.2, BIMA_POS.z, hop));
+    bima.group.rotation.y = BIMA_ROT_Y;
     setFaceIfChanged(bima, "bingung");
-    bima.animate(t, "think", 0.3);
-    const rem = 5.0 - Math.max(0, t - 48.8) * (5.0 / 3.0);
-    bimaTimer.update(rem, t >= 48.6 && t < 51.95);
+    bima.animate(t, "idle", 0.2);
+    bima.pivots.pelvis.position.y = 0.58;
+    bima.pivots.shoulderR.rotation.set(-0.85, -0.2, 0.12);
+    bima.pivots.elbowR.rotation.set(-0.92, 0, 0);
+    bima.pivots.shoulderL.rotation.set(-0.65, 0.25, -0.15);
+    bima.pivots.elbowL.rotation.set(-0.75, 0, 0);
+    bima.pivots.head.rotation.x = 0.18;
+
+    const rem = 5.0 - Math.max(0, t - 49.9) * (5.0 / 2.05);
+    bimaTimer.group.position.set(BIMA_POS.x - 0.1, BIMA_POS.y + 2.38, BIMA_POS.z);
+    bimaTimer.update(rem, true);
+
+    bimaMapsPopup.visible = true;
+    bimaMapsPopup.position.set(BIMA_POS.x + 1.38, BIMA_POS.y + 2.02 + Math.sin(t * 4) * 0.03, BIMA_POS.z - 0.05);
     bimaFacility.update(0, 0, 0, "red");
   } else {
+    ojolMotor.group.position.set(-3.72, 0.0, -12.45);
+    ojolMotor.group.rotation.y = Math.PI + 0.42;
+
+    bima.group.position.copy(BIMA_POS);
+    bima.group.rotation.y = BIMA_ROT_Y;
     bimaTimer.update(0, false);
-    const pPed = smoothstep(52.0, 52.8, t);
+    bimaMapsPopup.visible = false;
+
+    const pPed = smoothstep(52.05, 52.85, t);
     const pBrk = smoothstep(52.5, 53.3, t);
     const pBox = smoothstep(53.0, 54.0, t);
     const sigState = t >= 72.2 ? "green" : "red";
@@ -575,7 +808,6 @@ function updateWorldAt(t) {
     bima.pivots.hipR.rotation.set(0, 0, 0);
     bima.pivots.kneeL.rotation.set(0, 0, 0);
     bima.pivots.kneeR.rotation.set(0, 0, 0);
-    // Keep smartphone held up slightly in right hand
     bima.pivots.shoulderR.rotation.set(-0.65, 0, 0.16);
     bima.pivots.elbowR.rotation.set(-0.85, 0, 0);
   }
@@ -649,26 +881,32 @@ function updateWorldAt(t) {
   }
 
   // --------------------------------------------------------------------------
-  // H. CINEMATIC 9:16 CAMERA CHOREOGRAPHY (All README.md Section 4 Methods)
+  // H. CINEMATIC 9:16 CAMERA CHOREOGRAPHY (Crystal-Clear Visual Storytelling!)
   // --------------------------------------------------------------------------
   if (t < 3.9) {
-    // 1. Follow Path Spline establishing tropical city avenue + foreground Blocky 3D runners!
+    // 1. Establishing Shot (0–3.9s): Direct foreground view of running crowd passing ALREADY-CONCRETED citizen lamp!
     const u = smoothstep(0.0, 3.9, t);
-    setCam(lerp(-1.2, -2.1, u), lerp(2.6, 2.1, u), lerp(26.2, 22.8, u), -4.5, 1.45, 10.5, 48);
+    setCam(lerp(0.8, 1.3, u), lerp(2.35, 2.05, u), lerp(24.8, 22.4, u), 5.3, 1.5, 17.6, 48);
   } else if (t < 7.0) {
-    // 2. Hero Look-At Zoom on "PERDA KOTA NO. 01: DILARANG DIAM > 5 DETIK!" (z=19.8, 100% clear text!)
+    // 2. Explaining the Rule & Danger (3.9–7.0s): Full PERDA 01 Sign w/ red siren + Panic Citizen w/ Timer 3..2..1 -> bolting!
     const u = smoothstep(3.9, 7.0, t);
-    setCam(lerp(-2.4, -3.45, u), lerp(2.28, 2.15, u), lerp(24.6, 23.0, u), -5.15, 2.08, 19.8, 42);
-  } else if (t < 11.2) {
-    // 3. Unobstructed Dolly Tracking Shot north of PERDA sign following coffee & briefcase runners!
-    const u = smoothstep(7.0, 11.2, t);
-    setCam(lerp(-2.4, -2.7, u), 1.68, lerp(16.2, 10.6, u), -6.5, 1.18, lerp(13.2, 7.6, u), 46);
+    setCam(lerp(-3.25, -3.55, u), lerp(2.22, 2.08, u), lerp(26.3, 25.5, u), -5.8, 1.78, 19.6, 48);
+  } else if (t < 10.85) {
+    // 3. "Makan Sambil Lari" (7.0–10.85s): Clear dolly tracking citizen eating upright Noodle/Bakso bowl past empty Warteg table!
+    const u = smoothstep(7.0, 10.85, t);
+    const ez = lerp(15.8, 10.2, u);
+    setCam(-3.55, 1.65, ez - 2.4, -6.7, 1.25, ez, 44);
+  } else if (t < 12.35) {
+    // 4a. "Ngopi Sambil Lari" (10.85–12.35s): Tracking office worker running with upright Hot Steaming Coffee + briefcase!
+    const u = smoothstep(10.85, 12.35, t);
+    const cz = lerp(18.6, 15.2, u);
+    setCam(3.2, 1.65, cz - 2.2, 6.05, 1.32, cz, 42);
   } else if (t < 14.6) {
-    // 4. Stepped Cut to 2 citizens chatting while jogging in place!
-    const u = smoothstep(11.2, 14.6, t);
-    setCam(lerp(1.3, 1.8, u), 1.58, lerp(15.6, 14.2, u), 6.2, 1.15, 13.8, 44);
+    // 4b. "Ngobrol Sambil Lari di Tempat" (12.35–14.6s): 2 Citizens jogging in place with Hot Coffee & Comic Chat Bubbles!
+    const u = smoothstep(12.35, 14.6, t);
+    setCam(lerp(1.4, 1.9, u), 1.68, lerp(15.6, 14.3, u), 6.2, 1.32, 13.8, 46);
   } else if (t < 21.85) {
-    // 5. Look-At Slow Zoom on Raka stopping to search pockets + Countdown 5..1 (full ring inside frame!)
+    // 5. Look-At Slow Zoom on Raka stopping to search pockets + Countdown 5..1
     const u = smoothstep(14.6, 21.85, t);
     setCam(lerp(-1.6, -2.55, u), lerp(1.95, 1.85, u), lerp(8.1, 6.75, u), RAKA_POS.x, 1.62, RAKA_POS.z, 44);
   } else if (t < 25.55) {
@@ -685,28 +923,33 @@ function updateWorldAt(t) {
     const u = smoothstep(29.75, 33.75, t);
     setCam(lerp(-1.85, -1.35, u), lerp(2.25, 2.15, u), lerp(8.4, 9.1, u), RAKA_POS.x + 0.42, 2.05, RAKA_POS.z, 46);
   } else if (t < 39.55) {
-    // 7a. Stepped Cut across the street to Bu Sari thinking + Timer 5..0 (full ring inside frame!)
+    // 7a. Bu Sari at "LAPAK SAYUR SEGAR" holding vegetable basket + "MASAK APA YA??" Thought Bubble + Timer 5..0!
     const u = smoothstep(33.75, 39.55, t);
-    setCam(lerp(1.5, 2.45, u), lerp(1.9, 1.82, u), lerp(1.6, 0.65, u), SARI_POS.x, 1.58, SARI_POS.z, 44);
+    setCam(lerp(1.4, 2.15, u), lerp(1.92, 1.85, u), lerp(1.8, 1.15, u), SARI_POS.x + 0.95, 1.65, SARI_POS.z - 0.15, 48);
   } else if (t < 44.5) {
     // 7b. Pan & Pull-Back as Ceramic Floor -> Blue Frame -> Roof -> Benches Build 1-per-1!
     const u = smoothstep(39.55, 44.5, t);
     setCam(lerp(1.9, -0.35, u), lerp(2.0, 2.35, u), lerp(2.8, 4.3, u), SARI_POS.x, 1.65, SARI_POS.z, 48);
   } else if (t < 48.45) {
-    // 7c. Clear Wide Front-Diagonal Shot: Full Halte Bu Sari + 2 Sitting Passengers (left) & Full City Bus "KORIDOR 01" (right)!
+    // 7c. Clear Wide Front-Diagonal Shot: Full Halte Bu Sari + 2 Sitting Passengers & Full City Bus "KORIDOR 01"!
     const u = smoothstep(44.5, 48.45, t);
     setCam(lerp(2.2, 1.4, u), lerp(2.85, 2.65, u), lerp(-11.2, -10.4, u), 3.75, 1.65, -1.6, 52);
-  } else if (t < 52.0) {
-    // 8a. Low-Angle Cut to Bima Ojol checking phone at intersection + Timer 5..0
-    const u = smoothstep(48.45, 52.0, t);
-    setCam(lerp(-2.2, -2.85, u), 1.75, lerp(-8.8, -9.3, u), BIMA_POS.x, 1.55, BIMA_POS.z, 44);
+  } else if (t < 49.9) {
+    // 8a-1. Bima ACTUALLY RIDING his Green Ojol Scooter ("OJOL KILAT") into the intersection!
+    const u = smoothstep(48.45, 49.9, t);
+    const mz = lerp(-4.5, -12.15, smoothstep(48.1, 49.85, t));
+    setCam(lerp(-1.2, -1.5, u), 1.75, mz - 3.4, -3.9, 1.15, mz, 46);
+  } else if (t < 52.05) {
+    // 8a-2. Clean Side-by-Side: Bima + Timer (left), GPS Maps Popup (top right), Parked Ojol Scooter "OJOL KILAT" (bottom right)!
+    const u = smoothstep(49.9, 52.05, t);
+    setCam(lerp(-3.8, -4.0, u), 1.78, lerp(-7.3, -7.6, u), BIMA_POS.x + 0.72, 1.62, BIMA_POS.z + 0.05, 48);
   } else if (t < 54.3) {
-    // 8b. Tilt-Up as Traffic Light Box snaps on top of Bima's green helmet & glows RED!
-    const u = smoothstep(52.0, 54.3, t);
+    // 8b. Tilt-Up as Traffic Light Box snaps on top of Bima's green helmet cleanly beside his Ojol Scooter!
+    const u = smoothstep(52.05, 54.3, t);
     const shake = t > 53.0 && t < 53.7 ? Math.sin(t * 50) * 0.03 : 0;
-    setCam(-2.2 + shake, lerp(1.75, 2.1, u), lerp(-8.6, -8.1, u), BIMA_POS.x, lerp(1.55, 1.82, u), BIMA_POS.z, 44);
+    setCam(-3.55 + shake, lerp(1.75, 2.02, u), lerp(-7.7, -7.3, u), BIMA_POS.x + 0.52, lerp(1.55, 1.78, u), BIMA_POS.z, 46);
   } else if (t < 56.65) {
-    // 8c. Elevated Intersection Pull-Back showing Bima Traffic Light + ALL 3 Cars neatly lined up at Zebra Cross!
+    // 8c. Elevated Intersection Pull-Back showing Bima Traffic Light + Ojol Scooter + ALL 3 Cars stopped at Zebra Cross!
     const u = smoothstep(54.3, 56.65, t);
     setCam(lerp(0.8, 2.9, u), lerp(3.4, 4.4, u), lerp(-2.2, 2.6, u), -2.8, 1.25, -8.6, 52);
   } else if (t < 61.15) {
@@ -727,7 +970,7 @@ function updateWorldAt(t) {
     const u = smoothstep(69.65, 77.7, t);
     setCam(lerp(3.8, -0.8, u), lerp(11.4, 7.4, u), lerp(-21.0, 16.5, u), 0, lerp(3.4, 2.2, u), lerp(-42.0, -14.0, u), 50);
   } else {
-    // 11. Finale 360° Golden Hour Orbit around Raka the Streetlight smiling wryly (full "JL. ANTIGABUT ->" sign + lamp glow visible!)
+    // 11. Finale 360° Golden Hour Orbit around Raka the Streetlight smiling wryly!
     const u = smoothstep(77.7, 83.2, t);
     const ang = lerp(-0.25, 0.58, u);
     const rad = lerp(4.75, 4.25, u);

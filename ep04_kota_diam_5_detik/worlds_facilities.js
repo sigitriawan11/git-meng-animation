@@ -875,3 +875,379 @@ export function createMiniLampFacility(lib, label = "JL. NGEBUT") {
   g.add(sign);
   return g;
 }
+
+// ============================================================================
+// 7. STORYTELLING PROPS FOR BEAT 1 ("MAKAN, NGOPI, NGOBROL SAMBIL LARI")
+// ============================================================================
+export function createFoodBowlProp3D() {
+  const g = new THREE.Group();
+  // Classic Indonesian Ayam Jago white ceramic bowl with red rim
+  const bowlMat = new THREE.MeshStandardMaterial({ color: 0xf8fafc, roughness: 0.28 });
+  const redRimMat = new THREE.MeshStandardMaterial({ color: 0xdc2626, roughness: 0.35 });
+  const bowl = new THREE.Mesh(new THREE.CylinderGeometry(0.165, 0.095, 0.14, 16), bowlMat);
+  bowl.castShadow = true;
+  g.add(bowl);
+  const rim = new THREE.Mesh(new THREE.TorusGeometry(0.162, 0.012, 8, 20), redRimMat);
+  rim.rotation.x = Math.PI / 2;
+  rim.position.y = 0.068;
+  g.add(rim);
+
+  // Golden noodles, broth, 2 meatballs (bakso) & green scallion bits
+  const noodle = new THREE.Mesh(
+    new THREE.CylinderGeometry(0.15, 0.14, 0.03, 14),
+    new THREE.MeshStandardMaterial({ color: 0xf59e0b, roughness: 0.55 })
+  );
+  noodle.position.y = 0.05;
+  g.add(noodle);
+  const baksoMat = new THREE.MeshStandardMaterial({ color: 0x8b6b56, roughness: 0.5 });
+  for (const [bx, bz] of [[-0.045, 0.02], [0.05, -0.025]]) {
+    const b = new THREE.Mesh(new THREE.SphereGeometry(0.038, 10, 10), baksoMat);
+    b.position.set(bx, 0.075, bz);
+    g.add(b);
+  }
+  // Wooden chopsticks sticking out
+  const woodMat = new THREE.MeshStandardMaterial({ color: 0xd4a373, roughness: 0.65 });
+  for (const ox of [-0.015, 0.02]) {
+    const stick = new THREE.Mesh(new THREE.CylinderGeometry(0.006, 0.008, 0.34, 6), woodMat);
+    stick.position.set(0.05 + ox, 0.14, 0.02);
+    stick.rotation.z = -0.42;
+    g.add(stick);
+  }
+  return g;
+}
+
+export function createHotCoffeeProp3D() {
+  const g = new THREE.Group();
+  const mugMat = new THREE.MeshStandardMaterial({ color: 0xf8fafc, roughness: 0.26 });
+  const sleeveMat = new THREE.MeshStandardMaterial({ color: 0x92400e, roughness: 0.72 });
+  const cup = new THREE.Mesh(new THREE.CylinderGeometry(0.085, 0.068, 0.19, 14), mugMat);
+  cup.castShadow = true;
+  g.add(cup);
+  const sleeve = new THREE.Mesh(new THREE.CylinderGeometry(0.083, 0.075, 0.085, 14), sleeveMat);
+  g.add(sleeve);
+  const lid = new THREE.Mesh(new THREE.CylinderGeometry(0.092, 0.09, 0.032, 14), new THREE.MeshStandardMaterial({ color: 0x1e293b, roughness: 0.45 }));
+  lid.position.y = 0.105;
+  g.add(lid);
+  // Crisp white stylized hot coffee steam puffs rising above lid!
+  const steamMat = new THREE.MeshBasicMaterial({ color: 0xffffff, transparent: true, opacity: 0.82 });
+  const puffs = [];
+  for (let i = 0; i < 3; i++) {
+    const p = new THREE.Mesh(new THREE.SphereGeometry(0.032 + i * 0.008, 8, 8), steamMat);
+    p.position.set((i - 1) * 0.022, 0.17 + i * 0.075, 0);
+    g.add(p);
+    puffs.push(p);
+  }
+  g.userData.puffs = puffs;
+  return g;
+}
+
+export function createChatBubble3D(text = "LARI TERUS!", bg = "#ffffff", textColor = "#0f172a") {
+  const c = document.createElement("canvas");
+  c.width = 512;
+  c.height = 192;
+  const ctx = c.getContext("2d");
+  ctx.fillStyle = bg;
+  ctx.strokeStyle = "#0f172a";
+  ctx.lineWidth = 10;
+  ctx.beginPath();
+  ctx.roundRect(16, 16, 480, 128, 36);
+  ctx.fill();
+  ctx.stroke();
+  // Pointer tail
+  ctx.beginPath();
+  ctx.moveTo(220, 144);
+  ctx.lineTo(256, 184);
+  ctx.lineTo(292, 144);
+  ctx.closePath();
+  ctx.fill();
+  ctx.stroke();
+  ctx.fillStyle = textColor;
+  ctx.font = '800 50px "Poppins", sans-serif';
+  ctx.textAlign = "center";
+  ctx.textBaseline = "middle";
+  ctx.fillText(text, 256, 82);
+  const tex = new THREE.CanvasTexture(c);
+  tex.colorSpace = THREE.SRGBColorSpace;
+  const sp = new THREE.Sprite(new THREE.SpriteMaterial({ map: tex, transparent: true, depthWrite: false }));
+  sp.scale.set(1.18, 0.44, 1);
+  return sp;
+}
+
+// ============================================================================
+// 8. BU SARI MARKET SHOPPING BASKET & "MASAK APA YA?" THOUGHT BUBBLE
+// ============================================================================
+export function createShoppingBagProp3D() {
+  const g = new THREE.Group();
+  // Woven market basket filled with fresh carrots, green onions & cabbage!
+  const basketMat = new THREE.MeshStandardMaterial({ color: 0xb45309, roughness: 0.82 });
+  const body = new THREE.Mesh(new RoundedBoxGeometry(0.28, 0.24, 0.22, 3, 0.03), basketMat);
+  body.castShadow = true;
+  g.add(body);
+  const handle = new THREE.Mesh(new THREE.TorusGeometry(0.11, 0.016, 8, 16, Math.PI), basketMat);
+  handle.position.y = 0.12;
+  g.add(handle);
+  // Green scallions sticking out
+  const greenMat = new THREE.MeshStandardMaterial({ color: 0x22c55e, roughness: 0.5 });
+  for (const [gx, rz] of [[-0.06, 0.18], [-0.02, 0.05], [0.02, -0.1]]) {
+    const stalk = new THREE.Mesh(new THREE.CylinderGeometry(0.014, 0.018, 0.26, 8), greenMat);
+    stalk.position.set(gx, 0.16, 0.02);
+    stalk.rotation.z = rz;
+    g.add(stalk);
+  }
+  // Orange carrots & red tomato poking out of basket
+  const carrot = new THREE.Mesh(new THREE.ConeGeometry(0.032, 0.18, 8), new THREE.MeshStandardMaterial({ color: 0xf97316, roughness: 0.5 }));
+  carrot.position.set(0.075, 0.16, -0.02);
+  carrot.rotation.z = -0.35;
+  g.add(carrot);
+  const tomato = new THREE.Mesh(new THREE.SphereGeometry(0.045, 10, 10), new THREE.MeshStandardMaterial({ color: 0xef4444, roughness: 0.4 }));
+  tomato.position.set(-0.08, 0.13, -0.03);
+  g.add(tomato);
+  return g;
+}
+
+export function createThoughtBubble3D() {
+  const c = document.createElement("canvas");
+  c.width = 640;
+  c.height = 360;
+  const ctx = c.getContext("2d");
+  // Fluffy comic thought cloud
+  ctx.fillStyle = "#ffffff";
+  ctx.strokeStyle = "#1e293b";
+  ctx.lineWidth = 10;
+  ctx.beginPath();
+  ctx.roundRect(24, 20, 592, 236, 64);
+  ctx.fill();
+  ctx.stroke();
+  // Little thought trail bubbles
+  for (const [bx, by, br] of [[150, 290, 22], [110, 330, 13]]) {
+    ctx.beginPath();
+    ctx.arc(bx, by, br, 0, Math.PI * 2);
+    ctx.fill();
+    ctx.stroke();
+  }
+  ctx.textAlign = "center";
+  ctx.textBaseline = "middle";
+  ctx.fillStyle = "#0f172a";
+  ctx.font = '800 50px "Poppins", sans-serif';
+  ctx.fillText("MASAK APA YA??", 320, 96);
+  ctx.fillStyle = "#ea580c";
+  ctx.font = '800 31px "Poppins", sans-serif';
+  ctx.fillText("SAYUR SOP • AYAM • BALADO?", 320, 176);
+
+  const tex = new THREE.CanvasTexture(c);
+  tex.colorSpace = THREE.SRGBColorSpace;
+  const sp = new THREE.Sprite(new THREE.SpriteMaterial({ map: tex, transparent: true, depthWrite: false }));
+  sp.scale.set(1.5, 0.84, 1);
+  return sp;
+}
+
+// ============================================================================
+// 9. REALISTIC 3D OJOL SCOOTER (MOTOR MATIC OJOL) + 3D GPS MAPS POP-UP HOLOGRAM
+// ============================================================================
+export function createOjolMotor3D(lib) {
+  const moto = new THREE.Group();
+  moto.name = "OjolMotor3D";
+
+  const greenBody = new THREE.MeshPhysicalMaterial({ color: 0x16a34a, roughness: 0.22, metalness: 0.18, clearcoat: 0.85 });
+  const darkBody = new THREE.MeshPhysicalMaterial({ color: 0x18181b, roughness: 0.35, clearcoat: 0.5 });
+  const seatMat = new THREE.MeshStandardMaterial({ color: 0x27272a, roughness: 0.82 });
+  const chromeMat = new THREE.MeshStandardMaterial({ color: 0xe2e8f0, roughness: 0.2, metalness: 0.9 });
+
+  // Grounded wheels (radius 0.28, front at z=+0.66, rear at z=-0.64 -> faces +Z!)
+  const wheels = [];
+  const tireMat = new THREE.MeshStandardMaterial({ color: 0x111216, roughness: 0.88 });
+  for (const wz of [0.68, -0.66]) {
+    const wg = new THREE.Group();
+    wg.position.set(0, 0.28, wz);
+    const tire = new THREE.Mesh(new THREE.CylinderGeometry(0.28, 0.28, 0.14, 18), tireMat);
+    tire.rotation.z = Math.PI / 2;
+    tire.castShadow = true;
+    wg.add(tire);
+    const rim = new THREE.Mesh(new THREE.CylinderGeometry(0.16, 0.16, 0.155, 10), chromeMat);
+    rim.rotation.z = Math.PI / 2;
+    wg.add(rim);
+    moto.add(wg);
+    wheels.push(wg);
+  }
+
+  // Footboard deck & rear engine/body fairing
+  const footboard = new THREE.Mesh(new RoundedBoxGeometry(0.46, 0.12, 0.68, 3, 0.03), darkBody);
+  footboard.position.set(0, 0.32, 0.06);
+  footboard.castShadow = true;
+  moto.add(footboard);
+
+  const rearBody = new THREE.Mesh(new RoundedBoxGeometry(0.48, 0.42, 0.95, 4, 0.08), greenBody);
+  rearBody.position.set(0, 0.58, -0.42);
+  rearBody.castShadow = true;
+  moto.add(rearBody);
+
+  // Cushioned scooter seat
+  const seat = new THREE.Mesh(new RoundedBoxGeometry(0.42, 0.14, 0.78, 3, 0.05), seatMat);
+  seat.position.set(0, 0.83, -0.34);
+  moto.add(seat);
+
+  // Front shield & steering column
+  const frontShield = new THREE.Mesh(new RoundedBoxGeometry(0.48, 0.64, 0.28, 4, 0.07), greenBody);
+  frontShield.position.set(0, 0.68, 0.52);
+  frontShield.rotation.x = -0.22;
+  frontShield.castShadow = true;
+  moto.add(frontShield);
+
+  // Front Headlight LED
+  const headLamp = new THREE.Mesh(
+    new RoundedBoxGeometry(0.24, 0.14, 0.08, 2, 0.02),
+    new THREE.MeshStandardMaterial({ color: 0xffffff, emissive: 0xfff5c0, emissiveIntensity: 2.5 })
+  );
+  headLamp.position.set(0, 0.82, 0.66);
+  moto.add(headLamp);
+
+  // Handlebars, Grips, Mirrors & Phone Holder Mount!
+  const handleBar = new THREE.Mesh(new THREE.CylinderGeometry(0.025, 0.025, 0.76, 10), chromeMat);
+  handleBar.rotation.z = Math.PI / 2;
+  handleBar.position.set(0, 1.06, 0.44);
+  moto.add(handleBar);
+  for (const sx of [-0.36, 0.36]) {
+    const grip = new THREE.Mesh(new THREE.CylinderGeometry(0.032, 0.032, 0.16, 10), darkBody);
+    grip.rotation.z = Math.PI / 2;
+    grip.position.set(sx, 1.06, 0.44);
+    moto.add(grip);
+    // Rearview mirror
+    const stem = new THREE.Mesh(new THREE.CylinderGeometry(0.01, 0.01, 0.22, 6), chromeMat);
+    stem.position.set(sx * 0.68, 1.18, 0.44);
+    stem.rotation.z = sx > 0 ? -0.25 : 0.25;
+    moto.add(stem);
+    const mir = new THREE.Mesh(new RoundedBoxGeometry(0.14, 0.08, 0.03, 2, 0.01), darkBody);
+    mir.position.set(sx * 0.82, 1.29, 0.44);
+    moto.add(mir);
+  }
+  // Smartphone mounted in handlebar GPS holder!
+  const holderPhone = new THREE.Mesh(
+    new RoundedBoxGeometry(0.14, 0.24, 0.03, 2, 0.01),
+    new THREE.MeshStandardMaterial({ color: 0x38bdf8, emissive: 0x0ea5e9, emissiveIntensity: 0.9 })
+  );
+  holderPhone.position.set(0, 1.18, 0.42);
+  holderPhone.rotation.x = -0.35;
+  moto.add(holderPhone);
+
+  // Iconic Green Ojol Delivery Thermal Box ("OJOL KILAT") on Rear Rack!
+  const boxTex = makeSignTexture([
+    { text: "OJOL KILAT", size: 54, color: "#fde047", y: 0.38 },
+    { text: "ANTAR CEPAT", size: 32, color: "#ffffff", y: 0.74 },
+  ], { bg: "#15803d", border: "#ffffff", w: 512, h: 320 });
+  const boxSideMat = new THREE.MeshStandardMaterial({ map: boxTex, roughness: 0.38 });
+  const deliveryBox = new THREE.Mesh(
+    new THREE.BoxGeometry(0.54, 0.48, 0.54),
+    [boxSideMat, boxSideMat, greenBody, darkBody, boxSideMat, boxSideMat]
+  );
+  deliveryBox.position.set(0, 1.14, -0.78);
+  deliveryBox.castShadow = true;
+  moto.add(deliveryBox);
+
+  // Chrome Exhaust Pipe
+  const exhaust = new THREE.Mesh(new THREE.CylinderGeometry(0.055, 0.065, 0.65, 10), chromeMat);
+  exhaust.rotation.x = Math.PI / 2 - 0.14;
+  exhaust.position.set(0.28, 0.34, -0.58);
+  moto.add(exhaust);
+
+  return { group: moto, wheels };
+}
+
+export function createMapsHologram3D() {
+  const c = document.createElement("canvas");
+  c.width = 512;
+  c.height = 640;
+  const ctx = c.getContext("2d");
+
+  // Smartphone / Floating GPS Maps Card frame
+  ctx.fillStyle = "#0f172a";
+  ctx.beginPath();
+  ctx.roundRect(14, 14, 484, 612, 42);
+  ctx.fill();
+  ctx.strokeStyle = "#38bdf8";
+  ctx.lineWidth = 10;
+  ctx.stroke();
+
+  // Map cream/mint city background
+  ctx.save();
+  ctx.beginPath();
+  ctx.roundRect(30, 86, 452, 444, 22);
+  ctx.clip();
+  ctx.fillStyle = "#e8f0e4";
+  ctx.fillRect(30, 86, 452, 444);
+
+  // City blocks
+  ctx.fillStyle = "#d5e0d0";
+  for (const [bx, by, bw, bh] of [
+    [48, 108, 120, 96], [206, 108, 130, 96], [364, 108, 104, 96],
+    [48, 240, 120, 118], [206, 240, 130, 118], [364, 240, 104, 118],
+    [48, 396, 120, 112], [206, 396, 262, 112],
+  ]) {
+    ctx.fillRect(bx, by, bw, bh);
+  }
+  // White roads grid
+  ctx.strokeStyle = "#ffffff";
+  ctx.lineWidth = 24;
+  ctx.beginPath();
+  ctx.moveTo(186, 86); ctx.lineTo(186, 530);
+  ctx.moveTo(348, 86); ctx.lineTo(348, 530);
+  ctx.moveTo(30, 220); ctx.lineTo(482, 220);
+  ctx.moveTo(30, 376); ctx.lineTo(482, 376);
+  ctx.stroke();
+
+  // Confusing Winding Blue GPS Route Line!
+  ctx.strokeStyle = "#2563eb";
+  ctx.lineWidth = 16;
+  ctx.lineCap = "round";
+  ctx.lineJoin = "round";
+  ctx.beginPath();
+  ctx.moveTo(186, 495);
+  ctx.lineTo(186, 376);
+  ctx.lineTo(348, 376);
+  ctx.lineTo(348, 220);
+  ctx.lineTo(186, 220);
+  ctx.lineTo(186, 152);
+  ctx.lineTo(295, 152);
+  ctx.stroke();
+
+  // Blue Driver Dot (Bima) at bottom
+  ctx.fillStyle = "#2563eb";
+  ctx.strokeStyle = "#ffffff";
+  ctx.lineWidth = 6;
+  ctx.beginPath();
+  ctx.arc(186, 490, 18, 0, Math.PI * 2);
+  ctx.fill();
+  ctx.stroke();
+
+  // Red Destination Pin ("?")
+  ctx.fillStyle = "#dc2626";
+  ctx.beginPath();
+  ctx.arc(295, 146, 28, 0, Math.PI * 2);
+  ctx.fill();
+  ctx.fillStyle = "#ffffff";
+  ctx.font = '800 32px "Poppins", sans-serif';
+  ctx.textAlign = "center";
+  ctx.textBaseline = "middle";
+  ctx.fillText("?", 295, 148);
+  ctx.restore();
+
+  // Header & Footer labels
+  ctx.fillStyle = "#fde047";
+  ctx.font = '800 34px "Poppins", sans-serif';
+  ctx.textAlign = "center";
+  ctx.fillText("GPS MAPS • TITIK ANTAR?", 256, 60);
+
+  ctx.fillStyle = "#22c55e";
+  ctx.beginPath();
+  ctx.roundRect(54, 546, 404, 58, 16);
+  ctx.fill();
+  ctx.fillStyle = "#ffffff";
+  ctx.font = '800 30px "Poppins", sans-serif';
+  ctx.fillText("BELOK KIRI? KANAN? MUTER?", 256, 585);
+
+  const tex = new THREE.CanvasTexture(c);
+  tex.colorSpace = THREE.SRGBColorSpace;
+  const sp = new THREE.Sprite(new THREE.SpriteMaterial({ map: tex, transparent: true, depthWrite: false }));
+  sp.scale.set(1.12, 1.4, 1);
+  return sp;
+}
+
