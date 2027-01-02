@@ -1,159 +1,374 @@
 1
-00:00:00,310 --> 00:00:06,310
-[Pak Wijaya] Lihat sendiri di layar! Empat tahun saya gaji, ternyata cuma maling receh! Keluar dari rumah ini sekarang!
+00:00:00,320 --> 00:00:01,550
+[Pak Wijaya] Lihat sendiri di layar!
+Look at the screen!
 
 2
-00:00:06,725 --> 00:00:13,255
-Di depan dua ratus tamu ulang tahun pernikahannya, Pak Wijaya mempermalukan sopir pribadinya.
+00:00:01,900 --> 00:00:03,265
+[Pak Wijaya] Empat tahun saya gaji,
+Four years I paid you,
 
 3
-00:00:13,645 --> 00:00:16,265
-Anehnya, Bagas tidak menangis.
+00:00:03,280 --> 00:00:04,945
+[Pak Wijaya] ternyata cuma maling receh!
+just a petty thief!
 
 4
-00:00:16,725 --> 00:00:21,285
-Ia hanya menaruh sebuah amplop cokelat tebal di meja, menunduk hormat.
+00:00:04,960 --> 00:00:06,290
+[Pak Wijaya] Keluar dari rumah ini sekarang!
+Get out of my house now!
 
 5
-00:00:22,360 --> 00:00:25,480
-[Bagas] Baik, Pak. Tolong dibuka setelah saya keluar pagar.
+00:00:06,735 --> 00:00:08,400
+Di depan dua ratus tamu
+In front of two hundred guests
 
 6
-00:00:25,955 --> 00:00:27,515
-Semua tamu menertawakannya.
+00:00:08,415 --> 00:00:10,590
+ulang tahun pernikahannya,
+at his anniversary,
 
 7
-00:00:28,155 --> 00:00:29,195
-Mereka tidak tahu...
+00:00:10,605 --> 00:00:13,235
+Pak Wijaya mempermalukan sopir pribadinya.
+Mr. Wijaya humiliated his driver.
 
 8
-00:00:29,735 --> 00:00:34,055
-sepuluh menit lagi, yang kehilangan segalanya bukan Bagas.
+00:00:13,655 --> 00:00:16,245
+Anehnya, Bagas tidak menangis.
+Strangely, Bagas didn't cry.
 
 9
-00:00:35,525 --> 00:00:37,405
-Kita mundur empat tahun ke belakang.
+00:00:16,735 --> 00:00:17,580
+Ia hanya menaruh
+He simply placed
 
 10
-00:00:37,435 --> 00:00:45,035
-Sejak istri pertama Pak Wijaya meninggal, Bagas adalah satu-satunya orang di rumah ini yang tak pernah berhenti bekerja.
+00:00:17,595 --> 00:00:19,040
+sebuah amplop cokelat tebal
+a thick brown envelope
 
 11
-00:00:45,705 --> 00:00:50,825
-Setiap pagi, sebelum mesin dinyalakan, ia selalu jongkok mengecek rem mobil.
+00:00:19,055 --> 00:00:21,265
+di meja, menunduk hormat.
+on the table, bowing respectfully.
 
 12
-00:00:51,385 --> 00:00:54,845
-Bahkan saat hujan deras, dan gajinya dipotong tanpa alasan.
+00:00:22,370 --> 00:00:24,155
+[Bagas] Baik, Pak. Tolong dibuka
+Alright, sir. Please open it
 
 13
-00:00:55,325 --> 00:00:59,865
-Tapi setahun terakhir, Pak Wijaya memasang kamera tersembunyi di mobilnya.
+00:00:24,170 --> 00:00:25,460
+[Bagas] setelah saya keluar pagar.
+after I leave the gate.
 
 14
-00:01:00,325 --> 00:01:04,375
-Dan rekaman itu menangkap hal yang sama... berulang kali.
+00:00:25,965 --> 00:00:27,495
+Semua tamu menertawakannya.
+Every guest laughed at him.
 
 15
-00:01:04,405 --> 00:01:07,935
-Lima ribu... sepuluh ribu...
+00:00:28,165 --> 00:00:29,175
+Mereka tidak tahu...
+They had no idea...
 
 16
-00:01:07,965 --> 00:01:12,405
-selalu diambil tepat setelah mobil selesai dipakai istri barunya, Bu Clara.
+00:00:29,745 --> 00:00:30,875
+sepuluh menit lagi,
+in ten minutes,
 
 17
-00:01:13,105 --> 00:01:15,825
-Bagi Pak Wijaya, itu bukti Bagas serakah.
+00:00:31,285 --> 00:00:34,035
+yang kehilangan segalanya bukan Bagas.
+the one losing everything isn't Bagas.
 
 18
-00:01:17,315 --> 00:01:19,355
-Sepuluh menit sebelum pesta dimulai,
+00:00:35,535 --> 00:00:37,430
+Kita mundur empat tahun ke belakang.
+Let's rewind four years back.
 
 19
-00:01:19,815 --> 00:01:22,095
-Bagas merapikan laci kecil di pos sopirnya.
+00:00:37,445 --> 00:00:40,020
+Sejak istri pertama Pak Wijaya meninggal,
+Since Mr. Wijaya's first wife passed away,
 
 20
-00:01:22,745 --> 00:01:25,245
-Uang receh itu tidak pernah ia belanjakan.
+00:00:40,035 --> 00:00:42,018
+Bagas adalah satu-satunya orang
+Bagas was the only one
 
 21
-00:01:25,865 --> 00:01:30,405
-Setiap lembarnya adalah uang kembalian bengkel liar dan apotek gelap—
+00:00:42,033 --> 00:00:42,758
+di rumah ini
+in this house
 
 22
-00:01:30,585 --> 00:01:32,755
-setiap kali mobil itu dibawa diam-diam.
+00:00:42,773 --> 00:00:45,015
+yang tak pernah berhenti bekerja.
+who never stopped working.
 
 23
-00:01:32,785 --> 00:01:35,405
-Diikat rapi bersama tanggal,
+00:00:45,715 --> 00:00:48,199
+Setiap pagi, sebelum mesin dinyalakan,
+Every morning, before starting the engine,
 
 24
-00:01:35,845 --> 00:01:38,425
-nota baut rem yang sengaja dilonggarkan,
+00:00:48,214 --> 00:00:50,805
+ia selalu jongkok mengecek rem mobil.
+he crouched down to check the brakes.
 
 25
-00:01:38,785 --> 00:01:40,865
-dan botol obat jantung Pak Wijaya.
+00:00:51,395 --> 00:00:52,711
+Bahkan saat hujan deras,
+Even in pouring rain,
 
 26
-00:01:41,505 --> 00:01:45,785
-Empat tahun ini, Bagas tidak sedang bekerja sebagai sopir biasa.
+00:00:52,726 --> 00:00:54,825
+dan gajinya dipotong tanpa alasan.
+with his pay cut without reason.
 
 27
-00:01:46,235 --> 00:01:50,895
-Ia sedang menjalankan wasiat rahasia... dari almarhumah istri pertama.
+00:00:55,335 --> 00:00:57,620
+Tapi setahun terakhir, Pak Wijaya
+But last year, Mr. Wijaya
 
 28
-00:01:52,925 --> 00:01:56,445
-[Pak Wijaya] Heh, paling cuma surat minta maaf... atau pengakuan maling!
+00:00:57,635 --> 00:00:59,845
+memasang kamera tersembunyi di mobilnya.
+installed a hidden camera inside.
 
 29
-00:01:56,995 --> 00:01:59,575
-Pak Wijaya merobek amplop itu dengan sombong.
+00:01:00,335 --> 00:01:02,120
+Dan rekaman itu menangkap
+And the footage caught
 
 30
-00:02:00,035 --> 00:02:01,595
-Tapi senyumnya langsung mati.
+00:01:02,135 --> 00:01:04,400
+hal yang sama... berulang kali.
+the same thing... over and over.
 
 31
-00:02:02,095 --> 00:02:05,205
-Isinya adalah akta asli rumah megah tempat pesta ini digelar—
+00:01:04,415 --> 00:01:07,960
+Lima ribu... sepuluh ribu...
+Five thousand... ten thousand...
 
 32
-00:02:05,235 --> 00:02:09,655
-lengkap dengan surat pencabutan hak waris yang baru disahkan pagi ini.
+00:01:07,975 --> 00:01:09,979
+selalu diambil tepat setelah mobil
+always taken right after the car
 
 33
-00:02:10,155 --> 00:02:13,435
-Di sebelahnya, gelas di tangan Bu Clara langsung bergetar.
+00:01:09,994 --> 00:01:12,385
+selesai dipakai istri barunya, Bu Clara.
+was used by his new wife, Clara.
 
 34
-00:02:14,045 --> 00:02:15,465
-Wajahnya pucat pasi.
+00:01:13,115 --> 00:01:14,105
+Bagi Pak Wijaya,
+To Mr. Wijaya,
 
 35
-00:02:16,425 --> 00:02:22,945
-[Bu Clara] Mas... kok dia bisa dapat dokumen asli dari brankas?! Padahal brankas itu baru dibuka kemarin sore!
+00:01:14,515 --> 00:01:15,805
+itu bukti Bagas serakah.
+it proved Bagas was greedy.
 
 36
-00:02:24,270 --> 00:02:25,550
-Aula pesta mendadak hening.
+00:01:17,325 --> 00:01:19,335
+Sepuluh menit sebelum pesta dimulai,
+Ten minutes before the party began,
 
 37
-00:02:26,290 --> 00:02:28,550
-Pak Wijaya membeku menatap mata istrinya.
+00:01:19,825 --> 00:01:21,139
+Bagas merapikan laci kecil
+Bagas tidied a small drawer
 
 38
-00:02:29,100 --> 00:02:32,560
-Karena kemarin sore... Pak Wijaya sedang dinas di luar kota.
+00:01:21,154 --> 00:01:22,075
+di pos sopirnya.
+in his guardroom.
 
 39
-00:02:33,080 --> 00:02:36,200
-Dan kunci brankas itu... cuma dipegang dua orang.
+00:01:22,755 --> 00:01:23,520
+Uang receh itu
+That spare change
 
 40
-00:02:36,640 --> 00:02:39,080
+00:01:23,535 --> 00:01:25,225
+tidak pernah ia belanjakan.
+was never once spent.
+
+41
+00:01:25,875 --> 00:01:28,361
+Setiap lembarnya adalah uang kembalian
+Every bill was change from
+
+42
+00:01:28,376 --> 00:01:30,385
+bengkel liar dan apotek gelap—
+shady garages and illicit pharmacies—
+
+43
+00:01:30,595 --> 00:01:32,780
+setiap kali mobil itu dibawa diam-diam.
+every time the car was taken secretly.
+
+44
+00:01:32,795 --> 00:01:35,385
+Diikat rapi bersama tanggal,
+Neatly tagged with dates,
+
+45
+00:01:35,855 --> 00:01:38,405
+nota baut rem yang sengaja dilonggarkan,
+receipts of intentionally loosened brake bolts,
+
+46
+00:01:38,795 --> 00:01:40,845
+dan botol obat jantung Pak Wijaya.
+and Mr. Wijaya's heart medication bottle.
+
+47
+00:01:41,515 --> 00:01:42,685
+Empat tahun ini,
+These four years,
+
+48
+00:01:43,055 --> 00:01:44,460
+Bagas tidak sedang bekerja
+Bagas wasn't working
+
+49
+00:01:44,475 --> 00:01:45,765
+sebagai sopir biasa.
+as an ordinary driver.
+
+50
+00:01:46,245 --> 00:01:48,410
+Ia sedang menjalankan wasiat rahasia...
+He was fulfilling a secret will...
+
+51
+00:01:48,425 --> 00:01:50,875
+dari almarhumah istri pertama.
+from the late first wife.
+
+52
+00:01:52,935 --> 00:01:54,869
+[Pak Wijaya] Heh, paling cuma surat minta maaf...
+Heh, probably just an apology letter...
+
+53
+00:01:54,884 --> 00:01:56,425
+[Pak Wijaya] atau pengakuan maling!
+or a thief's confession!
+
+54
+00:01:57,005 --> 00:01:58,630
+Pak Wijaya merobek amplop itu
+Mr. Wijaya tore that envelope
+
+55
+00:01:58,645 --> 00:01:59,555
+dengan sombong.
+with arrogance.
+
+56
+00:02:00,045 --> 00:02:01,575
+Tapi senyumnya langsung mati.
+But his smile instantly died.
+
+57
+00:02:02,105 --> 00:02:04,110
+Isinya adalah akta asli rumah megah
+Inside was the deed to this mansion
+
+58
+00:02:04,125 --> 00:02:05,230
+tempat pesta ini digelar—
+where the party is held—
+
+59
+00:02:05,245 --> 00:02:07,805
+lengkap dengan surat pencabutan hak waris
+complete with an inheritance revocation order
+
+60
+00:02:07,820 --> 00:02:09,635
+yang baru disahkan pagi ini.
+officially notarized just this morning.
+
+61
+00:02:10,165 --> 00:02:11,754
+Di sebelahnya, gelas di tangan
+Beside him, the glass in
+
+62
+00:02:11,769 --> 00:02:13,415
+Bu Clara langsung bergetar.
+Clara's hand began trembling.
+
+63
+00:02:14,055 --> 00:02:15,445
+Wajahnya pucat pasi.
+Her face turned deathly pale.
+
+64
+00:02:16,435 --> 00:02:18,220
+[Bu Clara] Mas... kok dia bisa dapat
+Honey... how did he get
+
+65
+00:02:18,235 --> 00:02:19,800
+[Bu Clara] dokumen asli dari brankas?!
+the original papers from the safe?!
+
+66
+00:02:19,815 --> 00:02:21,820
+[Bu Clara] Padahal brankas itu baru
+That safe was only
+
+67
+00:02:21,835 --> 00:02:22,925
+[Bu Clara] dibuka kemarin sore!
+opened yesterday afternoon!
+
+68
+00:02:24,280 --> 00:02:25,530
+Aula pesta mendadak hening.
+The ballroom fell dead silent.
+
+69
+00:02:26,300 --> 00:02:28,530
+Pak Wijaya membeku menatap mata istrinya.
+Mr. Wijaya froze, staring into her eyes.
+
+70
+00:02:29,110 --> 00:02:30,300
+Karena kemarin sore...
+Because yesterday afternoon...
+
+71
+00:02:30,530 --> 00:02:31,795
+Pak Wijaya sedang dinas
+Mr. Wijaya was on business
+
+72
+00:02:31,810 --> 00:02:32,540
+di luar kota.
+out of town.
+
+73
+00:02:33,090 --> 00:02:34,380
+Dan kunci brankas itu...
+And that safe's key...
+
+74
+00:02:34,870 --> 00:02:36,180
+cuma dipegang dua orang.
+was held by only two people.
+
+75
+00:02:36,650 --> 00:02:39,060
 Pak Wijaya... dan Bu Clara sendiri.
+Mr. Wijaya... and Clara herself.
