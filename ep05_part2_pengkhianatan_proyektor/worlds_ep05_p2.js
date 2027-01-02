@@ -172,14 +172,89 @@ export function buildBallroomP2World() {
   }
   grp.add(chand);
 
-  // 4. Raised Stage + Anniversary Banner + Giant Multi-Mode Part 2 Projector!
+  // 4. Raised Stage (Rich Dark Mahogany Wood Deck + Thin Gold Border Trim + Footlights & Stage Context!)
   const stage = new THREE.Mesh(new THREE.BoxGeometry(8.6, 0.56, 3.6), createCelMaterial("#361a24"));
   stage.position.set(0, 0.28, -5.2);
   addInkOutline(stage, 0.014);
   grp.add(stage);
-  const stageTrim = new THREE.Mesh(new THREE.BoxGeometry(8.7, 0.08, 3.7), goldMat);
-  stageTrim.position.set(0, 0.56, -5.2);
+  const stageTrim = new THREE.Mesh(new THREE.BoxGeometry(8.74, 0.07, 3.74), goldMat);
+  stageTrim.position.set(0, 0.525, -5.2);
   grp.add(stageTrim);
+
+  const stageDeckTex = makeTex(512, 512, (ctx, W, H) => {
+    ctx.fillStyle = "#2b131d";
+    ctx.fillRect(0, 0, W, H);
+    // Subtle mahogany woodgrain planks
+    const planks = 12;
+    for (let i = 0; i < planks; i++) {
+      const y = (i / planks) * H;
+      ctx.fillStyle = i % 2 === 0 ? "#321622" : "#261019";
+      ctx.fillRect(0, y, W, H / planks - 2);
+      ctx.fillStyle = "#1a0a11";
+      ctx.fillRect(0, y + H / planks - 2, W, 2);
+    }
+    // Elegant dark crimson & thin gold stage center carpet inlay
+    ctx.strokeStyle = "rgba(217, 169, 68, 0.55)";
+    ctx.lineWidth = 6;
+    ctx.strokeRect(24, 24, W - 48, H - 48);
+  }, 2, 1);
+  const stageDeck = new THREE.Mesh(
+    new THREE.BoxGeometry(8.52, 0.024, 3.52),
+    createCelMaterial(0xffffff, { map: stageDeckTex })
+  );
+  stageDeck.position.set(0, 0.564, -5.2);
+  grp.add(stageDeck);
+
+  // Subtle stage-edge footlights & anniversary floral pedestals (visible in high-angle top-down POV!)
+  for (const fx of [-1.55, -0.78, 0.78, 1.55]) {
+    const flHousing = new THREE.Mesh(new THREE.BoxGeometry(0.18, 0.05, 0.11), createCelMaterial("#1e1b24"));
+    flHousing.position.set(fx, 0.59, -3.50);
+    grp.add(flHousing);
+    const flGlow = new THREE.Mesh(new THREE.BoxGeometry(0.14, 0.03, 0.03), new THREE.MeshBasicMaterial({ color: 0xfde68a }));
+    flGlow.position.set(fx, 0.595, -3.56);
+    grp.add(flGlow);
+  }
+  // Stage-left gold standing microphone + stage-back floral pedestals + fallen glass for grounded story area
+  const micStand = new THREE.Group();
+  micStand.position.set(-1.12, 0.576, -4.52);
+  const micBase = new THREE.Mesh(new THREE.CylinderGeometry(0.13, 0.14, 0.03, 14), createCelMaterial("#1f2430"));
+  micBase.position.y = 0.015;
+  const micPole = new THREE.Mesh(new THREE.CylinderGeometry(0.014, 0.016, 1.38, 8), goldMat);
+  micPole.position.y = 0.70;
+  const micHead = new THREE.Mesh(new THREE.SphereGeometry(0.042, 10, 8), createCelMaterial("#cbd5e1"));
+  micHead.position.set(0, 1.40, 0.03);
+  micStand.add(micBase, micPole, micHead);
+  grp.add(micStand);
+
+  for (const sx of [-2.45, 2.45]) {
+    const ped = new THREE.Group();
+    ped.position.set(sx, 0.576, -5.45);
+    const col = new THREE.Mesh(new THREE.CylinderGeometry(0.16, 0.19, 0.68, 12), createCelMaterial("#efe8dc"));
+    col.position.y = 0.34;
+    const cap = new THREE.Mesh(new THREE.CylinderGeometry(0.21, 0.21, 0.05, 12), goldMat);
+    cap.position.y = 0.69;
+    const bouquet = new THREE.Mesh(new THREE.DodecahedronGeometry(0.24, 1), createCelMaterial("#991b1b"));
+    bouquet.position.y = 0.88;
+    const leafRing = new THREE.Mesh(new THREE.TorusGeometry(0.20, 0.055, 6, 12), createCelMaterial("#166534"));
+    leafRing.rotation.x = Math.PI / 2;
+    leafRing.position.y = 0.76;
+    ped.add(col, cap, leafRing, bouquet);
+    grp.add(ped);
+  }
+
+  // Fallen champagne flute on stage right (dropped during scandal!)
+  const fallenGlass = new THREE.Group();
+  fallenGlass.position.set(0.92, 0.61, -3.92);
+  fallenGlass.rotation.set(0, 0.65, Math.PI / 2);
+  const fgMat = new THREE.MeshBasicMaterial({ color: 0xe2e8f0, transparent: true, opacity: 0.72 });
+  const fgBowl = new THREE.Mesh(new THREE.CylinderGeometry(0.035, 0.018, 0.12, 10), fgMat);
+  fgBowl.position.y = 0.08;
+  const fgStem = new THREE.Mesh(new THREE.CylinderGeometry(0.008, 0.008, 0.10, 8), fgMat);
+  const fgBase = new THREE.Mesh(new THREE.CylinderGeometry(0.038, 0.038, 0.012, 10), fgMat);
+  fgBase.position.y = -0.05;
+  fallenGlass.add(fgBowl, fgStem, fgBase);
+  grp.add(fallenGlass);
+
 
   const bannerTex = makeTex(1024, 180, (ctx, W, H) => {
     ctx.fillStyle = "#5c1428";
@@ -241,7 +316,9 @@ export function buildBallroomP2World() {
       gChar.group.position.set(tx + Math.sin(ang) * 1.12, 0, tz + Math.cos(ang) * 1.12);
       gChar.group.lookAt(0, 0, -3.2);
       const ph = createSmartphone();
-      ph.rotation.set(0.2, 0, 0);
+      // Counter-rotate for upright vertical recording hold in raised hand!
+      ph.rotation.set(1.90, 0, -0.10);
+      ph.position.set(0.0, -0.02, 0.085);
       gChar.rightPropSocket.add(ph);
       gChar.setPose("sit_guest", 0);
       grp.add(gChar.group);
@@ -252,20 +329,46 @@ export function buildBallroomP2World() {
   // Dedicated 3-guest foreground reaction cluster ("Tamu berbisik percaya" -> "Ratusan ponsel terangkat, menatap penuh jijik!")
   const reactionTrio = [];
   const specs = [
-    { type: "guest_male",   pos: [-2.75, 0, 1.92], rotY: 0.24,  suitColor: "#263656", seed: 10.4 },
-    { type: "guest_female", pos: [-2.32, 0, 1.78], rotY: 0.08,  gownColor: "#1f6169", seed: 11.9 },
-    { type: "guest_male",   pos: [-1.88, 0, 1.95], rotY: -0.14, suitColor: "#3b2c44", seed: 13.3 },
+    { type: "guest_male",   pos: [-2.88, 0, 1.92], rotY: 0.18,  suitColor: "#263656", seed: 10.4 },
+    { type: "guest_female", pos: [-2.32, 0, 1.78], rotY: 0.04,  gownColor: "#1f6169", seed: 11.9 },
+    { type: "guest_male",   pos: [-1.76, 0, 1.94], rotY: -0.14, suitColor: "#3b2c44", seed: 13.3 },
   ];
   for (const sp of specs) {
     const ch = new CharacterCelDrama3D(sp.type, sp.suitColor ? { suitColor: sp.suitColor } : { gownColor: sp.gownColor });
     ch.group.position.set(...sp.pos);
     ch.group.rotation.y = sp.rotY;
     const ph = createSmartphone();
-    ph.rotation.set(0.18, 0, 0);
+    // Counter-rotate exact arm lift (-1.12 - 0.78 = -1.90 rad) so phone stands 100% UPRIGHT recording with bright camera light!
+    ph.rotation.set(1.90, 0, -0.06);
+    ph.position.set(0.0, -0.02, 0.105);
     ch.rightPropSocket.add(ph);
     grp.add(ch.group);
     reactionTrio.push({ char: ch, phone: ph, seed: sp.seed });
   }
+
+  // Solitary dramatic circular floor spotlight pool on dark mahogany stage for Pak Wijaya's top-down breakdown POV!
+  const spotTex = makeTex(512, 512, (ctx, W, H) => {
+    const g = ctx.createRadialGradient(W / 2, H / 2, 16, W / 2, H / 2, 240);
+    g.addColorStop(0, "rgba(255, 245, 214, 0.56)");
+    g.addColorStop(0.42, "rgba(253, 224, 138, 0.26)");
+    g.addColorStop(0.75, "rgba(147, 197, 253, 0.09)");
+    g.addColorStop(1, "rgba(0, 0, 0, 0)");
+    ctx.fillStyle = g;
+    ctx.fillRect(0, 0, W, H);
+  });
+  const sorrowSpotPool = new THREE.Mesh(
+    new THREE.PlaneGeometry(2.75, 2.75),
+    new THREE.MeshBasicMaterial({
+      map: spotTex,
+      transparent: true,
+      blending: THREE.AdditiveBlending,
+      depthWrite: false,
+    })
+  );
+  sorrowSpotPool.rotation.x = -Math.PI / 2;
+  sorrowSpotPool.position.set(0.0, 0.584, -3.95);
+  sorrowSpotPool.visible = false;
+  grp.add(sorrowSpotPool);
 
   // Scandal reaction comic speech bubbles ("PENGKHIANAT!", "PARAH BANGET!")
   const uproarBubbles = new THREE.Group();
@@ -318,6 +421,8 @@ export function buildBallroomP2World() {
     guests,
     reactionTrio,
     uproarBubbles,
+    sorrowSpotPool,
+    fallenGlass,
     setLightsOut,
   };
 }

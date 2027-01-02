@@ -1714,8 +1714,10 @@ export class CharacterCelDrama3D {
     this.head.rotation.set(0, 0, 0);
     this.leftShoulder.rotation.set(0.04, 0, -0.10);
     this.leftElbow.rotation.set(-0.16, 0, 0);
+    this.leftHand.rotation.set(0, 0, 0);
     this.rightShoulder.rotation.set(0.04, 0, 0.10);
     this.rightElbow.rotation.set(-0.16, 0, 0);
+    this.rightHand.rotation.set(0, 0, 0);
     this.leftHip.rotation.set(0, 0, 0);
     this.leftKnee.rotation.set(0, 0, 0);
     this.rightHip.rotation.set(0, 0, 0);
@@ -1927,14 +1929,33 @@ export class CharacterCelDrama3D {
         break;
       }
       case "slow_clap": {
-        // Rendra stepping forward clapping slowly & mockingly without any fear!
-        const clap = Math.pow(Math.abs(Math.sin(t * 3.4)), 2.2);
-        this.torso.rotation.set(-0.03, 0.06, 0);
-        this.head.rotation.set(0.02, -0.06, -0.06);
-        this.rightShoulder.rotation.set(-0.62, -0.36 + clap * 0.22, 0.18 - clap * 0.08);
-        this.rightElbow.rotation.set(-1.02, 0.34 - clap * 0.18, 0);
-        this.leftShoulder.rotation.set(-0.62, 0.36 - clap * 0.22, -0.18 + clap * 0.08);
-        this.leftElbow.rotation.set(-1.02, -0.34 + clap * 0.18, 0);
+        // True mocking slow clap: both palms brought HIGH & DEAD-CENTER in front of chest/tie (above subtitle!)
+        const period = 0.88;
+        const phase = (((t - 118.09) % period) + period) % period / period;
+        // Strike sharply at phase 0..0.22 (palms touching!), then open smoothly 0.22..0.85, swing fast back 0.85..1.0
+        let openAmt = 0;
+        if (phase < 0.22) {
+          openAmt = 0.0;
+        } else if (phase < 0.72) {
+          const p = (phase - 0.22) / 0.50;
+          openAmt = Math.sin(p * Math.PI * 0.5);
+        } else {
+          const p = (phase - 0.72) / 0.28;
+          openAmt = Math.cos(p * Math.PI * 0.5);
+        }
+        this.clapHitStrength = phase < 0.24 ? (1.0 - phase / 0.24) : 0.0;
+
+        this.torso.rotation.set(-0.02, 0.04, 0);
+        this.head.rotation.set(0.03, -0.05, -0.05);
+        // Shoulders lifted forward to bring elbows & hands right in front of upper chest!
+        this.rightShoulder.rotation.set(-0.82, 0, -0.06);
+        this.leftShoulder.rotation.set(-0.82, 0, 0.06);
+        // Negative Z on right elbow & positive Z on left elbow angles forearms INWARD to center x=0!
+        this.rightElbow.rotation.set(-1.26, 0, -0.74 + openAmt * 0.42);
+        this.leftElbow.rotation.set(-1.26, 0, 0.74 - openAmt * 0.42);
+        // Angle palms flat facing each other for unmistakable clapping silhouette!
+        this.rightHand.rotation.set(0.22, -0.85, 0.14);
+        this.leftHand.rotation.set(0.22, 0.85, -0.14);
         break;
       }
       case "hold_tablet_smug": {

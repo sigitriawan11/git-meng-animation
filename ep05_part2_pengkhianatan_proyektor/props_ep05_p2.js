@@ -1137,25 +1137,167 @@ export function createLegalDeedHandProp() {
 
 export function createSmartphone() {
   const grp = new THREE.Group();
-  const body = new THREE.Mesh(new THREE.BoxGeometry(0.075, 0.145, 0.012), createCelMaterial("#11131a"));
-  addInkOutline(body, 0.0022);
+  // High-contrast metallic graphite-slate upright smartphone body (100% visible against dark ballroom!)
+  const body = new THREE.Mesh(new THREE.BoxGeometry(0.098, 0.184, 0.016), createCelMaterial("#364156"));
+  addInkOutline(body, 0.0034);
   grp.add(body);
+
+  // Subtle silver bezel trim plate on back (+Z) so upright rectangular phone silhouette pops immediately!
+  const backPlate = new THREE.Mesh(
+    new THREE.PlaneGeometry(0.086, 0.172),
+    createCelMaterial("#475569")
+  );
+  backPlate.position.z = 0.0085;
+  grp.add(backPlate);
+
+  // Glowing live recording screen on -Z face (facing guest holding it)
+  const { tex: scrTex } = makeCanvasTex(256, 480, (ctx, W, H) => {
+    ctx.fillStyle = "#142234";
+    ctx.fillRect(0, 0, W, H);
+    ctx.fillStyle = "#ef4444";
+    ctx.beginPath(); ctx.arc(54, 48, 14, 0, Math.PI * 2); ctx.fill();
+    ctx.fillStyle = "#ffffff";
+    ctx.font = "800 30px monospace";
+    ctx.fillText("REC", 80, 58);
+    ctx.strokeStyle = "#38bdf8";
+    ctx.lineWidth = 4;
+    ctx.strokeRect(24, 96, W - 48, H - 180);
+  });
   const screen = new THREE.Mesh(
-    new THREE.PlaneGeometry(0.064, 0.128),
-    new THREE.MeshBasicMaterial({ color: 0xbae6fd })
+    new THREE.PlaneGeometry(0.084, 0.164),
+    new THREE.MeshBasicMaterial({ map: scrTex })
   );
-  screen.position.z = 0.007;
+  screen.position.z = -0.0088;
+  screen.rotation.y = Math.PI;
   grp.add(screen);
-  // Subtle flashing camera LED on back of phone
-  const flash = new THREE.Mesh(
-    new THREE.CircleGeometry(0.016, 10),
-    new THREE.MeshBasicMaterial({ color: 0xffffff, transparent: true, opacity: 0.9 })
+
+  // Crisp dark camera module island at upper-left of upright phone back (+Z face!)
+  const camIsland = new THREE.Mesh(
+    new THREE.BoxGeometry(0.048, 0.062, 0.007),
+    createCelMaterial("#111622")
   );
-  flash.position.set(0.018, 0.045, -0.008);
-  flash.rotation.y = Math.PI;
-  grp.add(flash);
-  grp.userData.flash = flash;
+  camIsland.position.set(-0.017, 0.052, 0.010);
+  addInkOutline(camIsland, 0.0020);
+  grp.add(camIsland);
+
+  // Dual glossy dark camera lenses
+  const lensRingMat = createCelMaterial("#090b10");
+  const lensGlassMat = new THREE.MeshBasicMaterial({ color: 0x38bdf8 });
+  for (const ly of [0.066, 0.038]) {
+    const lr = new THREE.Mesh(new THREE.CylinderGeometry(0.011, 0.011, 0.005, 14), lensRingMat);
+    lr.rotation.x = Math.PI * 0.5;
+    lr.position.set(-0.027, ly, 0.013);
+    grp.add(lr);
+    const lg = new THREE.Mesh(new THREE.CircleGeometry(0.006, 10), lensGlassMat);
+    lg.position.set(-0.027, ly, 0.0165);
+    grp.add(lg);
+  }
+
+  // CRISP BRIGHT CAMERA LED FLASH + BALANCED 4-POINT STARBURST + SOFT CAMERA LIGHT CONE!
+  const ledPos = new THREE.Vector3(-0.003, 0.052, 0.016);
+  const ledBulb = new THREE.Mesh(
+    new THREE.CircleGeometry(0.009, 12),
+    new THREE.MeshBasicMaterial({ color: 0xffffff })
+  );
+  ledBulb.position.copy(ledPos);
+  grp.add(ledBulb);
+
+  const { tex: flareTex } = makeCanvasTex(256, 256, (ctx, W, H) => {
+    const cx = W / 2, cy = H / 2;
+    const g = ctx.createRadialGradient(cx, cy, 4, cx, cy, 118);
+    g.addColorStop(0, "rgba(255, 255, 255, 1.0)");
+    g.addColorStop(0.24, "rgba(255, 252, 220, 0.88)");
+    g.addColorStop(0.55, "rgba(186, 230, 255, 0.30)");
+    g.addColorStop(1, "rgba(186, 230, 255, 0.0)");
+    ctx.fillStyle = g;
+    ctx.fillRect(0, 0, W, H);
+    ctx.fillStyle = "rgba(255, 255, 255, 0.95)";
+    ctx.beginPath();
+    ctx.moveTo(cx, 14); ctx.lineTo(cx + 10, cy - 10); ctx.lineTo(W - 14, cy);
+    ctx.lineTo(cx + 10, cy + 10); ctx.lineTo(cx, H - 14); ctx.lineTo(cx - 10, cy + 10);
+    ctx.lineTo(14, cy); ctx.lineTo(cx - 10, cy - 10); ctx.closePath();
+    ctx.fill();
+  });
+  const flashMat = new THREE.SpriteMaterial({
+    map: flareTex,
+    transparent: true,
+    opacity: 0.92,
+    blending: THREE.AdditiveBlending,
+    depthWrite: false,
+  });
+  const flashSprite = new THREE.Sprite(flashMat);
+  flashSprite.position.set(ledPos.x, ledPos.y, ledPos.z + 0.014);
+  flashSprite.scale.set(0.17, 0.17, 1);
+  grp.add(flashSprite);
+
+  const beamMat = new THREE.MeshBasicMaterial({
+    color: 0xfffbeb,
+    transparent: true,
+    opacity: 0.16,
+    side: THREE.DoubleSide,
+    depthWrite: false,
+    blending: THREE.AdditiveBlending,
+  });
+  const beam = new THREE.Mesh(new THREE.ConeGeometry(0.11, 0.36, 16, 1, true), beamMat);
+  beam.rotation.x = -Math.PI * 0.5;
+  beam.position.set(ledPos.x, ledPos.y, ledPos.z + 0.18);
+  grp.add(beam);
+
+  grp.userData.flash = flashSprite;
+  grp.userData.updateFlash = (t, seed = 0) => {
+    const spike = Math.pow(Math.max(0, Math.sin(t * 7.5 + seed)), 10);
+    const sz = 0.15 + spike * 0.12;
+    flashSprite.scale.set(sz, sz, 1);
+    flashMat.opacity = 0.78 + spike * 0.22;
+    beamMat.opacity = 0.13 + spike * 0.14;
+  };
   return grp;
+}
+
+/**
+ * Crisp anime clap impact burst ("PLOK!" radial shock lines) placed between Rendra's clapping palms!
+ */
+export function createClapImpactBurst() {
+  const { tex } = makeCanvasTex(512, 512, (ctx, W, H) => {
+    const cx = W / 2, cy = H / 2;
+    ctx.clearRect(0, 0, W, H);
+    // Bright crisp starburst shock rays
+    const rays = 10;
+    ctx.strokeStyle = "#fef08a";
+    ctx.lineCap = "round";
+    for (let i = 0; i < rays; i++) {
+      const ang = (i / rays) * Math.PI * 2 + 0.18;
+      const r0 = 78;
+      const r1 = i % 2 === 0 ? 185 : 145;
+      ctx.lineWidth = i % 2 === 0 ? 14 : 9;
+      ctx.beginPath();
+      ctx.moveTo(cx + Math.cos(ang) * r0, cy + Math.sin(ang) * r0);
+      ctx.lineTo(cx + Math.cos(ang) * r1, cy + Math.sin(ang) * r1);
+      ctx.stroke();
+    }
+    // Crisp white inner shock ring
+    ctx.strokeStyle = "rgba(255, 255, 255, 0.92)";
+    ctx.lineWidth = 8;
+    ctx.beginPath();
+    ctx.arc(cx, cy, 58, 0, Math.PI * 2);
+    ctx.stroke();
+    // Subtle anime SFX tag "PLOK!" above impact
+    ctx.font = "800 54px Poppins, sans-serif";
+    ctx.textAlign = "center";
+    ctx.strokeStyle = "#0b0c12";
+    ctx.lineWidth = 12;
+    ctx.strokeText("PLOK!", cx, 78);
+    ctx.fillStyle = "#fde047";
+    ctx.fillText("PLOK!", cx, 78);
+  });
+  const sp = new THREE.Sprite(new THREE.SpriteMaterial({
+    map: tex,
+    transparent: true,
+    opacity: 0,
+    depthWrite: false,
+  }));
+  sp.scale.set(0.36, 0.36, 1);
+  return sp;
 }
 
 export function createFlashlight() {

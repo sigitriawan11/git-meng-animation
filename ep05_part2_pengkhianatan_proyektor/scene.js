@@ -16,6 +16,7 @@ import {
   createGoldLocketInsert,
   createFlashlight,
   createWrench,
+  createClapImpactBurst,
 } from "./props_ep05_p2.js";
 import {
   buildBallroomP2World,
@@ -128,6 +129,11 @@ rendraTabletProp.position.set(0.02, -0.02, 0.08);
 rendraTabletProp.rotation.set(-0.22, 0.14, 0.04);
 rendra.rightPropSocket.add(rendraTabletProp);
 
+const clapBurstProp = createClapImpactBurst();
+clapBurstProp.position.set(0.0, 0.34, 0.42);
+clapBurstProp.visible = false;
+rendra.torso.add(clapBurstProp);
+
 const flashlightProp = createFlashlight();
 flashlightProp.position.set(0, -0.01, 0.05);
 bagas.rightPropSocket.add(flashlightProp);
@@ -169,10 +175,13 @@ function resetVisibility() {
   bagas.group.visible = false;
   deedHandProp.visible = false;
   rendraTabletProp.visible = false;
+  clapBurstProp.visible = false;
   flashlightProp.visible = false;
   wrenchProp.visible = false;
   handLocketProp.visible = false;
   wBallroom.uproarBubbles.visible = false;
+  wBallroom.sorrowSpotPool.visible = false;
+  wBallroom.fallenGlass.visible = false;
   for (const rt of wBallroom.reactionTrio) rt.char.group.visible = false;
   wMacro.pillSwap.visible = false;
   wMacro.medicalTablet.visible = false;
@@ -459,9 +468,13 @@ function updateScene(t) {
 
     for (const g of wBallroom.guests) {
       g.char.setPose(isUproar ? "sit_guest_phone" : "sit_guest", t);
+      if (isUproar) {
+        g.char.rightShoulder.rotation.set(-1.12, -0.06, 0.14);
+        g.char.rightElbow.rotation.set(-0.78, 0, 0);
+        if (g.phone.userData.updateFlash) g.phone.userData.updateFlash(t, g.seed);
+      }
       g.char.setExpression(isUproar ? "disgust_glare" : "shock_freeze");
       g.phone.visible = isUproar;
-      if (g.phone.userData.flash) g.phone.userData.flash.visible = isUproar && Math.sin(t * 18 + g.seed) > 0.65;
       g.char.applyLife(t, { isSpeaking: false, seed: g.seed });
     }
 
@@ -473,9 +486,10 @@ function updateScene(t) {
       rt.char.pelvis.position.set(0, 0.86, 0);
       rt.char.leftHip.rotation.set(0, 0, 0); rt.char.leftKnee.rotation.set(0, 0, 0);
       rt.char.rightHip.rotation.set(0, 0, 0); rt.char.rightKnee.rotation.set(0, 0, 0);
-      // Raise phone hand clearly higher so glowing smartphone recording is unmistakable!
-      rt.char.rightShoulder.rotation.set(-1.35, -0.08, 0.14);
-      rt.char.rightElbow.rotation.set(-0.62, 0, 0);
+      // Exact -1.90 rad combined lift matches +1.90 rad phone counter-rotation -> 100% UPRIGHT recording smartphone cleanly in front of guest's own shoulder!
+      rt.char.rightShoulder.rotation.set(-1.12, -0.22, 0.06);
+      rt.char.rightElbow.rotation.set(-0.78, 0, 0);
+      if (rt.phone.userData.updateFlash) rt.phone.userData.updateFlash(t, rt.seed);
       rt.char.setExpression("disgust_glare");
       rt.char.applyLife(t, { isSpeaking: false, seed: rt.seed });
     }
@@ -510,7 +524,7 @@ function updateScene(t) {
       setCam(0.48, 2.04, lerp(-2.62, -2.94, p), 0.68, 2.03, -4.10, 30);
     } else {
       const p = smooth(t, 69.70, 77.30);
-      setCam(lerp(-2.36, -2.28, p), 1.54, lerp(5.45, 5.15, p), -2.32, 1.52, 1.92, 43);
+      setCam(lerp(-2.34, -2.26, p), 1.54, lerp(5.85, 5.55, p), -2.30, 1.50, 1.92, 44);
     }
   }
 
@@ -581,12 +595,14 @@ function updateScene(t) {
   }
 
   // ------------------------------------------------------------
-  // ACT 4D: TEARJERKER CLIMAX — PAK WIJAYA COLLAPSES KNEELING & WEEPING (103.30 - 118.00s)
+  // ACT 4D: TEARJERKER CLIMAX — PAK WIJAYA COLLAPSES KNEELING & HIGH-ANGLE TOP-DOWN POV (103.30 - 118.00s)
   // ------------------------------------------------------------
   else if (t < 118.00) {
     setWorld(wBallroom.group);
     setLightingMood("ballroom_sorrow");
     wBallroom.setLightsOut(true);
+    wBallroom.sorrowSpotPool.visible = true;
+    wBallroom.fallenGlass.visible = true;
     wBallroom.projector.userData.updateScreen("off", t);
 
     for (const g of wBallroom.guests) {
@@ -605,11 +621,15 @@ function updateScene(t) {
     wijaya.applyLife(t, { isSpeaking: speaker === "Pak Wijaya", seed: 1.1 });
 
     if (t < 112.10) {
+      // Sweeping crane UP into high-angle establishing shot showing Pak Wijaya collapsing onto both knees!
       const p = smooth(t, 103.30, 112.10);
-      setCam(lerp(0.55, 0.25, p), lerp(2.05, 1.72, p), lerp(-1.35, -2.05, p), 0.0, 1.32, -3.95, 38);
+      setCam(lerp(0.55, 0.28, p), lerp(2.15, 4.30, p), lerp(-1.35, -1.40, p), 0.0, lerp(1.25, 0.86, p), -3.72, lerp(40, 48, p));
     } else {
+      // USER-REQUESTED HIGH-ANGLE TOP-DOWN POV looking DOWN showing Pak Wijaya head-to-bottom + surrounding dark stage, footlights, carpet & VIP ballroom area!
+      wijaya.torso.rotation.x = 0.14 + Math.sin(t * 7.2) * 0.025;
+      wijaya.head.rotation.x = -0.32;
       const p = smooth(t, 112.10, 118.00);
-      setCam(0.08, 1.66, lerp(-2.55, -2.86, p), 0.0, 1.64, -3.95, 30);
+      setCam(lerp(0.28, -0.18, p), lerp(4.30, 4.95, p), lerp(-1.40, -1.00, p), 0.0, 0.78, -3.62, 49);
     }
   }
 
@@ -653,14 +673,24 @@ function updateScene(t) {
       rendra.setExpression("smug_smirk");
       rendra.applyLife(t, { isSpeaking: speaker === "Rendra" && !isDashSpk, seed: 3.7 });
 
+      // Crisp anime "PLOK!" clap starburst synced to Rendra's palms striking together!
+      if (!holdingTablet && rendra.clapHitStrength > 0.02) {
+        clapBurstProp.visible = true;
+        clapBurstProp.material.opacity = Math.min(1.0, rendra.clapHitStrength * 1.15);
+        const sc = 0.28 + (1.0 - rendra.clapHitStrength) * 0.16;
+        clapBurstProp.scale.set(sc, sc, 1);
+      } else {
+        clapBurstProp.visible = false;
+      }
+
       if (t < 124.70) {
+        // Framed cleanly from head to waist so BOTH clapping palms + "PLOK!" burst sit prominently ABOVE subtitle!
         const p = smooth(t, 118.00, 124.70);
-        setCam(lerp(1.05, 0.52, p), 2.02, lerp(-1.55, -2.18, p), lerp(1.35, 0.42, p), 1.88, -3.80, 36);
+        setCam(lerp(1.12, 0.52, p), 1.98, lerp(-1.25, -1.85, p), lerp(1.38, 0.42, p), 1.78, -3.80, 38);
       } else if (t < 132.40) {
         const p = smooth(t, 124.70, 132.40);
         setCam(lerp(0.18, 0.28, p), 2.10, lerp(-2.22, -2.62, p), 0.42, 2.02, -3.92, 33);
       } else if (t < 142.60) {
-        // FIXED Two-shot: BOTH smug towering Rendra AND kneeling weeping Pak Wijaya 100% uncropped inside 9:16!
         const p = smooth(t, 138.60, 142.60);
         setCam(0.04, 1.92, lerp(-0.55, -0.82, p), 0.04, 1.70, -3.94, 38);
       } else {
