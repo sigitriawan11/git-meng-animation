@@ -31,6 +31,7 @@ Browser memblokir modul JS jika `index.html` dibuka langsung via `file://`, jadi
 1. Buka folder hasil ekstrak.
 2. **Double-click `START_WINDOWS.bat`**.
 3. Jendela terminal hitam akan muncul dan Chrome/Edge otomatis terbuka ke server lokal (`http://localhost:8765`):
+   - **Episode 05 — Sopir yang Dicap Maling Receh (Part 1, Cel-Shaded Drama, 9:16)**: `http://localhost:8765/ep05_sopir_maling_receh/`
    - **Episode 04 — Kota Diam 5 Detik (Blocky 3D, 9:16)**: `http://localhost:8765/ep04_kota_diam_5_detik/`
    - **Studio Karakter Blocky 3D (+ Export `.glb`)**: `http://localhost:8765/preview_blocky/`
    - **Studio Karakter 2.5D**: `http://localhost:8765/preview/`
