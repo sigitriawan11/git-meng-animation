@@ -541,7 +541,7 @@ function drawCelDramaFace(ctx, cfg, state) {
   const lipColor = cfg.lipColor || (isFemale ? "#b43c52" : "#b86b5e");
 
   // 1. Feathered anime thriller dread shadow (zero sharp edges on temples!)
-  if (expr === "pale_panic" || expr === "shock_freeze" || expr === "cold_focused") {
+  if (expr === "pale_panic" || expr === "shock_freeze" || expr === "cold_focused" || expr === "tears_regret") {
     const grad = ctx.createRadialGradient(512, 180, 60, 512, 260, 440);
     if (expr === "pale_panic") {
       grad.addColorStop(0, "rgba(74, 84, 152, 0.52)");
@@ -551,6 +551,10 @@ function drawCelDramaFace(ctx, cfg, state) {
       grad.addColorStop(0, "rgba(24, 34, 68, 0.66)");
       grad.addColorStop(0.65, "rgba(38, 52, 92, 0.26)");
       grad.addColorStop(1, "rgba(38, 52, 92, 0)");
+    } else if (expr === "tears_regret") {
+      grad.addColorStop(0, "rgba(36, 48, 92, 0.46)");
+      grad.addColorStop(0.65, "rgba(56, 72, 120, 0.16)");
+      grad.addColorStop(1, "rgba(56, 72, 120, 0)");
     } else {
       grad.addColorStop(0, "rgba(26, 20, 48, 0.36)");
       grad.addColorStop(0.68, "rgba(26, 20, 48, 0.12)");
@@ -562,7 +566,9 @@ function drawCelDramaFace(ctx, cfg, state) {
 
   // Soft anime cheek blush (matches Video 2 warm skin vitality)
   if (expr !== "pale_panic" && expr !== "shock_freeze") {
-    const blushAlpha = isFemale ? 0.28 : 0.16;
+    const blushAlpha = (expr === "fake_cry" || expr === "tears_regret")
+      ? 0.34
+      : (isFemale ? 0.28 : 0.16);
     for (const sx of [235, 789]) {
       const g = ctx.createRadialGradient(sx, 635, 10, sx, 635, 105);
       g.addColorStop(0, `rgba(238, 118, 112, ${blushAlpha})`);
@@ -591,7 +597,7 @@ function drawCelDramaFace(ctx, cfg, state) {
       ctx.stroke();
       ctx.lineWidth = 5;
     }
-    if (expr === "arrogant_shout" || expr === "shock_freeze" || expr === "cold_glare") {
+    if (expr === "arrogant_shout" || expr === "shock_freeze" || expr === "cold_glare" || expr === "tears_regret") {
       ctx.strokeStyle = "rgba(86, 46, 36, 0.65)";
       ctx.lineWidth = 5;
       ctx.beginPath();
@@ -610,9 +616,11 @@ function drawCelDramaFace(ctx, cfg, state) {
   let eyeH = isFemale ? 182 : (isOlder ? 132 : 172);
 
   if (expr === "shock_freeze" || expr === "pale_panic") eyeH *= 1.18;
-  else if (expr === "cold_focused" || expr === "cold_glare") eyeH *= 0.80;
+  else if (expr === "cold_focused" || expr === "cold_glare" || expr === "disgust_glare") eyeH *= 0.78;
   else if (expr === "smug_smirk" || expr === "elegant_smirk") eyeH *= 0.88;
   else if (expr === "arrogant_shout") eyeH *= 0.88;
+  else if (expr === "rain_sorrow") eyeH *= 0.84;
+  else if (expr === "fake_cry" || expr === "tears_regret") eyeH *= 0.94;
 
   const openRatio = Math.max(0.05, 1.0 - blink * 0.95);
   const curEyeH = eyeH * openRatio;
@@ -716,6 +724,19 @@ function drawCelDramaFace(ctx, cfg, state) {
       ctx.fill();
     }
 
+    // Shimmering watery tear pool brimming along lower rim for fake_cry / tears_regret / rain_sorrow!
+    if (expr === "fake_cry" || expr === "tears_regret" || expr === "rain_sorrow") {
+      const tearAlpha = expr === "rain_sorrow" ? 0.52 : 0.86;
+      ctx.fillStyle = `rgba(210, 244, 255, ${tearAlpha})`;
+      ctx.beginPath();
+      ctx.ellipse(cx, eyeY + curEyeH * 0.42, eyeW * 0.44, curEyeH * 0.26, 0, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.fillStyle = "#ffffff";
+      ctx.beginPath();
+      ctx.ellipse(cx - side * 22, eyeY + curEyeH * 0.34, 22, 9, 0, 0, Math.PI * 2);
+      ctx.fill();
+    }
+
     ctx.restore(); // end clip
 
     // Thick expressive upper eyelash line
@@ -737,8 +758,10 @@ function drawCelDramaFace(ctx, cfg, state) {
     }
 
     // Crisp lower lash line
-    ctx.strokeStyle = "rgba(35, 22, 28, 0.78)";
-    ctx.lineWidth = 6;
+    ctx.strokeStyle = (expr === "tears_regret" || expr === "fake_cry")
+      ? "rgba(180, 68, 86, 0.85)"
+      : "rgba(35, 22, 28, 0.78)";
+    ctx.lineWidth = (expr === "tears_regret" || expr === "fake_cry") ? 8 : 6;
     ctx.beginPath();
     ctx.moveTo(cx - eyeW * 0.40, eyeY + curEyeH * 0.46);
     ctx.quadraticCurveTo(cx, eyeY + curEyeH * 0.72, cx + eyeW * 0.40, eyeY + curEyeH * 0.46);
@@ -764,12 +787,16 @@ function drawCelDramaFace(ctx, cfg, state) {
     let yMid = 294;
     let yOut = 312;
 
-    if (expr === "arrogant_shout" || expr === "cold_glare") {
+    if (expr === "arrogant_shout" || expr === "cold_glare" || expr === "disgust_glare") {
       yIn = 354; yMid = 316; yOut = 286;
     } else if (expr === "cold_focused") {
       yIn = 342; yMid = 312; yOut = 298;
     } else if (expr === "pale_panic" || expr === "uneasy_glance") {
       yIn = 278; yMid = 304; yOut = 338;
+    } else if (expr === "fake_cry" || expr === "tears_regret") {
+      yIn = 258; yMid = 296; yOut = 350;
+    } else if (expr === "rain_sorrow") {
+      yIn = 282; yMid = 302; yOut = 332;
     } else if (expr === "shock_freeze") {
       yIn = 256; yMid = 248; yOut = 284;
     } else if (expr === "smug_smirk" || expr === "elegant_smirk") {
@@ -850,7 +877,7 @@ function drawCelDramaFace(ctx, cfg, state) {
       : Math.max(24, (expr === "arrogant_shout" ? 72 : 56) * Math.max(0.55, mouthOpen));
     const openW = isLaugh
       ? 106
-      : (expr === "arrogant_shout" ? 105 : (expr === "pale_panic" ? 74 : 78));
+      : (expr === "arrogant_shout" ? 105 : (expr === "pale_panic" || expr === "tears_regret" ? 74 : 78));
 
     ctx.fillStyle = isLaugh ? "#7c1d30" : "#5c1a27";
     ctx.beginPath();
@@ -891,9 +918,16 @@ function drawCelDramaFace(ctx, cfg, state) {
       ctx.ellipse(512, my + 10, 38, 22, 0, 0, Math.PI * 2);
       ctx.fill();
       ctx.stroke();
-    } else if (expr === "pale_panic" || expr === "uneasy_glance") {
+    } else if (expr === "tears_regret" || expr === "fake_cry") {
+      // Quivering heartbroken sobbing frown
+      ctx.moveTo(442, my + 24);
+      ctx.quadraticCurveTo(512, my - 18, 582, my + 24);
+    } else if (expr === "pale_panic" || expr === "uneasy_glance" || expr === "disgust_glare") {
       ctx.moveTo(446, my + 16);
       ctx.quadraticCurveTo(512, my - 12, 578, my + 20);
+    } else if (expr === "rain_sorrow") {
+      ctx.moveTo(454, my + 10);
+      ctx.quadraticCurveTo(512, my - 2, 570, my + 10);
     } else {
       ctx.moveTo(446, my + 4);
       ctx.quadraticCurveTo(512, my + 12, 578, my + 2);
@@ -929,6 +963,48 @@ function drawCelDramaFace(ctx, cfg, state) {
     ctx.arc(-8, 12, 9, 0, Math.PI * 2);
     ctx.fill();
     ctx.restore();
+  }
+
+  // 7. Glistening Anime Tear Streams & Falling Droplets for fake_cry & tears_regret!
+  if (expr === "fake_cry" || expr === "tears_regret") {
+    const isHeavy = expr === "tears_regret";
+    for (const side of [-1, 1]) {
+      const tx = 512 + side * (eyeOffset - 36);
+      const ty0 = eyeY + curEyeH * 0.45;
+      const streamLen = isHeavy ? 215 : 155;
+
+      // Translucent shimmering tear stream down cheek
+      const tg = ctx.createLinearGradient(tx, ty0, tx + side * 14, ty0 + streamLen);
+      tg.addColorStop(0, "rgba(224, 246, 255, 0.92)");
+      tg.addColorStop(0.7, "rgba(180, 232, 255, 0.72)");
+      tg.addColorStop(1, "rgba(180, 232, 255, 0.15)");
+      ctx.strokeStyle = tg;
+      ctx.lineWidth = isHeavy ? 18 : 13;
+      ctx.lineCap = "round";
+      ctx.beginPath();
+      ctx.moveTo(tx, ty0);
+      ctx.quadraticCurveTo(tx + side * 8, ty0 + streamLen * 0.55, tx + side * 16, ty0 + streamLen);
+      ctx.stroke();
+
+      // Glossy tear droplet bead at cheek
+      ctx.save();
+      ctx.translate(tx + side * 16, ty0 + streamLen - 18);
+      ctx.fillStyle = "#e0f7ff";
+      ctx.strokeStyle = "#4b86b4";
+      ctx.lineWidth = 4.5;
+      ctx.beginPath();
+      ctx.moveTo(0, -24);
+      ctx.bezierCurveTo(18, 4, 18, 22, 0, 26);
+      ctx.bezierCurveTo(-18, 22, -18, 4, 0, -24);
+      ctx.closePath();
+      ctx.fill();
+      ctx.stroke();
+      ctx.fillStyle = "#ffffff";
+      ctx.beginPath();
+      ctx.arc(-5, 6, 5.5, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.restore();
+    }
   }
 }
 
@@ -1040,6 +1116,16 @@ function buildSculptedHair(style, hairColor, accentColor = null) {
     addLock([[0.024, 0.175, 0.062], [0.082, 0.136, 0.124], [0.134, 0.064, 0.098], [0.138, -0.018, 0.055]], 0.040, 0.010);
     addLock([[-0.075, 0.155, 0.01], [-0.144, 0.088, 0.01], [-0.140, 0.028, -0.095]], 0.032, 0.015);
     addLock([[0.075, 0.155, 0.01], [0.144, 0.088, 0.01], [0.140, 0.028, -0.095]], 0.032, 0.015);
+  } else if (style === "rendra_slick") {
+    // Sleek scheming slicked-back executive hair with one razor-sharp side lock framing forehead!
+    addLock([[-0.075, 0.130, 0.098], [-0.058, 0.180, 0.042], [-0.045, 0.166, -0.08]], 0.042, 0.020);
+    addLock([[-0.010, 0.138, 0.104], [0.005, 0.186, 0.048], [0.010, 0.172, -0.085]], 0.046, 0.022);
+    addLock([[0.058, 0.132, 0.096], [0.075, 0.174, 0.040], [0.070, 0.158, -0.08]], 0.042, 0.020);
+    // Razor-sharp asymmetric front lock sweeping cleanly above right brow
+    addLock([[0.052, 0.162, 0.086], [0.098, 0.128, 0.128], [0.128, 0.068, 0.106]], 0.030, 0.009);
+    // Crisp trimmed sideburns
+    addLock([[-0.118, 0.085, 0.045], [-0.142, 0.032, 0.025], [-0.132, -0.018, 0.005]], 0.022, 0.008);
+    addLock([[0.118, 0.085, 0.045], [0.142, 0.032, 0.025], [0.132, -0.018, 0.005]], 0.022, 0.008);
   } else {
     addLock([[0.00, 0.17, 0.06], [-0.07, 0.13, 0.125], [-0.125, 0.06, 0.095]], 0.038, 0.011);
     addLock([[0.01, 0.17, 0.06], [0.08, 0.13, 0.125], [0.125, 0.06, 0.095]], 0.038, 0.011);
@@ -1119,6 +1205,28 @@ export class CharacterCelDrama3D {
         gownAccent: "#5e1125",
         shoeColor: "#461220",
         defaultExpr: "elegant_smirk",
+      },
+      rendra: {
+        name: "Rendra",
+        gender: "male",
+        age: "young",
+        height: 1.79,
+        skin: "#ecc3a7",
+        hairStyle: "rendra_slick",
+        hairColor: "#26242f",
+        hairAccent: "#64748b",
+        irisColor: "#1e3a3a",
+        irisGlow: "#4d8b80",
+        browColor: "#1e1c26",
+        mustache: false,
+        glasses: true,
+        outfit: "tuxedo",
+        suitColor: "#4d5566",
+        shirtColor: "#f8fafc",
+        tieColor: "#14532d",
+        pantsColor: "#3b4150",
+        shoeColor: "#181a22",
+        defaultExpr: "smug_smirk",
       },
       guest_male: {
         name: "Tamu Pria",
@@ -1371,6 +1479,71 @@ export class CharacterCelDrama3D {
     // Layered sculpted curved anime hair (strictly clear of eyes & eyebrows!)
     this.hair = buildSculptedHair(c.hairStyle, c.hairColor, c.hairAccent);
     this.head.add(this.hair);
+
+    // Optional sleek 3D thin half-rim metallic glasses (signature Rendra look!)
+    if (c.glasses) {
+      const glGrp = new THREE.Group();
+      const rimMat = createCelMaterial("#1e2430", { bands: 3 });
+      const lensMat = new THREE.MeshBasicMaterial({
+        color: 0xdbeafe,
+        transparent: true,
+        opacity: 0.24,
+        side: THREE.DoubleSide,
+        depthWrite: false,
+      });
+      const sheenMat = new THREE.MeshBasicMaterial({
+        color: 0xffffff,
+        transparent: true,
+        opacity: 0.52,
+        depthWrite: false,
+      });
+
+      for (const side of [-1, 1]) {
+        const lensHold = new THREE.Group();
+        lensHold.position.set(side * 0.054, -0.006, 0.149);
+        lensHold.rotation.y = side * 0.18;
+
+        // Translucent sleek rectangular lens
+        const lens = new THREE.Mesh(new THREE.PlaneGeometry(0.068, 0.038), lensMat);
+        lensHold.add(lens);
+
+        // Anime diagonal glasses glint slash!
+        const glint = new THREE.Mesh(new THREE.PlaneGeometry(0.012, 0.034), sheenMat);
+        glint.position.set(side * 0.012, 0.001, 0.001);
+        glint.rotation.z = -0.35;
+        lensHold.add(glint);
+
+        // Crisp upper & side thin gunmetal frame bars
+        const topBar = new THREE.Mesh(new THREE.BoxGeometry(0.072, 0.0065, 0.005), rimMat);
+        topBar.position.set(0, 0.020, 0.001);
+        lensHold.add(topBar);
+        const botBar = new THREE.Mesh(new THREE.BoxGeometry(0.068, 0.0032, 0.004), rimMat);
+        botBar.position.set(0, -0.020, 0.001);
+        lensHold.add(botBar);
+        const outBar = new THREE.Mesh(new THREE.BoxGeometry(0.0045, 0.042, 0.005), rimMat);
+        outBar.position.set(side * 0.034, 0, 0.001);
+        lensHold.add(outBar);
+        const inBar = new THREE.Mesh(new THREE.BoxGeometry(0.004, 0.042, 0.005), rimMat);
+        inBar.position.set(-side * 0.034, 0, 0.001);
+        lensHold.add(inBar);
+
+        glGrp.add(lensHold);
+
+        // Thin temple arms sweeping cleanly back to ears
+        const arm = new THREE.Mesh(new THREE.BoxGeometry(0.0045, 0.0055, 0.145), rimMat);
+        arm.position.set(side * 0.118, 0.008, 0.074);
+        arm.rotation.y = side * -0.22;
+        glGrp.add(arm);
+      }
+
+      // Nose bridge connecting left & right frames
+      const bridge = new THREE.Mesh(new THREE.BoxGeometry(0.038, 0.005, 0.005), rimMat);
+      bridge.position.set(0, 0.011, 0.156);
+      glGrp.add(bridge);
+
+      this.glassesGroup = glGrp;
+      this.head.add(glGrp);
+    }
 
     // ===== ARMS & SCULPTED HANDS (Outward Normals = Crisp Cel-Shaded Sleeves/Skin!) =====
     const sleeveMat = c.outfit === "gown" ? skinMat : createCelMaterial(c.suitColor, { bands: 3 });
@@ -1711,6 +1884,77 @@ export class CharacterCelDrama3D {
         this.rightElbow.rotation.set(-0.78, 0, 0);
         this.leftShoulder.rotation.set(-0.60, 0.22, -0.10);
         this.leftElbow.rotation.set(-0.74, 0, 0);
+        break;
+      }
+      case "plead_hug": {
+        // Bu Clara gaslighting fake-cry pose leaning in & clasping Wijaya's arm dramatically!
+        const sob = Math.sin(t * 9.5) * 0.025;
+        this.torso.rotation.set(0.10 + sob, -0.22, -0.06);
+        this.head.rotation.set(-0.10 + sob, -0.18, 0.09);
+        this.rightShoulder.rotation.set(-0.88 + sob, -0.35, 0.22);
+        this.rightElbow.rotation.set(-1.05, 0.25, 0);
+        this.leftShoulder.rotation.set(-0.82 - sob, 0.42, -0.14);
+        this.leftElbow.rotation.set(-0.98, -0.18, 0);
+        break;
+      }
+      case "panic_point_screen": {
+        // Bu Clara frantically gesturing toward projector shouting "Matikan layar itu!"
+        const sh = Math.sin(t * 22) * 0.04;
+        this.torso.rotation.set(-0.04, 0.34, 0);
+        this.head.rotation.set(-0.08, -0.22, sh * 0.3);
+        this.rightShoulder.rotation.set(-1.55 + sh, -0.28, 0.24);
+        this.rightElbow.rotation.set(-0.22, 0, 0);
+        this.leftShoulder.rotation.set(-0.72, 0.45, -0.15);
+        this.leftElbow.rotation.set(-1.25, 0, 0);
+        break;
+      }
+      case "kneel_regret": {
+        // Pak Wijaya collapsing onto both knees on the ballroom stage weeping over the deed!
+        const heave = Math.sin(t * 7.2) * 0.028;
+        this.pelvis.position.set(0, 0.44, 0);
+        this.torso.rotation.set(0.28 + heave, 0, 0);
+        this.head.rotation.set(0.22 + heave * 0.6, 0, Math.sin(t * 3.8) * 0.04);
+        // Thighs vertical down to grounded knees, shins folded cleanly backward!
+        this.leftHip.rotation.set(-0.08, 0.08, 0);
+        this.leftKnee.rotation.set(1.56, 0, 0);
+        this.rightHip.rotation.set(-0.08, -0.08, 0);
+        this.rightKnee.rotation.set(1.56, 0, 0);
+        // Both hands clutching the legal deed close to chest/face in heartbroken regret
+        this.rightShoulder.rotation.set(-0.82 + heave, -0.28, 0.14);
+        this.rightElbow.rotation.set(-1.08, 0.18, 0);
+        this.leftShoulder.rotation.set(-0.82 + heave, 0.28, -0.14);
+        this.leftElbow.rotation.set(-1.08, -0.18, 0);
+        break;
+      }
+      case "slow_clap": {
+        // Rendra stepping forward clapping slowly & mockingly without any fear!
+        const clap = Math.pow(Math.abs(Math.sin(t * 3.4)), 2.2);
+        this.torso.rotation.set(-0.03, 0.06, 0);
+        this.head.rotation.set(0.02, -0.06, -0.06);
+        this.rightShoulder.rotation.set(-0.62, -0.36 + clap * 0.22, 0.18 - clap * 0.08);
+        this.rightElbow.rotation.set(-1.02, 0.34 - clap * 0.18, 0);
+        this.leftShoulder.rotation.set(-0.62, 0.36 - clap * 0.22, -0.18 + clap * 0.08);
+        this.leftElbow.rotation.set(-1.02, -0.34 + clap * 0.18, 0);
+        break;
+      }
+      case "hold_tablet_smug": {
+        // Rendra holding up hospital medical-record tablet with cold mocking smirk!
+        this.torso.rotation.set(-0.04, -0.14, 0);
+        this.head.rotation.set(-0.02, 0.12, -0.05);
+        this.rightShoulder.rotation.set(-0.98, -0.18, 0.14);
+        this.rightElbow.rotation.set(-0.62, 0.12, 0);
+        this.leftShoulder.rotation.set(0.08, 0.18, -0.16);
+        this.leftElbow.rotation.set(-0.42, 0, 0);
+        break;
+      }
+      case "hold_locket_rain": {
+        // Bagas standing dignified in pouring rain looking down tenderly at open gold locket!
+        this.torso.rotation.set(0.08, 0, 0);
+        this.head.rotation.set(0.24, 0, 0.03);
+        this.rightShoulder.rotation.set(-0.68, -0.26, 0.12);
+        this.rightElbow.rotation.set(-1.05, 0.20, 0);
+        this.leftShoulder.rotation.set(-0.64, 0.28, -0.12);
+        this.leftElbow.rotation.set(-1.02, -0.18, 0);
         break;
       }
     }
