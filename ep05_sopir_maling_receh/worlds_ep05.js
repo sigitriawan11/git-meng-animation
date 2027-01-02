@@ -20,6 +20,7 @@ import {
   createLegalDeedInsert,
   createChampagneFlute,
 } from "./props_ep05.js";
+import { buildStylizedLuxurySedan } from "./sedan_ep05.js";
 
 function makeTex(w, h, drawFn, repeatX = 1, repeatY = 1) {
   const cv = document.createElement("canvas");
@@ -313,6 +314,52 @@ export function buildBallroomWorld() {
     }
   });
 
+  // Dedicated 3-guest foreground cluster in clean open area for unmistakable "Semua tamu menertawakannya" shot!
+  const laughingTrio = [];
+  const laughSpecs = [
+    { type: "guest_male",   pos: [2.06, 0, 2.02], rotY: -0.18, pose: "laugh_point",  suitColor: "#263656", seed: 11.2 },
+    { type: "guest_female", pos: [2.48, 0, 1.88], rotY: -0.08, pose: "laugh_giggle", gownColor: "#1f6169", seed: 12.7 },
+    { type: "guest_male",   pos: [2.88, 0, 2.04], rotY: -0.26, pose: "laugh_giggle", suitColor: "#3b2c44", seed: 14.1 },
+  ];
+  for (const ls of laughSpecs) {
+    const ch = new CharacterCelDrama3D(ls.type, ls.suitColor ? { suitColor: ls.suitColor } : { gownColor: ls.gownColor });
+    ch.group.position.set(...ls.pos);
+    ch.group.rotation.y = ls.rotY;
+    ch.setPose("polite_clasp", 0);
+    grp.add(ch.group);
+    laughingTrio.push({ char: ch, basePose: ls.pose, seed: ls.seed });
+  }
+
+  // Stylized Video-2 mocking laugh bubbles sized cleanly to fit 100% inside 9:16 vertical frame!
+  const laughBubbles = new THREE.Group();
+  const makeLaughTag = (text, w, h) => {
+    const tex = makeTex(w, h, (ctx, W, H) => {
+      ctx.clearRect(0, 0, W, H);
+      ctx.fillStyle = "rgba(255, 250, 238, 0.96)";
+      ctx.strokeStyle = "#1b141e";
+      ctx.lineWidth = 8;
+      ctx.beginPath();
+      ctx.roundRect(12, 12, W - 24, H - 36, 26);
+      ctx.fill();
+      ctx.stroke();
+      ctx.fillStyle = "#b91c1c";
+      ctx.font = "800 42px Poppins, sans-serif";
+      ctx.textAlign = "center";
+      ctx.textBaseline = "middle";
+      ctx.fillText(text, W / 2, (H - 22) / 2);
+    });
+    const sp = new THREE.Sprite(new THREE.SpriteMaterial({ map: tex, transparent: true }));
+    sp.scale.set(0.46, 0.18, 1);
+    return sp;
+  };
+  const b1 = makeLaughTag("HA HA HA!", 400, 156);
+  b1.position.set(2.16, 1.98, 2.02);
+  const b2 = makeLaughTag("MALING RECEH!", 460, 156);
+  b2.position.set(2.74, 2.12, 1.94);
+  laughBubbles.add(b1, b2);
+  laughBubbles.visible = false;
+  grp.add(laughBubbles);
+
   // Floating warm golden chandelier bokeh spheres for true Video-2 atmospheric richness
   const bokehMat = new THREE.MeshBasicMaterial({ color: 0xffe8a3, transparent: true, opacity: 0.16, depthWrite: false });
   const bokehGroup = new THREE.Group();
@@ -327,6 +374,8 @@ export function buildBallroomWorld() {
     group: grp,
     projector,
     guests,
+    laughingTrio,
+    laughBubbles,
     chandelier: chand,
     bokehGroup,
     vipTable,
@@ -361,7 +410,14 @@ export function buildGarageWorld() {
 
   const floor = new THREE.Mesh(
     new THREE.PlaneGeometry(18, 18),
-    createCelMaterial(0xffffff, { map: floorTex })
+    new THREE.MeshPhysicalMaterial({
+      map: floorTex,
+      roughness: 0.24,
+      metalness: 0.18,
+      clearcoat: 0.72,
+      clearcoatRoughness: 0.16,
+      envMapIntensity: 1.35,
+    })
   );
   floor.rotation.x = -Math.PI / 2;
   grp.add(floor);
@@ -429,93 +485,9 @@ export function buildGarageWorld() {
   addInkOutline(redBox, 0.006);
   grp.add(redBox);
 
-  // 3. DETAILED 3D BLACK LUXURY SEDAN WITH EXPOSED BRAKE CALIPER & GLOWING HEADLIGHTS!
-  const car = new THREE.Group();
+  // 3. SCULPTED STYLIZED MATERIAL 3D LUXURY EXECUTIVE SEDAN (Mercedes S-Class / Maybach style!)
+  const car = buildStylizedLuxurySedan();
   car.position.set(-0.35, 0, -0.3);
-
-  const carBodyMat = createCelMaterial("#2e364a");
-  const glassMat = createCelMaterial("#526a8f");
-  const chromeMat = createCelMaterial("#e2e8f0");
-
-  // Lower sculpted body chassis
-  const chassis = new THREE.Mesh(new THREE.BoxGeometry(2.05, 0.68, 4.72), carBodyMat);
-  chassis.position.set(0, 0.68, 0);
-  addInkOutline(chassis, 0.014);
-  car.add(chassis);
-
-  // Sleek tapered upper cabin greenhouse
-  const cabin = new THREE.Mesh(new THREE.BoxGeometry(1.78, 0.58, 2.35), carBodyMat);
-  cabin.position.set(0, 1.28, -0.18);
-  addInkOutline(cabin, 0.012);
-  car.add(cabin);
-
-  // Tinted side & front windshields
-  const fWind = new THREE.Mesh(new THREE.BoxGeometry(1.66, 0.48, 0.06), glassMat);
-  fWind.position.set(0, 1.26, 0.99);
-  fWind.rotation.x = -0.28;
-  car.add(fWind);
-
-  const sWind = new THREE.Mesh(new THREE.BoxGeometry(1.81, 0.44, 1.92), glassMat);
-  sWind.position.set(0, 1.27, -0.18);
-  car.add(sWind);
-
-  // Chrome luxury grille + warm glowing LED headlights + plate "B 1880 WJY"
-  const grille = new THREE.Mesh(new THREE.BoxGeometry(0.92, 0.30, 0.08), chromeMat);
-  grille.position.set(0, 0.66, 2.35);
-  addInkOutline(grille, 0.005);
-  car.add(grille);
-
-  for (const sx of [-0.72, 0.72]) {
-    const hl = new THREE.Mesh(new THREE.BoxGeometry(0.42, 0.16, 0.08), new THREE.MeshBasicMaterial({ color: 0xfff8dc }));
-    hl.position.set(sx, 0.74, 2.36);
-    car.add(hl);
-    const tl = new THREE.Mesh(new THREE.BoxGeometry(0.46, 0.16, 0.08), new THREE.MeshBasicMaterial({ color: 0xef4444 }));
-    tl.position.set(sx, 0.78, -2.36);
-    car.add(tl);
-  }
-
-  // License plate matching receipt!
-  const plateTex = makeTex(256, 96, (ctx, W, H) => {
-    ctx.fillStyle = "#11131a"; ctx.fillRect(0, 0, W, H);
-    ctx.strokeStyle = "#f8fafc"; ctx.lineWidth = 6; ctx.strokeRect(6, 6, W - 12, H - 12);
-    ctx.fillStyle = "#ffffff"; ctx.font = "800 36px monospace"; ctx.textAlign = "center";
-    ctx.fillText("B 1880 WJY", W / 2, 62);
-  });
-  const plate = new THREE.Mesh(new THREE.PlaneGeometry(0.46, 0.16), new THREE.MeshBasicMaterial({ map: plateTex }));
-  plate.position.set(0, 0.44, 2.38);
-  car.add(plate);
-
-  // 4 Wheels with alloy rims + visible brake disc & RED BRAKE CALIPER on Front-Right (+X, +Z)!
-  const tireMat = createCelMaterial("#14171f");
-  const discMat = createCelMaterial("#94a3b8");
-  const caliperMat = createCelMaterial("#dc2626");
-  for (const [wx, wz, isFrontRight] of [
-    [1.02, 1.48, true],
-    [-1.02, 1.48, false],
-    [1.02, -1.42, false],
-    [-1.02, -1.42, false],
-  ]) {
-    const wg = new THREE.Group();
-    wg.position.set(wx, 0.38, wz);
-    const tire = new THREE.Mesh(new THREE.CylinderGeometry(0.38, 0.38, 0.28, 22), tireMat);
-    tire.rotation.z = Math.PI / 2;
-    addInkOutline(tire, 0.008);
-    wg.add(tire);
-    const rim = new THREE.Mesh(new THREE.CylinderGeometry(0.24, 0.24, 0.295, 16), chromeMat);
-    rim.rotation.z = Math.PI / 2;
-    wg.add(rim);
-    if (isFrontRight) {
-      // Exposed brake rotor & vivid red brake caliper clearly visible when Bagas inspects it!
-      const rotor = new THREE.Mesh(new THREE.CylinderGeometry(0.19, 0.19, 0.305, 16), discMat);
-      rotor.rotation.z = Math.PI / 2;
-      wg.add(rotor);
-      const cal = new THREE.Mesh(new THREE.BoxGeometry(0.32, 0.13, 0.095), caliperMat);
-      cal.position.set(0, 0.05, -0.14);
-      addInkOutline(cal, 0.004);
-      wg.add(cal);
-    }
-    car.add(wg);
-  }
   grp.add(car);
 
   // 4. Animated Falling Rain Streaks catching dusk light
@@ -635,14 +607,121 @@ export function buildCarInteriorWorld() {
     grp.add(seatBack);
   }
 
-  // Hidden Dashcam mounted near rearview mirror with pulsing red LED!
-  const dashcam = new THREE.Mesh(new THREE.BoxGeometry(0.14, 0.075, 0.09), darkMat);
-  dashcam.position.set(0, 1.38, -0.92);
-  addInkOutline(dashcam, 0.003);
-  grp.add(dashcam);
-  const camLed = new THREE.Mesh(new THREE.SphereGeometry(0.014, 8, 8), new THREE.MeshBasicMaterial({ color: 0xef4444 }));
-  camLed.position.set(0.04, 1.38, -0.87);
-  grp.add(camLed);
+  // 3D Rearview Mirror mounted on upper windshield stalk
+  const mirrorStalk = new THREE.Mesh(new THREE.CylinderGeometry(0.012, 0.015, 0.14, 10), darkMat);
+  mirrorStalk.position.set(0, 1.46, -0.82);
+  mirrorStalk.rotation.x = 0.28;
+  grp.add(mirrorStalk);
+
+  const mirrorBody = new THREE.Mesh(new THREE.BoxGeometry(0.30, 0.085, 0.032), darkMat);
+  mirrorBody.position.set(0, 1.38, -0.78);
+  addInkOutline(mirrorBody, 0.003);
+  grp.add(mirrorBody);
+
+  const mirrorGlass = new THREE.Mesh(
+    new THREE.PlaneGeometry(0.27, 0.068),
+    new THREE.MeshBasicMaterial({ color: 0x3b4d66 })
+  );
+  mirrorGlass.position.set(0, 1.38, -0.762);
+  grp.add(mirrorGlass);
+
+  // Detailed Mini Hidden Spy Dashcam (matte obsidian body + metallic lens ring + red mount pad + glowing REC LED!)
+  const spyCam = new THREE.Group();
+  const camBody = new THREE.Mesh(new THREE.BoxGeometry(0.115, 0.068, 0.072), createCelMaterial("#1a1e28"));
+  addInkOutline(camBody, 0.003);
+  spyCam.add(camBody);
+  const lensRing = new THREE.Mesh(new THREE.CylinderGeometry(0.024, 0.026, 0.022, 16), createCelMaterial("#cbd5e1"));
+  lensRing.rotation.x = Math.PI / 2;
+  lensRing.position.set(-0.018, 0, 0.040);
+  addInkOutline(lensRing, 0.002);
+  spyCam.add(lensRing);
+  const lensCore = new THREE.Mesh(new THREE.CircleGeometry(0.017, 14), new THREE.MeshBasicMaterial({ color: 0x0f172a }));
+  lensCore.position.set(-0.018, 0, 0.052);
+  spyCam.add(lensCore);
+  const lensGlint = new THREE.Mesh(new THREE.CircleGeometry(0.006, 8), new THREE.MeshBasicMaterial({ color: 0x7dd3fc }));
+  lensGlint.position.set(-0.012, 0.006, 0.053);
+  spyCam.add(lensGlint);
+  const redPad = new THREE.Mesh(new THREE.BoxGeometry(0.085, 0.012, 0.055), createCelMaterial("#dc2626"));
+  redPad.position.set(0, 0.038, 0);
+  spyCam.add(redPad);
+  const camLed = new THREE.Mesh(new THREE.SphereGeometry(0.011, 10, 8), new THREE.MeshBasicMaterial({ color: 0xff2a3c }));
+  camLed.position.set(0.034, 0.012, 0.038);
+  spyCam.add(camLed);
+  // Glowing red activation ring pulse when Pak Wijaya switches the hidden camera ON!
+  const ledPulse = new THREE.Mesh(
+    new THREE.RingGeometry(0.016, 0.036, 20),
+    new THREE.MeshBasicMaterial({ color: 0xff3b4e, transparent: true, opacity: 0.0, side: THREE.DoubleSide })
+  );
+  ledPulse.position.set(0.034, 0.012, 0.042);
+  spyCam.add(ledPulse);
+  spyCam.position.set(0.0, 1.29, -0.84);
+  grp.add(spyCam);
+
+  // Articulated Pak Wijaya Suit-Sleeved Hand + Gold Wristwatch physically mounting the Spy Dashcam!
+  const installHand = new THREE.Group();
+  const wSleeve = new THREE.Mesh(new THREE.CylinderGeometry(0.045, 0.054, 0.44, 14), createCelMaterial("#2b303f"));
+  wSleeve.rotation.z = Math.PI / 2;
+  wSleeve.position.set(-0.27, -0.02, 0);
+  addInkOutline(wSleeve, 0.003);
+  installHand.add(wSleeve);
+  const wCuff = new THREE.Mesh(new THREE.CylinderGeometry(0.042, 0.044, 0.045, 14), createCelMaterial("#f8fafc"));
+  wCuff.rotation.z = Math.PI / 2;
+  wCuff.position.set(-0.06, -0.01, 0);
+  installHand.add(wCuff);
+  const goldWatch = new THREE.Mesh(new THREE.CylinderGeometry(0.046, 0.046, 0.024, 14), createCelMaterial("#eab308"));
+  goldWatch.rotation.z = Math.PI / 2;
+  goldWatch.position.set(-0.04, -0.01, 0);
+  addInkOutline(goldWatch, 0.002);
+  installHand.add(goldWatch);
+  const wPalm = new THREE.Mesh(new THREE.SphereGeometry(0.042, 14, 12), createCelMaterial("#eabfa0"));
+  wPalm.scale.set(1.25, 0.85, 0.92);
+  addInkOutline(wPalm, 0.003);
+  installHand.add(wPalm);
+  const wThumb = new THREE.Mesh(new THREE.CapsuleGeometry(0.013, 0.036, 6, 10), createCelMaterial("#eabfa0"));
+  wThumb.position.set(0.032, 0.025, 0.022);
+  wThumb.rotation.z = -0.65;
+  addInkOutline(wThumb, 0.002);
+  installHand.add(wThumb);
+  installHand.visible = false;
+  grp.add(installHand);
+
+  function updateInstallCamera(p) {
+    // p in [0..1]: 0..0.48 Pak Wijaya lifts spyCam up behind rearview mirror ->
+    // 0.48..0.72 sticks it firmly onto mount -> 0.72..1.0 presses power button & RED LED flashes ON!
+    const k = Math.max(0, Math.min(1, p));
+    installHand.visible = true;
+    const mountX = 0.0, mountY = 1.29, mountZ = -0.83;
+    if (k < 0.48) {
+      const a = k / 0.48;
+      const ease = a * a * (3 - 2 * a);
+      const cx = -0.26 + ease * (mountX + 0.26);
+      const cy = 1.02 + ease * (mountY - 1.02);
+      const cz = -0.58 + ease * (mountZ + 0.58);
+      spyCam.position.set(cx, cy, cz);
+      spyCam.rotation.set(0, 0.22 * (1 - ease), -0.18 * (1 - ease));
+      installHand.position.set(cx - 0.055, cy - 0.02, cz + 0.035);
+      camLed.visible = false;
+      ledPulse.material.opacity = 0;
+    } else if (k < 0.72) {
+      const a = (k - 0.48) / 0.24;
+      const press = Math.sin(a * Math.PI) * 0.016;
+      spyCam.position.set(mountX, mountY + press, mountZ);
+      spyCam.rotation.set(0, 0, 0);
+      installHand.position.set(mountX - 0.052, mountY - 0.018 + press, mountZ + 0.038);
+      camLed.visible = a > 0.65;
+      ledPulse.material.opacity = 0;
+    } else {
+      const a = (k - 0.72) / 0.28;
+      spyCam.position.set(mountX, mountY, mountZ);
+      spyCam.rotation.set(0, 0, 0);
+      // Hand pulls gently away revealing glowing active RED REC LED & pulse!
+      installHand.position.set(mountX - 0.055 - a * 0.22, mountY - 0.02 - a * 0.14, mountZ + 0.04 + a * 0.12);
+      camLed.visible = true;
+      const pulse = (a * 2.2) % 1.0;
+      ledPulse.scale.setScalar(0.6 + pulse * 2.4);
+      ledPulse.material.opacity = (1.0 - pulse) * 0.92;
+    }
+  }
 
   // Rp10.000 & Rp5.000 Bills sitting upright toward the dashcam in the console tray!
   const bill10k = createRupiahBill(10000);
@@ -684,7 +763,9 @@ export function buildCarInteriorWorld() {
   grp.add(notebook);
 
   function updateConsoleAction(p) {
-    // p in [0..1]: 0..0.32 reach bill -> 0.32..0.60 lift bill -> 0.60..1.0 slide cleanly into centered ziplock!
+    installHand.visible = false;
+    ledPulse.material.opacity = 0;
+    spyCam.position.set(0.0, 1.29, -0.83);
     const k = Math.max(0, Math.min(1, p));
     if (k < 0.32) {
       const a = k / 0.32;
@@ -707,7 +788,7 @@ export function buildCarInteriorWorld() {
     }
   }
 
-  return { group: grp, camLed, updateConsoleAction };
+  return { group: grp, camLed, spyCam, installHand, updateInstallCamera, updateConsoleAction };
 }
 
 /**

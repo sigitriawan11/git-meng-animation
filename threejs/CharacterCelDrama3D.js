@@ -633,6 +633,26 @@ function drawCelDramaFace(ctx, cfg, state) {
       continue;
     }
 
+    if (expr === "laugh_mock") {
+      // Iconic anime/Video-2 squinting laughing ^ ^ eyes!
+      ctx.strokeStyle = "#191218";
+      ctx.lineWidth = isFemale ? 18 : 16;
+      ctx.lineCap = "round";
+      ctx.beginPath();
+      ctx.moveTo(cx - eyeW * 0.50, eyeY + 18);
+      ctx.quadraticCurveTo(cx, eyeY - 46, cx + eyeW * 0.50, eyeY + 18);
+      ctx.stroke();
+      // Subtle under-eye cheek squint crease
+      ctx.strokeStyle = "rgba(120, 72, 58, 0.55)";
+      ctx.lineWidth = 6;
+      ctx.beginPath();
+      ctx.moveTo(cx - eyeW * 0.36, eyeY + 46);
+      ctx.quadraticCurveTo(cx, eyeY + 28, cx + eyeW * 0.36, eyeY + 46);
+      ctx.stroke();
+      ctx.restore();
+      continue;
+    }
+
     // Sclera curve
     ctx.beginPath();
     ctx.moveTo(cx - eyeW * 0.52, eyeY + 6);
@@ -823,32 +843,37 @@ function drawCelDramaFace(ctx, cfg, state) {
   ctx.lineCap = "round";
   ctx.lineJoin = "round";
 
-  if (mouthOpen > 0.14 || expr === "arrogant_shout") {
-    const openH = Math.max(24, (expr === "arrogant_shout" ? 72 : 56) * Math.max(0.55, mouthOpen));
-    const openW = expr === "arrogant_shout" ? 105 : (expr === "pale_panic" ? 74 : 78);
+  if (mouthOpen > 0.14 || expr === "arrogant_shout" || expr === "laugh_mock") {
+    const isLaugh = expr === "laugh_mock";
+    const openH = isLaugh
+      ? 68
+      : Math.max(24, (expr === "arrogant_shout" ? 72 : 56) * Math.max(0.55, mouthOpen));
+    const openW = isLaugh
+      ? 106
+      : (expr === "arrogant_shout" ? 105 : (expr === "pale_panic" ? 74 : 78));
 
-    ctx.fillStyle = "#5c1a27";
+    ctx.fillStyle = isLaugh ? "#7c1d30" : "#5c1a27";
     ctx.beginPath();
-    ctx.moveTo(512 - openW, my - 6);
-    ctx.quadraticCurveTo(512, my - (expr === "arrogant_shout" ? 28 : 16), 512 + openW, my - 6);
-    ctx.quadraticCurveTo(512, my + openH, 512 - openW, my - 6);
+    ctx.moveTo(512 - openW, my - 10);
+    ctx.quadraticCurveTo(512, my - (isLaugh ? 2 : (expr === "arrogant_shout" ? 28 : 16)), 512 + openW, my - 10);
+    ctx.quadraticCurveTo(512, my + openH + (isLaugh ? 14 : 0), 512 - openW, my - 10);
     ctx.closePath();
     ctx.fill();
 
     ctx.fillStyle = "#ffffff";
-    ctx.fillRect(512 - openW * 0.72, my - 14, openW * 1.44, Math.min(24, openH * 0.42));
+    ctx.fillRect(512 - openW * 0.78, my - 12, openW * 1.56, Math.min(26, openH * 0.40));
 
-    ctx.fillStyle = "#d15c6e";
+    ctx.fillStyle = "#e06277";
     ctx.beginPath();
-    ctx.ellipse(512, my + openH * 0.45, openW * 0.50, openH * 0.26, 0, 0, Math.PI * 2);
+    ctx.ellipse(512, my + openH * 0.50, openW * 0.52, openH * 0.28, 0, 0, Math.PI * 2);
     ctx.fill();
 
     ctx.strokeStyle = "#1b1117";
     ctx.lineWidth = 8.5;
     ctx.beginPath();
-    ctx.moveTo(512 - openW, my - 6);
-    ctx.quadraticCurveTo(512, my - (expr === "arrogant_shout" ? 28 : 16), 512 + openW, my - 6);
-    ctx.quadraticCurveTo(512, my + openH, 512 - openW, my - 6);
+    ctx.moveTo(512 - openW, my - 10);
+    ctx.quadraticCurveTo(512, my - (isLaugh ? 2 : (expr === "arrogant_shout" ? 28 : 16)), 512 + openW, my - 10);
+    ctx.quadraticCurveTo(512, my + openH + (isLaugh ? 14 : 0), 512 - openW, my - 10);
     ctx.closePath();
     ctx.stroke();
   } else {
@@ -1553,10 +1578,36 @@ export class CharacterCelDrama3D {
         break;
       }
       case "respectful_bow": {
-        this.torso.rotation.set(0.32, 0, 0);
-        this.head.rotation.set(0.22, 0, 0);
-        this.leftShoulder.rotation.set(0.08, 0, -0.06);
-        this.rightShoulder.rotation.set(0.08, 0, 0.06);
+        // Deep, dignified, unmistakable respectful bow!
+        const bowP = Math.min(1, Math.max(0, t));
+        this.torso.rotation.set(0.18 + bowP * 0.46, 0, 0);
+        this.head.rotation.set(0.14 + bowP * 0.26, 0, 0);
+        this.leftShoulder.rotation.set(-0.22 * bowP, 0.16, -0.08);
+        this.leftElbow.rotation.set(-0.35 * bowP, 0, 0);
+        this.rightShoulder.rotation.set(-0.22 * bowP, -0.16, 0.08);
+        this.rightElbow.rotation.set(-0.35 * bowP, 0, 0);
+        break;
+      }
+      case "laugh_point": {
+        // Seated or standing guest pointing & shaking with mocking laughter!
+        const b = Math.sin(t * 15);
+        this.torso.rotation.set(-0.08 + b * 0.06, -0.12, 0);
+        this.head.rotation.set(-0.18 + b * 0.08, 0.06, b * 0.05);
+        this.rightShoulder.rotation.set(-1.18 + b * 0.06, -0.22, 0.14);
+        this.rightElbow.rotation.set(-0.24, 0, 0);
+        this.leftShoulder.rotation.set(-0.62, 0.25, -0.14);
+        this.leftElbow.rotation.set(-0.95, 0, 0);
+        break;
+      }
+      case "laugh_giggle": {
+        // Guest covering mouth / clutching stomach shaking with mocking laughter!
+        const b = Math.sin(t * 16 + 1.1);
+        this.torso.rotation.set(0.06 + b * 0.06, 0.10, 0);
+        this.head.rotation.set(-0.12 + b * 0.07, -0.08, -b * 0.05);
+        this.rightShoulder.rotation.set(-0.92 + b * 0.05, -0.32, 0.12);
+        this.rightElbow.rotation.set(-1.32, 0.28, 0);
+        this.leftShoulder.rotation.set(-0.42, 0.28, -0.14);
+        this.leftElbow.rotation.set(-0.88, 0, 0);
         break;
       }
       case "crouch_brake": {

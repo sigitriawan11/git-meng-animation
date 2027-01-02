@@ -23,6 +23,7 @@ import {
   buildGuardroomWorld,
   buildMacroStageWorld,
 } from "./worlds_ep05.js";
+import { createDuskCarEnvMap } from "./sedan_ep05.js";
 import { DURATION, drawDramaOverlay, getActiveSpeaker } from "./subtitles.js";
 
 const params = new URLSearchParams(location.search);
@@ -175,6 +176,8 @@ function setWorld(activeGroup) {
   for (const w of ALL_WORLDS) w.visible = (w === activeGroup);
 }
 
+const duskEnvMap = createDuskCarEnvMap(renderer);
+
 function resetPropVisibility() {
   micProp.visible = false;
   claraFlute.visible = false;
@@ -184,6 +187,8 @@ function resetPropVisibility() {
   bagasEnvelope.visible = false;
   tableEnvelope.visible = false;
   tableEnvelope.userData.setRip(0);
+  wBallroom.laughBubbles.visible = false;
+  for (const lt of wBallroom.laughingTrio) lt.char.group.visible = false;
   wMacro.lawyerCard.visible = false;
   wMacro.legalDeed.visible = false;
   wMacro.tremblingGlassGrp.visible = false;
@@ -193,6 +198,7 @@ function resetPropVisibility() {
 }
 
 function setLightingMood(mood) {
+  scene.environment = (mood === "garage_dusk") ? duskEnvMap : null;
   if (mood === "ballroom_warm") {
     scene.background.set("#281722");
     hemiLight.color.set("#fff0d6");
@@ -296,10 +302,29 @@ function updateScene(t) {
     wBallroom.projector.userData.update(t);
     wBallroom.bokehGroup.visible = true;
 
-    // Animate background guests subtly looking & filming
+    const isLaughBeat = t >= 25.80 && t < 29.65;
+    wBallroom.laughBubbles.visible = isLaughBeat;
+
+    // Animate background guests + foreground laughing trio!
     for (const g of wBallroom.guests) {
+      if (isLaughBeat) {
+        g.char.setExpression("laugh_mock");
+      } else {
+        g.char.setExpression("stoic_calm");
+      }
       g.char.applyLife(t, { isSpeaking: false, seed: g.seed });
       g.char.head.rotation.y = Math.sin(t * 1.4 + g.seed) * 0.14;
+    }
+    for (const lt of wBallroom.laughingTrio) {
+      lt.char.group.visible = isLaughBeat || t >= 6.65;
+      if (isLaughBeat) {
+        lt.char.setPose(lt.basePose, t + lt.seed * 0.2);
+        lt.char.setExpression("laugh_mock");
+      } else {
+        lt.char.setPose("polite_clasp", t);
+        lt.char.setExpression("stoic_calm");
+      }
+      lt.char.applyLife(t, { isSpeaking: false, seed: lt.seed });
     }
 
     // Place cast in Ballroom
@@ -319,41 +344,48 @@ function updateScene(t) {
     clara.group.position.set(1.52, 0, -2.10);
     clara.group.rotation.set(0, -0.45, 0);
     clara.setPose("hold_glass_calm", t);
-    clara.setExpression("elegant_smirk");
+    clara.setExpression(isLaughBeat ? "laugh_mock" : "elegant_smirk");
     clara.applyLife(t, { isSpeaking: false, seed: 2.3 });
     claraFlute.visible = true;
 
-    // Bagas on red carpet below stage
+    // Bagas on red carpet in front of VIP table
     bagas.group.position.set(0.20, 0, -0.82);
-    bagas.group.rotation.set(0, Math.PI, 0); // facing stage/table
+    bagas.group.rotation.set(0, Math.PI, 0); // facing stage/VIP table
     if (t < 16.5) {
       bagas.setPose("polite_clasp", t);
       bagas.setExpression("stoic_calm");
       bagasEnvelope.visible = false;
       tableEnvelope.visible = false;
-    } else if (t < 19.6) {
-      // Leaning forward placing thick red-taped brown envelope onto VIP table!
+    } else if (t < 19.35) {
+      // Leaning forward placing thick red-taped brown envelope squarely onto VIP table!
       bagas.setPose("place_envelope", t);
       bagas.setExpression("stoic_calm");
-      const placed = t > 18.4;
+      const placed = t >= 18.25;
       bagasEnvelope.visible = !placed;
       tableEnvelope.visible = placed;
+      tableEnvelope.position.set(0.24, 0.915, -1.52);
+      tableEnvelope.rotation.set(0, -0.18, 0);
     } else if (t < 22.1) {
-      bagas.setPose("respectful_bow", t);
+      // Clearly visible DEEP RESPECTFUL BOW beside the brown envelope on the VIP table!
+      const bowProg = smooth(t, 19.35, 20.65);
+      bagas.group.position.set(0.20, 0, -0.78);
+      bagas.group.rotation.set(0, Math.PI - 0.15, 0);
+      bagas.setPose("respectful_bow", bowProg);
       bagas.setExpression("stoic_calm");
       tableEnvelope.visible = true;
+      tableEnvelope.position.set(0.24, 0.915, -1.52);
+      tableEnvelope.rotation.set(0, -0.18, 0);
     } else if (t < 25.8) {
-      // Facing camera cleanly to deliver his calm iconic line!
       bagas.group.position.set(0.20, 0, -0.70);
       bagas.group.rotation.set(0, 0.12, 0);
       bagas.setPose("polite_clasp", t);
       bagas.setExpression("stoic_calm");
       tableEnvelope.visible = true;
     } else if (t < 29.65) {
-      // Bagas walking calmly down carpet toward exit while guests laugh
+      // Bagas walking calmly past the laughing crowd toward the exit
       const wp = smooth(t, 25.8, 29.65);
-      bagas.group.position.set(0.20, 0, lerp(-0.70, 2.2, wp));
-      bagas.group.rotation.set(0, 0, 0);
+      bagas.group.position.set(0.65, 0, lerp(-0.35, 1.45, wp));
+      bagas.group.rotation.set(0, 0.08, 0);
       bagas.setPose("walk", t);
       bagas.setExpression("stoic_calm");
       tableEnvelope.visible = true;
@@ -369,44 +401,42 @@ function updateScene(t) {
 
     // CAMERA CHOREOGRAPHY — ACT 1
     if (t < 3.40) {
-      // Cold-open wide establishing ballroom + Giant CCTV Projector + Pak Wijaya shouting!
       const p = smooth(t, 0, 3.40);
       setCam(lerp(0.25, -0.15, p), lerp(2.65, 2.35, p), lerp(2.4, 0.3, p), -0.1, 2.45, -5.8, 42);
     } else if (t < 6.65) {
-      // Tight furious low-angle on Pak Wijaya with angry micro-shake!
       const shx = Math.sin(t * 28) * 0.015;
       const shy = Math.cos(t * 34) * 0.012;
       setCam(-0.48 + shx, 2.02 + shy, -2.55, -0.55, 2.08, -4.15, 34);
     } else if (t < 13.50) {
-      // 200 TAMU! Sweeping shot showcasing crowded guests filming on phones + stage & Bagas!
       const p = smooth(t, 6.65, 13.50);
       setCam(lerp(-3.2, 3.4, p), lerp(2.15, 1.95, p), lerp(5.4, 4.6, p), 0.0, 1.25, -1.2, 48);
     } else if (t < 16.70) {
-      // "Anehnya, Bagas tidak menangis." — Calm composed Bagas close-up!
       bagas.group.rotation.set(0, 0.14, 0);
       const p = smooth(t, 13.50, 16.70);
       setCam(0.25, 1.54, lerp(0.55, 0.25, p), 0.20, 1.52, -0.82, 33);
+    } else if (t < 19.35) {
+      // FIXED Beat 1D-a: Framing BOTH Bagas's body/hand placing the brown envelope AND the VIP table!
+      const p = smooth(t, 16.70, 19.35);
+      setCam(lerp(1.62, 1.48, p), lerp(1.56, 1.48, p), lerp(-0.08, -0.24, p), 0.22, 1.15, -1.22, 38);
     } else if (t < 22.10) {
-      // Close-up of VIP table & red-taped brown envelope placed gently + respectful bow!
-      const p = smooth(t, 16.70, 22.10);
-      setCam(lerp(1.25, 0.95, p), lerp(1.52, 1.40, p), lerp(-0.35, -0.62, p), 0.25, 1.04, -1.55, 35);
+      // FIXED Beat 1D-b: Crystal-clear side-3/4 shot showing BOTH envelope on table AND Bagas bowing deeply!
+      const p = smooth(t, 19.35, 22.10);
+      setCam(lerp(1.92, 1.76, p), lerp(1.42, 1.34, p), lerp(0.32, 0.18, p), 0.20, 1.06, -1.04, 40);
     } else if (t < 25.80) {
-      // Bagas calm line ("Baik, Pak. Tolong dibuka setelah saya keluar pagar.")
       const p = smooth(t, 22.10, 25.80);
       setCam(0.18, 1.54, lerp(0.65, 0.42, p), 0.20, 1.50, -0.70, 32);
     } else if (t < 29.65) {
-      // Guests laughing & Bu Clara smirking coldly
+      // FIXED Beat 1F: All 3 laughing guests + uncropped HA HA HA! & MALING RECEH! bubbles with clean breathing margin!
       const p = smooth(t, 25.80, 29.65);
-      setCam(lerp(2.45, 2.05, p), 1.52, lerp(-0.45, -0.88, p), 1.52, 1.44, -2.10, 34);
+      setCam(lerp(2.38, 2.48, p), 1.54, lerp(5.15, 4.88, p), 2.48, 1.48, 1.98, 42);
     } else {
-      // Iconic Video-2 "BUKAN BAGAS" Dolly-In Close-Up on Bagas's knowing half-smile!
       const p = smooth(t, 29.65, 34.40);
       setCam(0.02, 1.56, lerp(3.15, 2.74, p), 0.0, 1.54, 2.0, 30);
     }
   }
 
   // ------------------------------------------------------------
-  // ACT 2: FLASHBACK 4 YEARS — RAINY DUSK GARAGE (34.80 - 55.10s)
+  // ACT 2: FLASHBACK 4 YEARS — RAINY DUSK GARAGE & STYLIZED 3D LUXURY SEDAN (34.80 - 55.10s)
   // ------------------------------------------------------------
   else if (t < 55.10) {
     setWorld(wGarage.group);
@@ -416,19 +446,18 @@ function updateScene(t) {
     bagas.group.visible = true;
 
     if (t < 45.45) {
-      // Establishing dusk garage + black luxury sedan B 1880 WJY + Bagas faithfully standing watch
-      bagas.group.position.set(1.32, 0, 0.85);
-      bagas.group.rotation.set(0, -0.45, 0);
+      // Heroic front-3/4 showcase showing FULL Stylized Material 3D Sedan nose, chrome vertical grille, LED DRLs & Bagas!
+      bagas.group.position.set(1.42, 0, 0.55);
+      bagas.group.rotation.set(0, -0.28, 0);
       bagas.setPose("polite_clasp", t);
       bagas.setExpression("stoic_calm");
       bagas.applyLife(t, { isSpeaking: false, seed: 0.9 });
 
       const p = smooth(t, 34.80, 45.45);
-      setCam(lerp(3.65, 2.85, p), lerp(1.95, 1.52, p), lerp(4.85, 3.55, p), 0.25, 1.02, 0.35, 42);
+      setCam(lerp(3.85, 3.15, p), lerp(1.46, 1.32, p), lerp(5.35, 4.35, p), 0.10, 0.86, 0.72, 44);
     } else if (t < 51.25) {
-      // "Setiap pagi... ia selalu jongkok mengecek rem mobil."
-      // Front-3/4 low-angle clearly showing Bagas's focused face, flashlight beam, wrench & RED BRAKE CALIPER!
-      bagas.group.position.set(1.42, 0, 1.52);
+      // Bagas crouching next to sculpted 10-spoke alloy wheel & vivid RED Brembo brake caliper!
+      bagas.group.position.set(1.36, 0, 1.42);
       bagas.group.rotation.set(0, -0.82, 0);
       bagas.setPose("crouch_brake", t);
       bagas.setExpression("cold_focused");
@@ -437,10 +466,9 @@ function updateScene(t) {
       wrenchProp.visible = true;
 
       const p = smooth(t, 45.45, 51.25);
-      setCam(lerp(2.75, 2.38, p), lerp(1.02, 0.84, p), lerp(3.35, 2.95, p), 0.98, 0.68, 1.30, 38);
+      setCam(lerp(2.65, 2.28, p), lerp(0.92, 0.78, p), lerp(3.25, 2.82, p), 0.88, 0.58, 1.24, 38);
     } else {
-      // "Bahkan saat hujan deras, dan gajinya dipotong tanpa alasan."
-      // Clean non-overlapping staging: Bagas holds black umbrella clearly visible overhead while Pak Wijaya walks past on left!
+      // Bagas holding black umbrella upright overhead while Pak Wijaya walks past coldly!
       bagas.group.position.set(1.68, 0, 0.15);
       bagas.group.rotation.set(0, -0.35, 0);
       bagas.setPose("hold_umbrella", t);
@@ -448,7 +476,7 @@ function updateScene(t) {
       bagas.applyLife(t, { isSpeaking: false, seed: 2.1 });
       umbrellaProp.visible = true;
       umbrellaProp.position.set(0, -0.04, 0.04);
-      umbrellaProp.rotation.set(1.82, 0, 0.12); // vertical pole straight UP so canopy shields overhead!
+      umbrellaProp.rotation.set(1.82, 0, 0.12);
 
       wijaya.group.visible = true;
       const wp = smooth(t, 51.25, 55.0);
@@ -463,21 +491,44 @@ function updateScene(t) {
   }
 
   // ------------------------------------------------------------
-  // ACT 3: HIDDEN DASHCAM POV & CENTER CONSOLE (55.10 - 76.60s)
+  // ACT 3: INSTALLING HIDDEN SPY DASHCAM -> DASHCAM REC POV & CONSOLE (55.10 - 76.60s)
   // ------------------------------------------------------------
   else if (t < 76.60) {
     if (t < 72.60) {
       setWorld(wCar.group);
       setLightingMood("dashcam_night");
-      dashcamHud = true;
-      wCar.camLed.visible = Math.floor(t * 2.5) % 2 === 0;
 
-      if (t < 64.30) {
+      if (t < 60.15) {
+        // FIXED Beat 3A: Pak Wijaya visible smirking inside lit car cabin while physically mounting spy dashcam on rearview mirror!
+        dashcamHud = false;
+        accentPoint.color.set("#fde68a");
+        accentPoint.intensity = 2.6;
+        accentPoint.position.set(0.05, 1.42, -0.25);
+
+        const instP = smooth(t, 55.25, 59.75);
+        wCar.updateInstallCamera(instP);
+
+        // Pak Wijaya positioned cleanly beside mirror so BOTH his full smirking face AND mounting hand fit inside 9:16!
+        wijaya.group.visible = true;
+        wijaya.group.position.set(-0.30, -0.34, -0.58);
+        wijaya.group.rotation.set(0, 0.36, 0);
+        wijaya.setPose("polite_clasp", t);
+        wijaya.setExpression("smug_smirk", { gazeX: 0.35, gazeY: -0.15 });
+        wijaya.applyLife(t, { isSpeaking: false, seed: 5.2 });
+
+        const cp = smooth(t, 55.10, 60.10);
+        setCam(lerp(0.18, 0.08, cp), lerp(1.14, 1.20, cp), lerp(0.86, 0.56, cp), -0.14, 1.24, -0.76, 44);
+      } else if (t < 64.40) {
+        // Beat 3B: "Dan rekaman itu menangkap hal yang sama... berulang kali." -> INSTANT DASHCAM REC POV!
+        dashcamHud = true;
+        wCar.camLed.visible = Math.floor(t * 2.5) % 2 === 0;
         wCar.updateConsoleAction(0.0);
-        const p = smooth(t, 55.10, 64.30);
-        setCam(lerp(-0.18, 0.04, p), lerp(1.36, 1.24, p), lerp(-0.82, -0.68, p), 0.04, 0.60, -0.18, 48);
+        const p = smooth(t, 60.15, 64.40);
+        setCam(lerp(-0.14, 0.04, p), lerp(1.34, 1.24, p), lerp(-0.80, -0.66, p), 0.04, 0.60, -0.18, 48);
       } else {
-        // Tight centered macro on console: hand lifts Rp10.000 cleanly into centered "BUKTI 19/08" ziplock pouch!
+        // Beat 3C: "Lima ribu... sepuluh ribu..." -> Tight macro on console & ziplock pouch!
+        dashcamHud = true;
+        wCar.camLed.visible = Math.floor(t * 2.5) % 2 === 0;
         const actP = smooth(t, 64.60, 71.80);
         wCar.updateConsoleAction(actP);
         setCam(0.04, 1.24, -0.58, 0.02, 0.60, -0.18, 38);
